@@ -45,6 +45,27 @@ The game has a native social app, **Bubbly** (public feed, posts with tags like 
 - Likely hook: the existing **Rumor** system (`Rumor`, `RumorEvent`, `Script_Rumor` tables; rumors have strength, positive/negative ratios, spread by talk, run scripts). Check whether Bubbly posts are generated from rumors or crime events. If so, a custom `ZT_Rumor_Scam` row plus a script to start it could produce the post.
 - Fit: after Tier 2 lands, before Tier 3 assets (it's Lua/data, no Blender needed).
 
+### Research results (2026-12-02, live game on the new build)
+**Prerequisite:** the local ModKit (Epic build 20261026, files from Nov 30) is older than ModKit 0.12.0, so it has no SNS/Fame/Idol types or tables. Update it in the Epic Games Launcher before building any of this. The live game already exposes `FB2Script_SNS` and `FB2Script_Fame` to Lua.
+
+**How Bubbly posts work (all data-driven, no hard-coded C++ path needed):**
+- `SNSEventFeed` row = one post: `bodyTextList` (String Table text ids), `hashTagKeys` (rows in `SNSHashTag`, e.g. `NPCCybercrime`, `NPCHacking`, `NPCPastControversy`, `NPCFactCheck`), `speaker` (`SNSFeedSpeaker` row, e.g. `SNSFeed_Id_News_1`), `feedPhoto` (`SNSPhoto` row), `replySetId` (`SNSReply`), `likeMin/likeMax`, `priority`.
+- A script posts it with the execute `AddEventFeed` (s1 = feed row) on the subject Zoi. Lua: `FB2Script_SNS.Execute_AddEventFeed`.
+- Vanilla chain: rumor `Rumor_Bad_2_MoneyTheft` → script `SNS_RumorFeed_Offense_Trigger` (40%, cool-down) → buff `Buff_SNS_RumorFeed_Offense_CoolTime` → script `SNS_EventFeed_Rumor_Offense` → `AddEventFeed SnsFeed_Common_Offense_Fame0..5` (picked by the Zoi's fame level). There's also a vanilla `SnsFeed_City_Crime_Cyber` post (#Cybercrime #Hacking).
+- Useful vanilla posts: `SnsFeed_Common_Offense/Adultery/Bullying_Fame0..5`, `SnsFeed_Scandal_DatingRumor/Affair/PastCrime/Incident/InsiderRumor`, `SnsFeed_Response_DenyFail`, `SnsFeed_Team_MemberLeave`, `SnsFeed_Debut_ShowcaseF`.
+
+**Reputation / fame:**
+- Execute `ApplyFameEvent` (s1 = `FameEvent` row, f1 = multiplier). Rows set `famePoint` plus `reputationGrade` (Low/Middle/High) and `reputationDirection` (Positive/Negative). Examples: `Fame_Low_Reputation_Negative_Low` (idol "RepDown"), `Fame_High_Reputation_Negative_Middle` (a negative rumor spreading), `Fame_Middle_Reputation_Negative_High` (fraud/theft). Positive ones exist for a Boost Campaign.
+- Notable: vanilla already counts `Object_Karma_ATM01_Hacking` and `Object_Karma_FakeNews` as negative-reputation acts.
+
+**Planned hacks (feasible with Append-only data + Lua):**
+1. **Smear Campaign:** append our own `SNSEventFeed` rows (`ZT_Smear_Scam/Cheating/PastCrime`, our own text and hashtags such as #Exposed #Leaked) → Lua `Execute_AddEventFeed` on the target + `Execute_ApplyFameEvent` with a negative row. Bigger hit on famous targets. The vanilla Scandal posts can be the fallback if custom rows fail.
+2. **Boost Campaign:** the same with positive rows (fan-page post + positive reputation).
+3. **Leak to Bubbly (idols):** on an idol, post `SnsFeed_Scandal_*`, apply `Idol_CC_RepDown`-style fame events, maybe `RemoveFan`.
+4. **Sabotage the Stage** (the "mess up equipment" idea): the stage result scripts (`Idol_Stage_NewSong_Finish` etc.) grade S/A/B/C/F from the buffs `Buff_Idol_StageReady_High/Mid`, `TeamProjectProgress("Idol")`, team friendship average and fame level. Hacking the sound board before a show = remove the StageReady buff (and/or lower team progress) → a worse grade, the "empty seats" milestone and the F feed post. Hook: hack the stage/speaker object, or run on the idol before `Idol_Stage_*_Finish`. Needs an in-game test with an idol household (AdamEntertainment).
+5. Possible extras: `AddEvalScore` negative / `SetIdolEvaluationResult` for trainee evaluations, and the `SnsFeed_City_Crime_Cyber` post when our hacker gets caught (flavor).
+- Open questions for the build session: custom `SNSHashTag`/`SNSFeedSpeaker` rows, whether a custom `feedPhoto` needs a texture asset (reuse `SNSPhoto_Scandal_Issue` first), and whether `AddEventFeed` works from Lua (FB1Execute) the same as from a Script row. If it doesn't, use a Script row of our own and run it with the existing Script-runner pattern.
+
 ## Session 3 — Tier 3: assets   Dec 8+ (can become a post-contest update)
 Battlestation chair + 42" Matrix-screen terminal (animated shader), custom animations (phone flick, panic wipe), original hacker outfits (trench coat, hoodie, techwear vibes), an online smear/boost campaign once the idol system ships, the secret-agent/ZIA merge, and a Protect & Serve dispatch hook. Needs Blender (not installed yet).
 
