@@ -39,6 +39,12 @@ Overload Device, Bypass Lock, Lock Down, Hack Register, Hijack Car, Remote Drive
 - UIMod authoring doc: `C:\Games\inZOIModKit\inZOIModKit\Data\Tools\mcp\modkit\workspace_docs\ws_uimod.md`; official: https://mod-docs.playinzoi.com/docs/modkit-docs/modkit/project/uimod/01-overview
 - Same mod, same project (`ZeroTrace_B5204066`), so it counts for the contest entry.
 
+## Idea (2026-12-02): Bubbly smear / boost campaign
+The game has a native social app, **Bubbly** (public feed, posts with tags like #Fraud #Caution, likes, comments, DMs). Seen in a user screenshot: an anonymous "[Warning] Someone posted that they got scammed by <Zoi>" post. Hack idea: "Smear Campaign" / "Boost Campaign" from the HackerManye app posts a fake scam/cheating/praise post about a target and shifts their reputation. It replaces the old "smear campaign once the idol system ships" item.
+- Research first (not started): Bubbly is not in the ModKit CLI catalog or table list we have (pre-Dec 2 dump). Re-dump the tables on the new build and look for Bubbly/SNS/feed tables and commands.
+- Likely hook: the existing **Rumor** system (`Rumor`, `RumorEvent`, `Script_Rumor` tables; rumors have strength, positive/negative ratios, spread by talk, run scripts). Check whether Bubbly posts are generated from rumors or crime events. If so, a custom `ZT_Rumor_Scam` row plus a script to start it could produce the post.
+- Fit: after Tier 2 lands, before Tier 3 assets (it's Lua/data, no Blender needed).
+
 ## Session 3 — Tier 3: assets   Dec 8+ (can become a post-contest update)
 Battlestation chair + 42" Matrix-screen terminal (animated shader), custom animations (phone flick, panic wipe), original hacker outfits (trench coat, hoodie, techwear vibes), an online smear/boost campaign once the idol system ships, the secret-agent/ZIA merge, and a Protect & Serve dispatch hook. Needs Blender (not installed yet).
 
