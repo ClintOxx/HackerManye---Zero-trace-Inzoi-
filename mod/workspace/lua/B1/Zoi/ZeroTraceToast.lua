@@ -5,6 +5,7 @@
 -- No on_tick: delayed toasts are counted down by B1/Main.lua (ZeroTraceDelayed).
 
 local Delayed = require("ZeroTraceDelayed")
+local State = require("ZeroTraceState")
 
 local M = {}
 
@@ -121,6 +122,13 @@ function M.on_lua_message(self, owner, msgType, content)
     local kind = tostring(msgType)
     if kind == "zt_toast" then
         toast(content)
+    elseif kind == "zt_state" then
+        local id
+        pcall(function()
+            id = owner:GetEntityId().Value
+        end)
+        print("[ZeroTrace] state: " .. tostring(content))
+        State.set(tonumber(id), content)
     elseif kind == "zt_bubble" then
         bubble(content)
     elseif kind == "zt_camfeed" then
