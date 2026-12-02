@@ -4,7 +4,7 @@ Source: `H:\Documents\Obsidian Notes\Game Modding\Mod ideas- hackermanye.md`.
 **User decision (2026-12-01): build all 3 tiers, one session per tier, in order.** Tier 1 and Tier 2 are required for the contest; Tier 3 may slip to a post-contest update if needed.
 Dates: contest deadline Dec 13 23:59 UTC; aim to upload Tier 1+2 by Dec 9 (moderation takes days). The Dec 2 ModKit/game update may need a re-check of the 14 existing hacks first.
 
-## Already in the mod (14 hacks)
+## Already in the mod (14 hacks before Tier 1; 21 after)
 Overload Device, Bypass Lock, Lock Down, Hack Register, Hijack Car, Remote Drive, Skim Funds, Wipe My Record, Plant Evidence, Plant Messages, Get Fired, Pay Raise, Pay Cut, Ruin Visit. Trace = vanilla Crime_Hacking (cool-down, report at 100, police arrest). Toasts start with `[ZERO TRACE]`.
 
 ## Session 1 — Tier 1: game systems (Lua + data)   ~Dec 2–4
@@ -17,6 +17,17 @@ Overload Device, Bypass Lock, Lock Down, Hack Register, Hijack Car, Remote Drive
 | 4 | **New hacks** | Blackmail (talk: they pay, relationship drops). Frame for Cheating (fake text to their partner). Tip Off Police (after Plant Evidence). Camera Feed (CCTV01: report what nearby Zois are doing, fewer witnesses for a while). Court Records and School Grades: research the API first; drop them if there's no hook. |
 | 5 | **"I'm in the mainframe..." line** | Shown when a big hack starts. |
 | 6 | **Compatibility pass** | ZoiWorks Organized Crime / Protect & Serve, Car Steal Balance: confirm no shared overrides (we only Append and use events); note Hijack Car's vanilla Crime_Stealing; list it in the description. |
+
+### Session 1 status (2026-12-02) — built, verified and packaged. Tier 2 bridge messages `zt_state_req` / `zt_contract` are in (see HANDOFF "RESUME HERE")
+| # | Status |
+|---|---|
+| 0 | Dec 2 update **not out yet** (build from Nov 9). On the current build: `[ZERO TRACE]` prefix confirmed; Skim, Wipe, Lock Down, Hack Register re-run. **Redo the full smoke test (now 21 hacks) after the update.** |
+| 1 | Done, verified. `B2/ZeroTraceRank.lua`, read API `Rank.get/toJson/summary`. `on_savegame`/`on_loadgame` never fire in this build, so XP/cred/counters are saved as entity tags (verified across a menu save + reload). Heat and the running job are not saved. |
+| 2 | Done, verified (offer, status, drop, steps, JOB COMPLETE payout). Phone option "Check Contracts". |
+| 3 | Done, verified (heat x1.12/x1.38; gov hacks on or within 25 m of police station / court / city hall; firewall fail spike; fail chance 45% → 0% at rank 10). |
+| 4 | Blackmail, Frame for Cheating, Tip Off Police, Tap Camera Feed: done, verified. **Court Records → "Seal Court Records"** (drops open charges + pending sentence): verified on charges. **School Grades → "Hack School Grades"** (+30 exam prep per household student): only the "no students" path verified. |
+| 5 | Done, verified (speech bubble over the hacker). |
+| 6 | Done: every patch is an Append, Lua uses only events + Zoi bindings (no overrides). ZoiWorks mods exist on Nexus but weren't installed/tested together; Car Steal Balance not found online. Description says so. |
 
 ## Session 2 — Tier 2: the HackerManye phone app (UI Mod)   ~Dec 5–7
 **Must live inside the native phone and work with inZOI Smartphone Extended** (Nexus 1756, by UrbanZoi). That mod has no API: it pages the native home-screen grid, so apps that place their icon *in* the native phone get pages for free. Apps that draw an overlay icon (ZashApp) show on every page; avoid that.

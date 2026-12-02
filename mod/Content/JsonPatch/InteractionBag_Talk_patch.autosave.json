@@ -648,6 +648,216 @@
 				"ActionHintTextList": "None"
 			},
 			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag_Talk",
+			"Value":
+			{
+				"Id": "ZT_Talk_Blackmail",
+				"Comment": "ZeroTrace: Blackmail. They pay up, relationship drops.",
+				"InteractionRewards": [],
+				"PreferenceRewards": [],
+				"InteractionBagTags": [],
+				"AddOnAnimId": "Default",
+				"TPOTags": [],
+				"CustomTPOPlanTag": "None",
+				"AutonomyGroupTag": "None",
+				"GroupID": "None",
+				"PostureGroupId": "TalkGroup",
+				"InteractionBagCategory": "None",
+				"StrongEmotionFilters": [],
+				"EnqueueConditionIds": [],
+				"InteractionVisibleConditionIds": [],
+				"InteractionEnableConditionIds": [],
+				"AutonomyTimeRanges": [],
+				"AgingConditionFlags": 480,
+				"AutonomyAgingConditionFlags": 0,
+				"ZoiGroupFlags": 0,
+				"ZoiGroupRotationCoopId": "None",
+				"bAddSameInteractionToGroupMember": false,
+				"CompetitionRuleId": "None",
+				"RepeatCount": 1,
+				"InteractionSequence": [
+					{
+						"Id": "None",
+						"Probability": 1,
+						"bSequencial": true,
+						"EnableConditionId": "None",
+						"SequenceStartInfos": [
+							{
+								"ConditionId": "SiteRoleNPC",
+								"StartLabel": "B"
+							}
+						],
+						"MainInteractionId": "None",
+						"InteractionInfos": [
+							{
+								"InteractionId": "TalkBase_Talkable",
+								"Label": "A",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							},
+							{
+								"InteractionId": "TalkBase",
+								"Label": "B",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							}
+						],
+						"CoopId": "Co_Store_01",
+						"bIsTalk": true,
+						"NextInteractionBagId": "None"
+					}
+				],
+				"DisplayInfo":
+				{
+					"DisplayCategoryTextId": "",
+					"DisplayTextId": "mod_InteractionBag_DisplayInfo_ZT_Talk_Blackmail_DisplayTextId",
+					"OverrideQueueTextId": "",
+					"Icon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_Talk_Conflict.Action_Talk_Conflict'",
+					"InteractionQueueIcon": "None",
+					"PanelIcon": "None",
+					"PanelIconId": "None",
+					"PanelIconColorId": "None",
+					"LeftMarkerId": "None",
+					"PanelIconWithBG":
+					{
+						"IconId": "None",
+						"BGColor1Id": "None",
+						"BGColor2Id": "None"
+					},
+					"bHideUI": false
+				},
+				"bRejectable": false,
+				"bUniqueInQueue": false,
+				"bForFixedDesk": false,
+				"bNonCancelable": false,
+				"SelectedScriptId": "None",
+				"StartScriptIds": [],
+				"FinishScriptIds": [],
+				"StartHowlingInfos": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"bIgnoreConsumeCurrencyCheck": false,
+				"bGhostAvailable": false,
+				"AutonomyCooltimeMin": 0,
+				"bAlwaysExposeToSLM": false,
+				"AutonomySLMCooltimeMin": 0,
+				"ActionsPerformedInThePastHourText": "None",
+				"ActionHintText": "None",
+				"CurrentStateHintText": "None",
+				"ActionHintTextForSLM": "Blackmailing someone with their secrets",
+				"ActionHintTextList": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag_Talk",
+			"Value":
+			{
+				"Id": "ZT_Talk_Cheating",
+				"Comment": "ZeroTrace: Frame for Cheating. Fake texts to their partner.",
+				"InteractionRewards": [],
+				"PreferenceRewards": [],
+				"InteractionBagTags": [],
+				"AddOnAnimId": "Default",
+				"TPOTags": [],
+				"CustomTPOPlanTag": "None",
+				"AutonomyGroupTag": "None",
+				"GroupID": "None",
+				"PostureGroupId": "TalkGroup",
+				"InteractionBagCategory": "None",
+				"StrongEmotionFilters": [],
+				"EnqueueConditionIds": [],
+				"InteractionVisibleConditionIds": [],
+				"InteractionEnableConditionIds": [],
+				"AutonomyTimeRanges": [],
+				"AgingConditionFlags": 480,
+				"AutonomyAgingConditionFlags": 0,
+				"ZoiGroupFlags": 0,
+				"ZoiGroupRotationCoopId": "None",
+				"bAddSameInteractionToGroupMember": false,
+				"CompetitionRuleId": "None",
+				"RepeatCount": 1,
+				"InteractionSequence": [
+					{
+						"Id": "None",
+						"Probability": 1,
+						"bSequencial": true,
+						"EnableConditionId": "None",
+						"SequenceStartInfos": [
+							{
+								"ConditionId": "SiteRoleNPC",
+								"StartLabel": "B"
+							}
+						],
+						"MainInteractionId": "None",
+						"InteractionInfos": [
+							{
+								"InteractionId": "TalkBase_Talkable",
+								"Label": "A",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							},
+							{
+								"InteractionId": "TalkBase",
+								"Label": "B",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							}
+						],
+						"CoopId": "Co_Store_01",
+						"bIsTalk": true,
+						"NextInteractionBagId": "None"
+					}
+				],
+				"DisplayInfo":
+				{
+					"DisplayCategoryTextId": "",
+					"DisplayTextId": "mod_InteractionBag_DisplayInfo_ZT_Talk_Cheating_DisplayTextId",
+					"OverrideQueueTextId": "",
+					"Icon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_Talk_Conflict.Action_Talk_Conflict'",
+					"InteractionQueueIcon": "None",
+					"PanelIcon": "None",
+					"PanelIconId": "None",
+					"PanelIconColorId": "None",
+					"LeftMarkerId": "None",
+					"PanelIconWithBG":
+					{
+						"IconId": "None",
+						"BGColor1Id": "None",
+						"BGColor2Id": "None"
+					},
+					"bHideUI": false
+				},
+				"bRejectable": false,
+				"bUniqueInQueue": false,
+				"bForFixedDesk": false,
+				"bNonCancelable": false,
+				"SelectedScriptId": "None",
+				"StartScriptIds": [],
+				"FinishScriptIds": [],
+				"StartHowlingInfos": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"bIgnoreConsumeCurrencyCheck": false,
+				"bGhostAvailable": false,
+				"AutonomyCooltimeMin": 0,
+				"bAlwaysExposeToSLM": false,
+				"AutonomySLMCooltimeMin": 0,
+				"ActionsPerformedInThePastHourText": "None",
+				"ActionHintText": "None",
+				"CurrentStateHintText": "None",
+				"ActionHintTextForSLM": "Sending fake texts to frame someone for cheating",
+				"ActionHintTextList": "None"
+			},
+			"Enabled": true
 		}
 	]
 }

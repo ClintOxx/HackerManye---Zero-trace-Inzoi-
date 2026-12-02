@@ -8,7 +8,10 @@ local Delayed = {
 
 function Delayed.show(text)
     text = string.gsub(tostring(text or ""), '"', "'")
-    inzoi.cli.execute('toast.show message="' .. text .. '" lifetime=6 immediate=true')
+    print("[ZeroTrace] toast: " .. text)
+    -- Long texts (contracts, camera feed) stay up longer.
+    local lifetime = math.min(14, 6 + math.floor(#text / 30))
+    inzoi.cli.execute('toast.show message="' .. text .. '" lifetime=' .. lifetime .. ' immediate=true')
 end
 
 function Delayed.later(text, seconds)

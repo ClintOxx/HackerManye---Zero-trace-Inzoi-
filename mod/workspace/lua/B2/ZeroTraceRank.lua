@@ -1,9 +1,14 @@
 -- HackerManye: Zero Trace — hacker career state (simulation thread).
 --
 -- One record per hacker Zoi: rank 1-10 (from XP), street cred, heat, the active
--- Dark Net contract and a few counters. Saved per Zoi by B2/Zoi/ZeroTraceRemote.lua
--- (on_savegame / on_loadgame). Everything else reads it through the small API below,
--- including the Tier 2 phone app (Rank.get / Rank.toJson return plain data).
+-- Dark Net contract and a few counters. Everything reads it through the small API
+-- below, including the Tier 2 phone app (Rank.get / Rank.toJson return plain data).
+--
+-- Saving: the Lua on_savegame / on_loadgame hooks are never called in the current game
+-- build (checked 2026-12-02 with a Main module and a Zoi binding, menu save and lobby save).
+-- So XP, cred and the counters are written as entity tags on the hacker
+-- ("ZT_<field>_<digit position>_<digit>"); the game saves tags with the Zoi.
+-- Heat, the camera cover and the active contract live in memory only.
 
 local Rank = {
     byZoi = {},   -- [entityId] = record
@@ -19,13 +24,16 @@ Rank.TITLES = {
 Rank.MAX = #Rank.THRESHOLDS
 
 local ARREST_CRED_LOSS = 20
+-- A hack takes roughly 20-40 in-game minutes, so heat must cool slower than one
+-- hack per hour or it never builds up.
+local HEAT_COOL_PER_HOUR = 0.5
 
 local function newRecord()
     return {
         xp = 0,
         cred = 0,
         rank = 1,
-        heat = 0,         -- recent hacks; drops by 1 every in-game hour
+        heat = 0,         -- recent hacks; cools by HEAT_COOL_PER_HOUR every in-game hour
         ghostHours = 0,   -- Camera Feed: hours left with fewer witnesses
         hacks = 0,        -- clean hacks
         contractsDone = 0,
@@ -34,16 +42,6 @@ local function newRecord()
         lastFramed = nil, -- last Zoi hit by Plant Evidence (for Tip Off Police)
         contract = nil,   -- active Dark Net contract (see ZeroTraceContracts)
     }
-end
-
----@param entityId number
-function Rank.record(entityId)
-    local rec = Rank.byZoi[entityId]
-    if not rec then
-        rec = newRecord()
-        Rank.byZoi[entityId] = rec
-    end
-    return rec
 end
 
 local function rankForXp(xp)
@@ -55,6 +53,125 @@ local function rankForXp(xp)
     end
     return rank
 end
+
+-- Saved fields and their number of decimal digits.
+local SAVED_FIELDS = {
+    { "xp", 5 }, { "cred", 4 }, { "hacks", 4 }, { "contractsDone", 3 }, { "arrests", 3 },
+}
+local SAVED_MARKER = "ZT_Saved"
+local TAG_MINUTES = 5000000 -- entity tags need a lifetime; this is about nine in-game years
+
+---@param entityId number
+local function scriptContext(entityId)
+    local id = inzoi.FB1EntityId()
+    id.Value = entityId
+    return inzoi.FB2ScriptContext(id, id, inzoi.EB1ScriptReason.None)
+end
+
+local function hasTag(entityId, tag)
+    local condition = inzoi.FB1Condition()
+    condition.BaseObject = inzoi.EB1BaseObject.Self
+    condition.Command = inzoi.EB1ConditionType.HasEntityTag
+    condition.CompareType = inzoi.EB1CompareType.Equal
+    condition.S1 = tag
+    return inzoi.FB2Script_Entity.Condition_HasEntityTag(scriptContext(entityId), condition) == true
+end
+
+local function setTag(entityId, tag, on)
+    local order = inzoi.FB1Execute()
+    order.BaseObject = inzoi.EB1BaseObject.Self
+    order.Command = on and inzoi.EB1ExecuteType.AddEntityTag or inzoi.EB1ExecuteType.RemoveEntityTag
+    order.S1 = tag
+    order.F1 = on and TAG_MINUTES or 0
+    order.Prob = 1
+    if on then
+        inzoi.FB2Script_Entity.Execute_AddEntityTag(scriptContext(entityId), order)
+    else
+        inzoi.FB2Script_Entity.Execute_RemoveEntityTag(scriptContext(entityId), order)
+    end
+end
+
+local function digitTag(field, position, digit)
+    return "ZT_" .. field .. "_" .. position .. "_" .. digit
+end
+
+local function digitAt(value, position)
+    return math.floor(value / 10 ^ (position - 1)) % 10
+end
+
+-- Reads a saved record from the Zoi's tags, or nil.
+local function loadFromTags(entityId)
+    if not hasTag(entityId, SAVED_MARKER) then
+        return nil
+    end
+    local rec = newRecord()
+    rec.saved = {}
+    for _, field in ipairs(SAVED_FIELDS) do
+        local name, digits = field[1], field[2]
+        local value = 0
+        for position = 1, digits do
+            for digit = 1, 9 do
+                if hasTag(entityId, digitTag(name, position, digit)) then
+                    value = value + digit * 10 ^ (position - 1)
+                    break
+                end
+            end
+        end
+        rec[name] = math.floor(value)
+        rec.saved[name] = rec[name]
+    end
+    rec.rank = rankForXp(rec.xp)
+    return rec
+end
+
+-- Writes changed fields to the Zoi's tags (only the digits that changed).
+function Rank.persist(entityId)
+    local rec = Rank.byZoi[entityId]
+    if not rec then
+        return
+    end
+    local ok, err = pcall(function()
+        if not rec.saved then
+            rec.saved = {}
+            setTag(entityId, SAVED_MARKER, true)
+        end
+        for _, field in ipairs(SAVED_FIELDS) do
+            local name, digits = field[1], field[2]
+            local value = math.max(0, math.min(10 ^ digits - 1, math.floor(rec[name] or 0)))
+            local old = rec.saved[name]
+            if old ~= value then
+                for position = 1, digits do
+                    local newDigit = digitAt(value, position)
+                    local oldDigit = old and digitAt(old, position)
+                    if oldDigit ~= newDigit then
+                        if oldDigit and oldDigit > 0 then
+                            setTag(entityId, digitTag(name, position, oldDigit), false)
+                        end
+                        if newDigit > 0 then
+                            setTag(entityId, digitTag(name, position, newDigit), true)
+                        end
+                    end
+                end
+                rec.saved[name] = value
+            end
+        end
+    end)
+    if not ok then
+        print("[ZeroTrace] persist failed: " .. tostring(err))
+    end
+end
+
+---@param entityId number
+function Rank.record(entityId)
+    local rec = Rank.byZoi[entityId]
+    if not rec then
+        local ok, loaded = pcall(loadFromTags, entityId)
+        rec = ok and loaded or newRecord()
+        Rank.byZoi[entityId] = rec
+    end
+    return rec
+end
+
 
 -- Payouts grow 15% per rank above 1 (x2.35 at rank 10).
 function Rank.payMultiplier(entityId)
@@ -75,6 +192,7 @@ function Rank.reward(entityId, xp, cred)
         rec.cred = 0
     end
     local newRank = rankForXp(rec.xp)
+    Rank.persist(entityId)
     if newRank > rec.rank then
         rec.rank = newRank
         return newRank
@@ -92,6 +210,7 @@ function Rank.arrested(entityId)
     rec.reported = false
     rec.heat = 0
     rec.contract = nil
+    Rank.persist(entityId)
     return rec.rank, ARREST_CRED_LOSS
 end
 
@@ -104,7 +223,7 @@ function Rank.tick()
     Rank.clock = Rank.clock + 1
     for _, rec in pairs(Rank.byZoi) do
         if rec.heat > 0 then
-            rec.heat = math.max(0, rec.heat - 1)
+            rec.heat = math.max(0, rec.heat - HEAT_COOL_PER_HOUR)
         end
         if rec.ghostHours > 0 then
             rec.ghostHours = rec.ghostHours - 1

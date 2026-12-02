@@ -80,10 +80,78 @@ local function remoteDrive(userId)
         tostring(userId) .. "|" .. tostring(driverId) .. "|" .. tostring(carName or "car"))
 end
 
+-- "I'm hacking into the mainframe..." above the hacker's head ("<entityId>|<line>").
+local function bubble(content)
+    local id, line = string.match(tostring(content or ""), "^(%d+)|(.*)$")
+    if not id then
+        return
+    end
+    line = string.gsub(line, '"', "'")
+    local ok = inzoi.cli.execute('entity.show_speech_bubble entity_id=' .. id .. ' text="' .. line .. '" duration=5')
+    if not ok then
+        toast("[ZERO TRACE] " .. line)
+    end
+end
+
+-- Readable name of an interaction (vanilla string table key convention).
+local function activityName(bagId)
+    if not bagId or bagId == "" or bagId == "None" then
+        return "idle"
+    end
+    local key = "InteractionBag_DisplayInfo_" .. bagId .. "_DisplayTextId"
+    local ok, _, data = inzoi.cli.execute("l10n.get key=" .. key)
+    local text = ok and string.match(data or "", '":"([^"]*)"')
+    if not text or text == "" or string.find(text, "MISSING", 1, true) then
+        text = string.gsub(string.gsub(bagId, "^%a+_", ""), "_", " ")
+    end
+    return string.lower(text)
+end
+
+-- Camera Feed: "Name=BagId;Name=BagId" from B2, shown after the hack's own toast.
+local function cameraFeed(content)
+    local parts = {}
+    for name, bagId in string.gmatch(tostring(content or ""), "([^=;]+)=([^;]*)") do
+        parts[#parts + 1] = name .. ": " .. activityName(bagId)
+    end
+    local text = #parts > 0 and table.concat(parts, ", ") or "nobody in view."
+    Delayed.later("[ZERO TRACE] CAM FEED - " .. text, 6.5)
+end
+
 function M.on_lua_message(self, owner, msgType, content)
     local kind = tostring(msgType)
     if kind == "zt_toast" then
         toast(content)
+    elseif kind == "zt_bubble" then
+        bubble(content)
+    elseif kind == "zt_camfeed" then
+        cameraFeed(content)
+    elseif kind == "zt_camscan" then
+        -- Camera Feed off a lot: name the Zois around the hacker; B2 adds what they are doing.
+        local hackerId = tonumber(content)
+        local ok, _, data = inzoi.cli.execute("entity.scan_characters radius=25 limit=6 ref=pawn sort=distance")
+        local people = {}
+        for id, name in string.gmatch(ok and data or "", '"entity_id":(%d+),"first_name":"([^"]*)"') do
+            if tonumber(id) ~= hackerId then
+                people[#people + 1] = id .. "=" .. name
+            end
+        end
+        if hackerId then
+            inzoi.message.send_to_sim(hackerId, "zt_camscan_ids", hackerId .. "|" .. table.concat(people, ";"))
+        end
+    elseif kind == "zt_govsites_req" then
+        -- Police stations, courts and city halls of the loaded map, for the B2 distance check.
+        local hackerId = tonumber(content)
+        local ok, _, data = inzoi.cli.execute("world.get_loaded_sites")
+        local ids = {}
+        for id in string.gmatch(ok and data or "", '"id":"([^"]*)"') do
+            if string.find(id, "Police", 1, true) or string.find(id, "Court", 1, true)
+                or string.find(id, "CityHall", 1, true) or string.find(id, "Prison", 1, true) then
+                ids[#ids + 1] = id
+            end
+        end
+        if hackerId and #ids > 0 then
+            inzoi.message.send_to_sim(hackerId, "zt_govsites", table.concat(ids, ";"))
+        end
     elseif kind == "zt_remote" then
         local userId = tonumber(content)
         if userId then

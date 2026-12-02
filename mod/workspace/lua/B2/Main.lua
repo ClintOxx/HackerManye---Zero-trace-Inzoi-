@@ -1,5 +1,7 @@
--- ZeroTrace: runs a hack when a Zoi finishes one of the ZeroTrace menu options.
+-- HackerManye: Zero Trace — runs a hack when the player's Zoi finishes one of the menu options.
 local ZeroTrace = require("ZeroTraceHacks")
+local Rank = require("ZeroTraceRank")
+local Contracts = require("ZeroTraceContracts")
 
 -- B1 bound scripts only receive messages addressed to Zois of the player's household.
 -- While Remote Drive has the player in another household's Zoi, B1 messages go to
@@ -8,64 +10,101 @@ local function remoteRoute(entityId)
     return ZeroTrace.remoteHackerId or entityId
 end
 
+-- Each hack returns true when it worked; afterHack then adds heat, XP and contract progress.
 local HACKS = {
     ZT_Phone_Skim = function(hackerId)
-        ZeroTrace.skim(hackerId)
+        return ZeroTrace.skim(hackerId)
     end,
     ZT_Phone_WipeSelf = function(hackerId)
-        ZeroTrace.wipe(hackerId, hackerId)
+        return ZeroTrace.wipe(hackerId, hackerId)
     end,
     ZT_Talk_Frame = function(hackerId, targetId)
-        if ZeroTrace.isAdult(targetId) then
-            ZeroTrace.frame(hackerId, targetId)
-        end
+        return ZeroTrace.isAdult(targetId) and ZeroTrace.frame(hackerId, targetId)
     end,
     ZT_Talk_Messages = function(hackerId, targetId)
-        if ZeroTrace.isAdult(targetId) then
-            ZeroTrace.plantMessages(hackerId, targetId)
-        end
+        return ZeroTrace.isAdult(targetId) and ZeroTrace.plantMessages(hackerId, targetId)
+    end,
+    ZT_Talk_Blackmail = function(hackerId, targetId)
+        return ZeroTrace.isAdult(targetId) and ZeroTrace.blackmail(hackerId, targetId)
+    end,
+    ZT_Talk_Cheating = function(hackerId, targetId)
+        return ZeroTrace.isAdult(targetId) and ZeroTrace.frameCheating(hackerId, targetId)
+    end,
+    ZT_Phone_TipOff = function(hackerId)
+        return ZeroTrace.tipOff(hackerId)
+    end,
+    ZT_Phone_Grades = function(hackerId)
+        return ZeroTrace.grades(hackerId)
+    end,
+    ZT_Phone_Court = function(hackerId)
+        return ZeroTrace.court(hackerId)
+    end,
+    ZT_Cam_Feed = function(hackerId, targetId)
+        return ZeroTrace.cameraFeed(hackerId, targetId)
     end,
     -- Business hacks (talk options on staff and customers of household businesses).
     ZT_Talk_GetFired = function(hackerId, targetId)
-        ZeroTrace.staffHack(hackerId, targetId, "FireHouseholdBizEmployee", "Fire",
+        return ZeroTrace.staffHack(hackerId, targetId, "FireHouseholdBizEmployee", "Fire",
             "[ZERO TRACE] their boss got an anonymous tip. They're fired.")
     end,
     ZT_Talk_PayRaise = function(hackerId, targetId)
-        ZeroTrace.staffHack(hackerId, targetId, "AdjustHouseholdBizSalaryLevel", "Up",
+        return ZeroTrace.staffHack(hackerId, targetId, "AdjustHouseholdBizSalaryLevel", "Up",
             "[ZERO TRACE] payroll edited. They just got a raise.")
     end,
     ZT_Talk_PayCut = function(hackerId, targetId)
-        ZeroTrace.staffHack(hackerId, targetId, "AdjustHouseholdBizSalaryLevel", "Down",
+        return ZeroTrace.staffHack(hackerId, targetId, "AdjustHouseholdBizSalaryLevel", "Down",
             "[ZERO TRACE] payroll edited. Their pay was cut.")
     end,
     ZT_Talk_RuinVisit = function(hackerId)
-        ZeroTrace.talkHack(hackerId, "[ZERO TRACE] their order got scrambled. Visit ruined.")
+        return ZeroTrace.talkHack(hackerId, "[ZERO TRACE] their order got scrambled. Visit ruined.")
     end,
     -- Object hacks: the effect itself is a data script (FinishScriptIds); Lua logs the trace.
     ZT_Device_Overload = function(hackerId, targetId)
-        ZeroTrace.objectHack(hackerId, "ZT_Device_Overload", targetId, "[ZERO TRACE] device overloaded.")
+        return ZeroTrace.objectHack(hackerId, "ZT_Device_Overload", targetId, "[ZERO TRACE] device overloaded.")
     end,
     ZT_Door_Bypass = function(hackerId, targetId)
-        ZeroTrace.objectHack(hackerId, "ZT_Door_Bypass", targetId, "[ZERO TRACE] locks bypassed for 3 hours.")
+        return ZeroTrace.objectHack(hackerId, "ZT_Door_Bypass", targetId, "[ZERO TRACE] locks bypassed for 3 hours.")
     end,
     ZT_Door_LockDown = function(hackerId, targetId)
-        ZeroTrace.lockDoor(hackerId, targetId)
+        return ZeroTrace.lockDoor(hackerId, targetId)
     end,
     ZT_Biz_HackRegister = function(hackerId, targetId)
-        ZeroTrace.objectHack(hackerId, "ZT_Biz_HackRegister", targetId, "[ZERO TRACE] register skimmed.")
+        return ZeroTrace.hackRegister(hackerId, targetId)
     end,
     ZT_Car_Hijack = function(hackerId, targetId)
-        ZeroTrace.objectHack(hackerId, "ZT_Car_Hijack", targetId, "[ZERO TRACE] car hijacked.")
+        return ZeroTrace.objectHack(hackerId, "ZT_Car_Hijack", targetId, "[ZERO TRACE] car hijacked.")
     end,
     -- Remote Drive: finding the car and switching control happen on the game thread (B1).
     -- Used by the hacker it opens a link; used by the hijacked driver it closes it.
+    -- Progress is counted when B1 confirms the link (B2/Zoi/ZeroTraceRemote.lua).
     ZT_Phone_RemoteDrive = function(userId)
         local to = remoteRoute(userId)
         if to == userId then
             ZeroTrace.remoteHackerId = userId
         end
         inzoi.message.send_to_client(to, "zt_remote", tostring(userId))
+        return nil
     end,
+    -- Dark Net contracts: offer a job, show progress, or drop it (second check within the hour).
+    ZT_Phone_Contracts = function(hackerId)
+        ZeroTrace.notify(Contracts.check(hackerId) .. "  [" .. Rank.summary(hackerId) .. "]")
+        return nil
+    end,
+}
+
+-- Big hacks get the hacker's "mainframe" line when they start.
+local BIG_HACKS = {
+    ZT_Phone_RemoteDrive = true, ZT_Car_Hijack = true, ZT_Phone_WipeSelf = true, ZT_Talk_Frame = true,
+    ZT_Talk_GetFired = true, ZT_Biz_HackRegister = true, ZT_Talk_Blackmail = true, ZT_Phone_Court = true,
+    ZT_Phone_TipOff = true, ZT_Phone_Grades = true, ZT_Cam_Feed = true, ZT_Phone_Skim = true,
+}
+local MAINFRAME_LINES = {
+    "I'm hacking into the mainframe...",
+    "I'm hacking into the mainframe...",
+    "I'm hacking into the mainframe...",
+    "Bypassing the firewall...",
+    "Rerouting through seven proxies...",
+    "Enhance... I'm in.",
 }
 
 -- Interactions that mean "this Zoi is getting out of a car".
@@ -76,6 +115,9 @@ local EXIT_VEHICLE = {
     ExitVehicleByDisaster = true,
 }
 
+-- Vanilla police arrests.
+local ARRESTS = { Self_Police_Arrest = true, Police_Arrest_After = true }
+
 -- The Zoi the player is controlling, or nil.
 ---@return number|nil
 local function getPlayerZoi()
@@ -83,13 +125,59 @@ local function getPlayerZoi()
     return ok and tonumber(string.match(data or "", '"entity_id":(%d+)')) or nil
 end
 
--- Remote Drive ends as soon as the hijacked driver starts getting out (the player's own
--- exit from the car menu can end as "canceled" when the car despawns, so don't wait for
--- "finished"). B1 checks whether it is the linked driver; repeats are ignored.
-local function onStarted(payload)
-    if ZeroTrace.remoteHackerId and EXIT_VEHICLE[tostring(payload.interaction_bag_id)] and payload.entity_id then
-        inzoi.message.send_to_client(ZeroTrace.remoteHackerId, "zt_exit_vehicle", tostring(payload.entity_id))
+-- A hacker with a hacking record got arrested: lose a rank and some cred (once per hour).
+local function checkArrest(entityId)
+    local rec = entityId and Rank.byZoi[entityId]
+    if not rec or rec.arrestClock == Rank.clock then
+        return
     end
+    if not rec.reported and ZeroTrace.getTrace(entityId) < 100 then
+        return
+    end
+    local rank, credLost = Rank.arrested(entityId)
+    rec.arrestClock = Rank.clock
+    ZeroTrace.notifyTo(entityId, "[ZERO TRACE] BUSTED. Your rep took a hit: rank down to " .. rank
+        .. " " .. Rank.title(rank) .. ", -" .. credLost .. " cred. Any running job is lost.")
+end
+
+local function onStarted(payload)
+    local bagId = tostring(payload.interaction_bag_id)
+    local actorId = tonumber(payload.entity_id)
+    if ZeroTrace.remoteHackerId and EXIT_VEHICLE[bagId] and actorId then
+        inzoi.message.send_to_client(ZeroTrace.remoteHackerId, "zt_exit_vehicle", tostring(actorId))
+    end
+    if ARRESTS[bagId] then
+        checkArrest(actorId)
+        checkArrest(tonumber(payload.target_entity_id))
+        return
+    end
+    if BIG_HACKS[bagId] and actorId and actorId == getPlayerZoi() then
+        local line = MAINFRAME_LINES[math.random(#MAINFRAME_LINES)]
+        inzoi.message.send_to_client(remoteRoute(actorId), "zt_bubble", actorId .. "|" .. line)
+        -- Government hacks check the distance to government lots; B1 knows the map's lots.
+        if ZeroTrace.GOVERNMENT[bagId] then
+            inzoi.message.send_to_client(remoteRoute(actorId), "zt_govsites_req", tostring(actorId))
+        end
+    end
+end
+
+-- Rank gate and government checks. Returns false (and tells the player) when the hack is refused.
+local function allowed(hackerId, bagId)
+    local need = ZeroTrace.REQUIRED_RANK[bagId]
+    local rec = Rank.record(hackerId)
+    if need and rec.rank < need then
+        ZeroTrace.refundTalk(hackerId, bagId)
+        ZeroTrace.notify("[ZERO TRACE] locked: needs rank " .. need .. " (" .. Rank.title(need)
+            .. "). You are rank " .. rec.rank .. ". Do clean hacks and Dark Net jobs to level up.")
+        return false
+    end
+    if ZeroTrace.GOVERNMENT[bagId] and not ZeroTrace.atGovSite(hackerId) then
+        ZeroTrace.refundTalk(hackerId, bagId)
+        ZeroTrace.notify("[ZERO TRACE] government servers are firewalled. Get close to a police station, "
+            .. "court or city hall to reach them.")
+        return false
+    end
+    return true
 end
 
 -- Hacks only count for the Zoi the player is controlling, never for NPCs
@@ -99,7 +187,8 @@ local function onFinished(payload)
     if next(ZeroTrace.lockedDoors) then
         pcall(ZeroTrace.enforceLocks)
     end
-    local hack = HACKS[tostring(payload.interaction_bag_id)]
+    local bagId = tostring(payload.interaction_bag_id)
+    local hack = HACKS[bagId]
     if not hack then
         return
     end
@@ -107,18 +196,59 @@ local function onFinished(payload)
     if not hackerId or hackerId ~= getPlayerZoi() then
         return
     end
-    ZeroTrace.playerId = hackerId
-    local passed, err = pcall(hack, hackerId, tonumber(payload.target_entity_id))
+    ZeroTrace.playerId = remoteRoute(hackerId)
+    ZeroTrace.pending = nil
+    local targetId = tonumber(payload.target_entity_id)
+    local passed, result = pcall(function()
+        if not allowed(hackerId, bagId) then
+            return false
+        end
+        if ZeroTrace.GOVERNMENT[bagId] and math.random() < Rank.govFailChance(hackerId) then
+            ZeroTrace.govFail(hackerId, bagId, targetId)
+            return false
+        end
+        return hack(hackerId, targetId)
+    end)
     if not passed then
-        print("[ZeroTrace] " .. tostring(err))
+        print("[ZeroTrace] " .. tostring(result))
+        return
+    end
+    if result then
+        local ok, err = pcall(ZeroTrace.afterHack, hackerId, bagId, targetId)
+        if not ok then
+            print("[ZeroTrace] " .. tostring(err))
+        end
     end
 end
 
--- Every in-game hour the player's trace cools down a little.
+-- A talk can play to the end and still be reported as canceled with reason TalkFinish
+-- (e.g. the partner's follow-up got interrupted). The game then logs no crime, so do it
+-- here and run the hack as if it had finished.
+local function onCanceled(payload)
+    local bagId = tostring(payload.interaction_bag_id)
+    if not ZeroTrace.TALK[bagId] or tostring(payload.reason) ~= "TalkFinish" then
+        return
+    end
+    local hackerId = tonumber(payload.entity_id)
+    if not hackerId or hackerId ~= getPlayerZoi() then
+        return
+    end
+    pcall(ZeroTrace.commitCrime, hackerId, bagId, tonumber(payload.target_entity_id))
+    onFinished(payload)
+end
+
+-- Every in-game hour: trace cools, heat fades, doors and contracts tick.
 local function onHour()
     local doorsOk, doorsErr = pcall(ZeroTrace.tickDoors)
     if not doorsOk then
         print("[ZeroTrace] " .. tostring(doorsErr))
+    end
+    Rank.tick()
+    local expiredOk, expired = pcall(Contracts.tick)
+    if expiredOk then
+        for _, hackerId in ipairs(expired) do
+            ZeroTrace.notifyTo(hackerId, "[ZERO TRACE] your Dark Net job expired. The client is not happy (-3 cred).")
+        end
     end
     local playerId = getPlayerZoi()
     if not playerId then
@@ -140,6 +270,10 @@ end
 if ZeroTrace.hourHandle then
     inzoi.event.off("time.hour_changed", ZeroTrace.hourHandle)
 end
+if ZeroTrace.cancelHandle then
+    inzoi.event.off("interaction.canceled", ZeroTrace.cancelHandle)
+end
 ZeroTrace.eventHandle = inzoi.event.on("interaction.finished", onFinished)
 ZeroTrace.startHandle = inzoi.event.on("interaction.started", onStarted)
 ZeroTrace.hourHandle = inzoi.event.on("time.hour_changed", onHour)
+ZeroTrace.cancelHandle = inzoi.event.on("interaction.canceled", onCanceled)

@@ -157,18 +157,36 @@ function Contracts.offerText(contract)
         .. " XP, " .. contract.hoursLeft .. "h. " .. Contracts.describe(contract)
 end
 
+-- Phone app actions (Tier 2 bridge). Each returns the toast text.
+-- accept: take a new job (or show the running one). abandon: drop the running job.
+function Contracts.accept(hackerId)
+    local contract = Rank.record(hackerId).contract
+    if contract then
+        return "[ZERO TRACE] JOB (" .. contract.hoursLeft .. "h left): " .. Contracts.describe(contract)
+    end
+    return Contracts.offerText(Contracts.create(hackerId))
+end
+
+function Contracts.abandon(hackerId)
+    local rec = Rank.record(hackerId)
+    if not rec.contract then
+        return "[ZERO TRACE] no job running."
+    end
+    rec.contract = nil
+    rec.cred = math.max(0, rec.cred - DROP_CRED_LOSS)
+    Rank.persist(hackerId)
+    return "[ZERO TRACE] contract dropped. The client won't forget (-" .. DROP_CRED_LOSS .. " cred)."
+end
+
 -- "Check Contracts" while a job is running: show it; a second check within the hour drops it.
 -- Returns the toast text.
 function Contracts.check(hackerId)
-    local rec = Rank.record(hackerId)
-    local contract = rec.contract
+    local contract = Rank.record(hackerId).contract
     if not contract then
-        return Contracts.offerText(Contracts.create(hackerId))
+        return Contracts.accept(hackerId)
     end
     if contract.checkedAt == Rank.clock then
-        rec.contract = nil
-        rec.cred = math.max(0, rec.cred - DROP_CRED_LOSS)
-        return "[ZERO TRACE] contract dropped. The client won't forget (-" .. DROP_CRED_LOSS .. " cred)."
+        return Contracts.abandon(hackerId)
     end
     contract.checkedAt = Rank.clock
     return "[ZERO TRACE] JOB (" .. contract.hoursLeft .. "h left): " .. Contracts.describe(contract)
@@ -222,6 +240,7 @@ function Contracts.tick()
             if contract.hoursLeft <= 0 then
                 rec.contract = nil
                 rec.cred = math.max(0, rec.cred - DROP_CRED_LOSS)
+                Rank.persist(hackerId)
                 expired[#expired + 1] = hackerId
             end
         end

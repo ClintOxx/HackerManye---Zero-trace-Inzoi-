@@ -459,7 +459,17 @@ function ZeroTrace.blackmail(hackerId, targetId)
     return true
 end
 
--- The Zoi's spouse or closest romantic partner (not the hacker), or nil.
+-- A Zoi's spouse id from the world list (relationship stats don't say who is married).
+local function spouseOf(entityId)
+    local ok, _, data = inzoi.cli.execute("world.list_characters limit=500")
+    if not ok then
+        return nil
+    end
+    local entry = string.match(data or "", '{"entity_id":' .. entityId .. ',[^{}]*}')
+    return entry and tonumber(string.match(entry, '"spouse_id":(%d+)')) or nil
+end
+
+-- The Zoi's closest romantic partner or spouse (not the hacker), or nil.
 local function findPartner(targetId, hackerId)
     local ok, _, data = inzoi.cli.execute("relationships.list owner_id=" .. targetId)
     if not ok then
@@ -486,7 +496,15 @@ local function findPartner(targetId, hackerId)
                 .. (string.match(entry, '"last_name":"([^"]*)"') or "")
         end
     end
-    return partnerId, partnerName
+    if partnerId then
+        return partnerId, partnerName
+    end
+    -- Spouses of generated households often start with zero romance: use the marriage itself.
+    local spouseId = spouseOf(targetId)
+    if spouseId and spouseId ~= hackerId then
+        return spouseId, displayName(spouseId)
+    end
+    return nil
 end
 
 -- Frame for Cheating (talk): fake texts make their partner think they are cheating.
@@ -549,51 +567,145 @@ function ZeroTrace.grades(hackerId)
     return true
 end
 
--- Seal Court Records (phone, government): drops the hacker's pending court case.
+-- True when a Zoi carries an entity tag (vanilla HasEntityTag condition).
+local function hasTag(entityId, tag)
+    local ok, result = pcall(function()
+        local context = inzoi.FB2ScriptContext(toEntityId(entityId), toEntityId(entityId), inzoi.EB1ScriptReason.None)
+        local condition = inzoi.FB1Condition()
+        condition.BaseObject = inzoi.EB1BaseObject.Self
+        condition.Command = inzoi.EB1ConditionType.HasEntityTag
+        condition.CompareType = inzoi.EB1CompareType.Equal
+        condition.S1 = tag
+        return inzoi.FB2Script_Entity.Condition_HasEntityTag(context, condition)
+    end)
+    return ok and result == true
+end
+
+-- Seal Court Records (phone, government): drops the hacker's open charges (the police
+-- report and search tags that decide between a trial and a fine on arrest) and any
+-- confirmed sentence that has not been served yet. Trace is untouched.
 function ZeroTrace.court(hackerId)
     local record = findRecord(hackerId)
-    if not record or not record:HasPendingImprisonment() then
+    if not record then
+        return false
+    end
+    local charges = 0
+    for _, tag in ipairs(WIPE_TAGS) do
+        if hasTag(hackerId, tag) then
+            charges = charges + 1
+            pcall(runExecute, "FB2Script_Entity", "RemoveEntityTag", hackerId, hackerId, tag)
+        end
+    end
+    local sentence = record:HasPendingImprisonment()
+    if sentence then
+        record:ClearPendingImprisonment()
+    end
+    if charges == 0 and not sentence then
         notify("[ZERO TRACE] there is no open court case against you.")
         return false
     end
-    record:ClearPendingImprisonment()
+    Rank.record(hackerId).reported = false
     commitCrime(hackerId, "ZT_Phone_Court", hackerId)
-    reportTrace(hackerId, "[ZERO TRACE] court file sealed. Case dismissed.")
+    reportTrace(hackerId, "[ZERO TRACE] court file sealed: " .. charges .. " charge(s) dropped"
+        .. (sentence and ", sentence cancelled." or "."))
     return true
 end
 
--- Camera Feed (CCTV): lists what Zois on this lot are doing; witnesses go blind for a while.
-function ZeroTrace.cameraFeed(hackerId, cameraId)
+local function activityOf(entityId)
+    local ok, _, current = inzoi.cli.execute("interaction.get_current entity_id=" .. entityId)
+    return ok and string.match(current or "", '"interaction_bag_id":"([^"]*)"') or "None"
+end
+
+-- Camera Feed, second half: "id=Name;id=Name" (from the lot or a B1 scan) -> what they are doing.
+-- B1 turns interaction ids into readable names and shows the feed after the hack's own toast.
+function ZeroTrace.sendCameraFeed(hackerId, people)
     local lines = {}
+    for id, name in string.gmatch(tostring(people or ""), "(%d+)=([^;]*)") do
+        local entityId = tonumber(id)
+        if entityId and entityId ~= hackerId and #lines < 5 then
+            lines[#lines + 1] = name .. "=" .. activityOf(entityId)
+        end
+    end
+    inzoi.message.send_to_client(hackerId, "zt_camfeed", table.concat(lines, ";"))
+end
+
+-- Camera Feed (CCTV): lists what nearby Zois are doing; witnesses go blind for a while.
+function ZeroTrace.cameraFeed(hackerId, cameraId)
+    local people = {}
     local ok, _, data = inzoi.cli.execute("site.get_visitors")
     for entry in string.gmatch(ok and data or "", "{[^{}]*}") do
-        local id = tonumber(string.match(entry, '"entity_id":(%d+)'))
-        if id and id ~= hackerId and #lines < 5 then
-            local name = string.match(entry, '"first_name":"([^"]*)"') or "?"
-            local okCur, _, current = inzoi.cli.execute("interaction.get_current entity_id=" .. id)
-            local bag = okCur and string.match(current or "", '"interaction_bag_id":"([^"]*)"') or "None"
-            lines[#lines + 1] = name .. "=" .. bag
+        local id = string.match(entry, '"entity_id":(%d+)')
+        if id then
+            people[#people + 1] = id .. "=" .. (string.match(entry, '"first_name":"([^"]*)"') or "?")
         end
     end
     Rank.record(hackerId).ghostHours = SETTINGS.cameraHours
     commitCrime(hackerId, "ZT_Cam_Feed", cameraId or hackerId)
-    -- B1 turns interaction ids into readable names and shows the feed after the main toast.
-    inzoi.message.send_to_client(hackerId, "zt_camfeed", table.concat(lines, ";"))
+    if #people > 0 then
+        ZeroTrace.sendCameraFeed(hackerId, table.concat(people, ";"))
+    else
+        -- Not on a lot: B1 scans the street around the hacker and sends the names back.
+        inzoi.message.send_to_client(hackerId, "zt_camscan", tostring(hackerId))
+    end
     reportTrace(hackerId, "[ZERO TRACE] camera feed tapped. Witnesses are blind for "
         .. SETTINGS.cameraHours .. " hours.")
     return true
 end
 
--- True when the possessed hacker stands on a police station, city hall or court lot.
-function ZeroTrace.atGovSite()
-    local ok, _, data = inzoi.cli.execute("site.get_visitors")
-    local site = ok and string.match(data or "", '"site_id":"([^"]*)"') or ""
+-- Government lots. B1 sends the loaded map's list (world.get_loaded_sites is game-thread
+-- only) when a big hack starts; these Dowon ids are the fallback.
+ZeroTrace.govSites = {
+    "Gangnam_Business_PoliceStation", "Gangnam_Public_Court", "Gangnam_Court1", "Gangnam_RabbitHole_CityHall",
+}
+local GOV_RANGE = 2500 -- cm around the lot that still counts as "near"
+
+function ZeroTrace.setGovSites(list)
+    local sites = {}
+    for id in string.gmatch(tostring(list or ""), "[^;]+") do
+        sites[#sites + 1] = id
+    end
+    if #sites > 0 then
+        ZeroTrace.govSites = sites
+    end
+end
+
+function ZeroTrace.isGovSiteId(siteId)
     for _, pattern in ipairs(GOV_SITE_PATTERNS) do
-        if string.find(site, pattern, 1, true) then
+        if string.find(siteId or "", pattern, 1, true) then
             return true
         end
     end
     return false
+end
+
+-- True when the hacker stands on, or within GOV_RANGE of, a police station / court / city hall lot.
+function ZeroTrace.atGovSite(hackerId)
+    local ok, _, data = inzoi.cli.execute("site.get_visitors")
+    if ZeroTrace.isGovSiteId(ok and string.match(data or "", '"site_id":"([^"]*)"') or "") then
+        return true
+    end
+    local zoi = hackerId and findZoi(hackerId)
+    if not zoi then
+        return false
+    end
+    local near = false
+    pcall(function()
+        local location = zoi:GetLocation()
+        local siteManager = inzoi.getB2Manager("FB2SiteManager")
+        for _, siteId in ipairs(ZeroTrace.govSites) do
+            local site = siteManager:FindSiteBySiteId(siteId)
+            if site then
+                local rel = site:ToRelativeLocation(location)
+                local size = site:GetSize()
+                if rel.X >= -GOV_RANGE and rel.Y >= -GOV_RANGE
+                    and rel.X <= size.X + GOV_RANGE and rel.Y <= size.Y + GOV_RANGE then
+                    near = true
+                    return
+                end
+            end
+        end
+    end)
+    return near
 end
 
 -- Talk hacks are logged by the game before Lua sees them; take that trace back
@@ -679,7 +791,7 @@ function ZeroTrace.afterHack(hackerId, bagId, targetId)
     if #notes > 0 then
         text = text .. " " .. table.concat(notes, " ")
     end
-    notifyTo(hackerId, text)
+    notify(text)
 end
 
 return ZeroTrace
