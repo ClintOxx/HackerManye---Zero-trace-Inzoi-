@@ -8,7 +8,7 @@
 ## Setup
 - ModKit: C:\Games\inZOIModKit (must be open). MCP: http://localhost:11213/mcp (registered as `inzoi-modkit` in user scope).
 - Game: D:\SteamLibrary\steamapps\common\inZOI. Game MCP: http://127.0.0.1:11212/mcp (not registered in Claude Code; reached via tools\game.ps1). Mods: H:\Documents\inZOI\Mods.
-- Test save: slot "Modtest" (folder/file 20261201-070005). Household 20520, player Mitchell Bennett 20522. Throwaway: saving over it is fine without asking (`game_goto_lobby save=true` saves to the same folder).
+- Test save: slot "Modtest", folder/file **20261202-094022** since 2026-12-02 (the old 20261201-070005 replays a trial). Household 20520, player Mitchell Bennett 20522. Throwaway: saving over it is fine without asking (`game_goto_lobby save=true` saves to the same folder).
 - PC: RTX 5070 Ti, 40 GB RAM. C: ~44 GB free, F: ~383 GB free.
 - Both MCP servers (`inzoi-modkit`, `inzoi-game`) are connected directly in the `H:\Documents\Modding Dev` workspace; use them first.
 - Fallback tools\ scripts (PowerShell 7): `tool.ps1 <modkit_tool> '<json args>'`, `game.ps1 <game_tool> '<json args>'`, `shot.ps1 -Name x` (in-game screenshot to JPEG). catalog.py/api2.py search the API files on disk.
@@ -103,7 +103,53 @@ Verified in Modtest (read scores with `entity_reflect Component=Crime`):
 - Verified at Gozne Bakery (biz 18569, site 806, manager 18568; Gangnam_BusinessSite4, open 10:00-18:00) on Juhyeon 19432: Pay Raise Normal -> High, Pay Cut High -> Normal, Get Fired removed him from the employee list; all with toasts.
 - Test tips: the player's autonomy steals the queue (`autonomy_set_enable false` on Mitchell for tests). Several hacks in a row push trace past 100 and get Mitchell arrested; run Wipe My Record between tests.
 
-## >>> RESUME HERE (2026-12-02, Tier 1 session) <<<
+## >>> RESUME HERE (2026-12-02, Dec 2 build regression test) <<<
+**Game build 27076420 (Dec 2 update): Zero Trace works unchanged. No fixes, no repackage needed.** Next: Tier 2 phone app (`TIER2-phone-findings.md`).
+
+### Modtest save changed
+- New folder **`20261202-094022`** (slot "Modtest"; `game_goto_lobby save=true` made a new folder). The old `20261201-070005` still exists but replays the Cybercrime trial at 16:00 day 1001; don't use it.
+- The new save is past the trial (Mitchell was sentenced, freed by `buff.remove Trial_Sentence_TwoDay` + `Buff_Prisoner_Catch_Me` and `movement.go_home`; `crime.get_status` shows `custody_ongoing:false` after that). State: day 1003 20:30, Mitchell at home, rank 8 Netrunner (1930 XP), cred 4, trace 30, 22 hacks, 2 arrests. Bakery employee 19560 was fired by the test.
+
+### Pass/fail on build 27076420 (Mitchell 20522, dev XP via probe)
+| Item | Result |
+|---|---|
+| Bridge: `zt_state_req` → `zt_state` (B1 log `[ZeroTrace] state: {...}`) | PASS |
+| Bridge: `zt_contract accept` / `abandon` (toast + fresh state, -3 cred) | PASS |
+| Rank/cred save + reload (entity tags) | PASS (rank 8, 1930 XP, cred 4, hacks 22, arrests 2 all restored after a full restart) |
+| Menu names (all 21 String Table keys via `l10n.get`) | PASS |
+| Toast prefix `[ZERO TRACE]` + `[ZeroTrace] toast:` log | PASS |
+| 1 Skim Funds | PASS (1,170 Mew at rank 10) |
+| 2 Wipe My Record | PASS (trace → 30; off-site refusal; rank-1 firewall fail path) |
+| 3 Plant Evidence | PASS (near the station) |
+| 4 Plant Messages | PASS ("no friends to message" on a Zoi with no friends, works on Priya) |
+| 5 Overload Device | PASS (home fridge broken) |
+| 6 Bypass Lock | PASS (`ZT_Buff_MasterKey`) |
+| 7 Lock Down | PASS (Nobody, then toggled back to All) |
+| 8 Hack Register | PASS (AZ store POS 28373, 2,200 Mew) |
+| 9 Hijack Car | NOT VERIFIED (needs a manual click on a parked household car) |
+| 10 Remote Drive | PARTIAL (B1 vehicle scan runs: "no one is driving nearby"; no staged driver) |
+| 11 Get Them Fired | PASS (bakery staff 19560) |
+| 12 Pay Raise | PASS |
+| 13 Pay Cut | PASS |
+| 14 Ruin Their Visit | NOT VERIFIED (no household-biz customer found; bakery empty on day 1004) |
+| 15 Check Contracts | PASS (offer with 2 steps, Blackmail step completed) |
+| 16 Blackmail | PASS (940 / 880 Mew) |
+| 17 Frame for Cheating | PASS (staged Romance 40 → -11, Friendship -30; "is single" path too) |
+| 18 Tip Off Police | PASS (Sam Becker trace → 100) |
+| 19 Hack School Grades | PASS for the "no students" path only (Mitchell lives alone) |
+| 20 Seal Court Records | PASS ("1 charge(s) dropped") |
+| 21 Tap Camera Feed | PASS (AZ store CCTV 28513, feed listed 3 Zois) |
+| Heat, arrest penalty (BUSTED, rank -1, -20 cred) | PASS |
+
+### Test gotchas learned (this session)
+- Mitchell's daily leisure schedule (`schedule.list`: Mon pool 12-16, Tue park 14-18, Wed park 10-14, Thu fishing 12-16, Fri river 10-14, Sat BusinessSite8 12-16) runs `MoveToScheduleWithVehicle`, which wipes his queue. Either stand him at the schedule site (then he idles there) or work outside those hours. Queue a hack by `interaction.cancel` FIRST, then `interaction.execute insert_front` (execute-then-cancel loses the hack).
+- `environment.set_time` jumps skip `time.hour_changed`, so trace/heat don't cool across a jump. Let time run (speed 3) to cool heat.
+- Trial choice cards have no MCP buttons (`ui.click_popup_button` fails): click them with computer use or let them auto-select (30 s). The auto/our picks ended in a 2-day sentence.
+- Crowd NPCs at night are `simulated:false`; summon/talk fails. Use `entity.scan_characters` + `entity.get_simulate_state`.
+- The game MCP connection drops on every game restart; `tools/game.ps1 cli_call '{"command":...}'` keeps working.
+- Probe `ZeroTraceTest_2OAAHZ` B1 Main now only sends one `zt_state_req` for 20522 on mount (dev-XP step removed).
+
+## Tier 1 session notes (2026-12-02)
 **Tier 1 is built, verified in game and packaged from the project (2026-12-02 03:32).**
 
 ### Final package (done)
