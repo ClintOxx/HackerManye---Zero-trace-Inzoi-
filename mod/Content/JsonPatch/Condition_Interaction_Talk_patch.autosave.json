@@ -1,0 +1,61 @@
+{
+	"Struct": "Condition",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "Condition_Interaction_Talk",
+			"Value":
+			{
+				"Id": "ZT_Cond_TargetIsBizEmployee",
+				"Comment": "ZeroTrace: target works at a household business",
+				"AndConditionsList": [
+					{
+						"Conditions": [
+							{
+								"BaseObject": "Target",
+								"Command": "HouseholdBizRole",
+								"CompareType": "Equal",
+								"UseHand": "Default",
+								"S1": "Employee",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0
+							}
+						]
+					}
+				],
+				"OrConditionsList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Condition_Interaction_Talk",
+			"Value":
+			{
+				"Id": "ZT_Cond_TargetIsBizCustomer",
+				"Comment": "ZeroTrace: target is a customer at a household business",
+				"AndConditionsList": [
+					{
+						"Conditions": [
+							{
+								"BaseObject": "Target",
+								"Command": "HouseholdBizRole",
+								"CompareType": "Equal",
+								"UseHand": "Default",
+								"S1": "Customer",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0
+							}
+						]
+					}
+				],
+				"OrConditionsList": []
+			},
+			"Enabled": true
+		}
+	]
+}

@@ -1,0 +1,15 @@
+# Local notes copied from Claude's memory (personal, not project docs)
+memory-snapshot.md
+
+# Leftover empty folder from the original clone
+HackerManye -  Zero trace(Inzoi)/
+
+# Python caches from tools/
+__pycache__/
+*.pyc
+
+# Build output (the mod/ mirror only holds source; see tools/sync-mod.ps1)
+*.zip
+mod/Saved/
+mod/Intermediate/
+mod/DataStage/

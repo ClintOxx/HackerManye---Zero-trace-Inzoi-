@@ -1,0 +1,51 @@
+{
+	"Struct": "Interaction",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "Interaction",
+			"Value":
+			{
+				"Id": "ZT_Hack_Object",
+				"Comment": "ZeroTrace: walk up to the target and hack it with the phone",
+				"InteractionTags": [],
+				"ConditionId": "None",
+				"GrabEntityConditionId": "None",
+				"InteractionSlotUsage": "None",
+				"EnableSlotTags": [
+					"None"
+				],
+				"ObjectSlotUsage": "None",
+				"ActionIdList": [
+					"SmartPhone_Check_A"
+				],
+				"TargetFilterInfoList": [],
+				"bAutoFindRepeat": false,
+				"AutoFindRepeatMaxCount": 0,
+				"AutoFindRepeatSearchRange": 500,
+				"TargetFilterFindAll": false,
+				"SpaceTargetFilterId": "None",
+				"NoneTargetPlayable": true,
+				"CheckSlotToEntity": false,
+				"EnableOnlyConnectedChairObjectSlot": false,
+				"bCheckCanMoveToSlot": true,
+				"InnerThoughtIconInfo":
+				{
+					"IconId": "None",
+					"Probability": 0
+				},
+				"StartScriptIdList": [],
+				"CancelScriptIdList": [],
+				"FinishScriptIdList": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"GrabParts": "None",
+				"PostureId": [],
+				"BodyParts": []
+			},
+			"Enabled": true
+		}
+	]
+}

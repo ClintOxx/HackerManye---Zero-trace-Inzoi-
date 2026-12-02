@@ -1,0 +1,124 @@
+{
+	"Struct": "InteractionBag",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "InteractionBag_Vehicle",
+			"Value":
+			{
+				"Id": "ZT_Car_Hijack",
+				"Comment": "ZeroTrace: Hijack Car (phone hack, then drive off)",
+				"InteractionRewards": [
+					{
+						"StatId": "None",
+						"Reward": 0,
+						"Tier": "Invalid"
+					}
+				],
+				"PreferenceRewards": [],
+				"InteractionBagTags": [],
+				"AddOnAnimId": "Default",
+				"TPOTags": [],
+				"CustomTPOPlanTag": "None",
+				"AutonomyGroupTag": "None",
+				"GroupID": "Group_Crime",
+				"PostureGroupId": "StandGroup",
+				"InteractionBagCategory": "None",
+				"StrongEmotionFilters": [],
+				"EnqueueConditionIds": [],
+				"InteractionVisibleConditionIds": [
+					"CanEnterDriverSeat",
+					"Condition_Not_IsOwnedVehicle",
+					"Condition_Not_BabyHeld"
+				],
+				"InteractionEnableConditionIds": [
+					"Condition_Common_Crime_Available",
+					"CanEnterDriverSeat",
+					"Condition_Not_IsOwnedVehicle",
+					"Condition_Not_BabyHeld"
+				],
+				"AutonomyTimeRanges": [],
+				"AgingConditionFlags": 480,
+				"AutonomyAgingConditionFlags": 0,
+				"ZoiGroupFlags": 0,
+				"ZoiGroupRotationCoopId": "None",
+				"bAddSameInteractionToGroupMember": false,
+				"CompetitionRuleId": "None",
+				"RepeatCount": 1,
+				"InteractionSequence": [
+					{
+						"Id": "Success",
+						"Probability": 1,
+						"bSequencial": false,
+						"EnableConditionId": "None",
+						"SequenceStartInfos": [],
+						"MainInteractionId": "None",
+						"InteractionInfos": [
+							{
+								"InteractionId": "ZT_Hack_Object",
+								"Label": "A",
+								"SuccessNextLabel": "B",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							},
+							{
+								"InteractionId": "Crime_StealVehicle_Drive",
+								"Label": "B",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							}
+						],
+						"CoopId": "None",
+						"bIsTalk": false,
+						"NextInteractionBagId": "None"
+					}
+				],
+				"DisplayInfo":
+				{
+					"DisplayCategoryTextId": "",
+					"DisplayTextId": "mod_InteractionBag_DisplayInfo_ZT_Car_Hijack_DisplayTextId",
+					"OverrideQueueTextId": "",
+					"Icon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_SmartPhone.Action_SmartPhone'",
+					"InteractionQueueIcon": "None",
+					"PanelIcon": "None",
+					"PanelIconId": "None",
+					"PanelIconColorId": "None",
+					"LeftMarkerId": "None",
+					"PanelIconWithBG":
+					{
+						"IconId": "None",
+						"BGColor1Id": "None",
+						"BGColor2Id": "None"
+					},
+					"bHideUI": false
+				},
+				"bRejectable": false,
+				"bUniqueInQueue": false,
+				"bForFixedDesk": false,
+				"bNonCancelable": true,
+				"SelectedScriptId": "None",
+				"StartScriptIds": [
+					"SetStolenDriving_Enable"
+				],
+				"FinishScriptIds": [],
+				"StartHowlingInfos": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"bIgnoreConsumeCurrencyCheck": false,
+				"bGhostAvailable": false,
+				"AutonomyCooltimeMin": 0,
+				"bAlwaysExposeToSLM": false,
+				"AutonomySLMCooltimeMin": 0,
+				"ActionsPerformedInThePastHourText": "None",
+				"ActionHintText": "None",
+				"CurrentStateHintText": "None",
+				"ActionHintTextForSLM": "Hacking a car to drive it away",
+				"ActionHintTextList": "None"
+			},
+			"Enabled": true
+		}
+	]
+}

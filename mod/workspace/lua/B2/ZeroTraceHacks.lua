@@ -1,0 +1,685 @@
+-- HackerManye: Zero Trace — hack logic (simulation thread).
+--
+-- Trace meter = the vanilla Crime_Hacking score. Each hack is a criminal behavior
+-- of Crime_Hacking (Crime_patch appends one per hack, with its trace weight), so
+-- the score is saved with the game and the vanilla police report fires at 100.
+--
+-- A hack function does its effect and calls reportTrace(text); Main then runs
+-- ZeroTrace.afterHack, which adds heat, XP, contract progress and shows one toast.
+
+local Rank = require("ZeroTraceRank")
+local Contracts = require("ZeroTraceContracts")
+
+local SETTINGS = {
+    sabotageDrop = 40,     -- friendship points removed by Plant Messages
+    coolPerHour = 3,       -- trace lost per in-game hour
+    lockHours = 6,         -- how long Lock Down keeps a door locked
+    skimPay = 500,         -- Skim Funds base pay (x rank multiplier)
+    registerPay = 1000,    -- Hack Register base pay
+    blackmailPay = 400,    -- Blackmail base pay
+    blackmailDrop = 30,    -- friendship lost with the blackmailed Zoi
+    cheatingRomanceDrop = 50,
+    cheatingFriendDrop = 30,
+    gradesPrep = 30,       -- exam preparation added per student
+    cameraHours = 3,       -- Camera Feed: hours with fewer witnesses
+    heatFree = 2,          -- hacks in the heat window before trace gets multiplied
+    heatStep = 0.25,       -- extra trace per hack above heatFree
+}
+
+local CRIME_ID = "Crime_Hacking"
+
+-- Trace weight of each hack (must match Crime_patch). 0 = not a crime.
+local WEIGHTS = {
+    ZT_Phone_Skim = 25, ZT_Phone_WipeSelf = 30, ZT_Talk_Frame = 35, ZT_Talk_Messages = 20,
+    ZT_Device_Overload = 10, ZT_Door_Bypass = 15, ZT_Door_LockDown = 20, ZT_Biz_HackRegister = 40,
+    ZT_Car_Hijack = 30, ZT_Phone_RemoteDrive = 25, ZT_Talk_GetFired = 35, ZT_Talk_PayRaise = 20,
+    ZT_Talk_PayCut = 20, ZT_Talk_RuinVisit = 15,
+    ZT_Talk_Blackmail = 30, ZT_Talk_Cheating = 25, ZT_Phone_TipOff = 20, ZT_Phone_Grades = 25,
+    ZT_Phone_Court = 40, ZT_Cam_Feed = 15, ZT_Phone_Contracts = 0,
+}
+
+-- Talk hacks: the game logs their crime itself when the talk ends.
+local TALK = {
+    ZT_Talk_Frame = true, ZT_Talk_Messages = true, ZT_Talk_GetFired = true, ZT_Talk_PayRaise = true,
+    ZT_Talk_PayCut = true, ZT_Talk_RuinVisit = true, ZT_Talk_Blackmail = true, ZT_Talk_Cheating = true,
+}
+
+-- Lowest rank that can run each hack (hacks not listed: rank 1).
+local REQUIRED_RANK = {
+    ZT_Door_LockDown = 2, ZT_Talk_PayRaise = 2, ZT_Talk_PayCut = 2, ZT_Talk_Cheating = 2, ZT_Phone_Grades = 2,
+    ZT_Talk_Frame = 3, ZT_Talk_GetFired = 3,
+    ZT_Talk_Blackmail = 4,
+    ZT_Phone_RemoteDrive = 5, ZT_Phone_TipOff = 5,
+    ZT_Phone_Court = 6,
+}
+
+-- Government hacks: only from a police station / city hall / court lot, and they can fail.
+local GOVERNMENT = { ZT_Phone_WipeSelf = true, ZT_Talk_Frame = true, ZT_Phone_Court = true }
+local GOV_SITE_PATTERNS = { "Police", "CityHall", "Court", "Prison", "Government" }
+
+local ZeroTrace = {
+    playerId = nil,      -- set by Main before a hack runs; toasts are addressed to this Zoi
+    pending = nil,       -- toast text of the hack that just ran (afterHack adds the rest)
+    lockedDoors = {},    -- [doorEntityId] = in-game hours left. Not saved: after a reload the door
+                         -- stays locked until Lock Down is used on it again.
+    WEIGHTS = WEIGHTS,
+    TALK = TALK,
+    REQUIRED_RANK = REQUIRED_RANK,
+    GOVERNMENT = GOVERNMENT,
+}
+
+-- toast.show is a game-thread (B1) command, so hand the text to the B1 bound script.
+local function notifyTo(entityId, text)
+    if entityId then
+        inzoi.message.send_to_client(entityId, "zt_toast", text)
+    end
+end
+ZeroTrace.notifyTo = notifyTo
+
+local function notify(text)
+    notifyTo(ZeroTrace.playerId, text)
+end
+ZeroTrace.notify = notify
+
+---@param entityId number
+---@return FB1EntityId
+local function toEntityId(entityId)
+    local id = inzoi.FB1EntityId()
+    id.Value = entityId
+    return id
+end
+
+---@param entityId number
+---@return FB2Character|nil
+local function findZoi(entityId)
+    local manager = inzoi.getB2Manager("FB2EntityManager")
+    return manager:FindCharacter(toEntityId(entityId))
+end
+
+---@param entityId number
+---@return FB2CrimeComponent|nil
+local function findRecord(entityId)
+    local zoi = findZoi(entityId)
+    if not zoi then
+        return nil
+    end
+    return zoi:GetComponent(inzoi.EB2ComponentType.Crime)
+end
+
+-- Runs one vanilla script command (the same path the data scripts use) as `baseId`.
+---@param scriptClass string e.g. "FB2Script_Currency"
+---@param command string     EB1ExecuteType name, e.g. "AddCurrency"
+local function runExecute(scriptClass, command, baseId, targetId, s1, f1)
+    local context = inzoi.FB2ScriptContext(toEntityId(baseId), toEntityId(targetId or baseId), inzoi.EB1ScriptReason.None)
+    local order = inzoi.FB1Execute()
+    order.BaseObject = inzoi.EB1BaseObject.Self
+    order.Command = inzoi.EB1ExecuteType[command]
+    if s1 then
+        order.S1 = s1
+    end
+    order.F1 = f1 or 0
+    order.Prob = 1
+    inzoi[scriptClass]["Execute_" .. command](context, order)
+end
+
+-- Pays (or, with a negative amount, charges) a Zoi's household in Mew.
+---@param entityId number
+---@param amount number
+function ZeroTrace.pay(entityId, amount)
+    local ok, err = pcall(runExecute, "FB2Script_Currency", "AddCurrency", entityId, entityId, "Mew", amount)
+    if not ok then
+        print("[ZeroTrace] pay failed: " .. tostring(err))
+    end
+    return ok
+end
+
+local function scaledPay(hackerId, base)
+    return math.floor(base * Rank.payMultiplier(hackerId) / 10 + 0.5) * 10
+end
+
+-- Current trace (Crime_Hacking score) of a Zoi.
+---@param entityId number
+---@return number
+function ZeroTrace.getTrace(entityId)
+    local record = findRecord(entityId)
+    if not record then
+        return 0
+    end
+    return math.floor(record:GetCrimeScore(CRIME_ID))
+end
+
+-- Adds (or removes) trace without logging a criminal act.
+function ZeroTrace.addTrace(entityId, amount)
+    local record = findRecord(entityId)
+    if record and amount ~= 0 then
+        record:AddCrimeScore(CRIME_ID, amount)
+    end
+end
+
+-- Runs a hack through the vanilla crime system as a criminal behavior of `actorId`.
+-- Adds that hack's trace weight, may draw police attention, and files a report at 100.
+---@param actorId number
+---@param bagId string
+---@param targetId number
+local function commitCrime(actorId, bagId, targetId)
+    local record = findRecord(actorId)
+    if record then
+        record:OnInteractionSequenceFinished(bagId, toEntityId(targetId or actorId), true)
+    end
+end
+ZeroTrace.commitCrime = commitCrime
+
+-- The hack worked: remember its text for the single toast afterHack shows.
+local function reportTrace(hackerId, text)
+    ZeroTrace.pending = text
+end
+
+local function displayName(entityId)
+    local ok, _, data = inzoi.cli.execute("entity.get_character_info entity_id=" .. entityId)
+    if not ok then
+        return "they"
+    end
+    local first = string.match(data or "", '"first_name":"([^"]*)"')
+    local last = string.match(data or "", '"last_name":"([^"]*)"')
+    if first then
+        return first .. (last and last ~= "" and (" " .. last) or "")
+    end
+    return string.match(data or "", '"name":"([^"]*)"') or "they"
+end
+
+local function getRelationship(firstId, secondId, stat)
+    local ok, _, data = inzoi.cli.execute("relationships.get_value_between owner_id=" .. firstId .. " target_id=" .. secondId)
+    if not ok then
+        return 0
+    end
+    return tonumber(string.match(data or "", '"' .. stat .. '":{"value":(%-?[%d%.]+)')) or 0
+end
+
+local function lowerRelationship(firstId, secondId, stat, drop)
+    local lowered = math.floor(math.max(-100, getRelationship(firstId, secondId, stat) - drop))
+    inzoi.cli.execute("relationships.set_value_between owner_id=" .. firstId .. " target_id=" .. secondId
+        .. " value=" .. lowered .. " relationship_id=" .. stat)
+    return lowered
+end
+
+-- Damages the friendship between two Zois.
+function ZeroTrace.sabotage(hackerId, firstId, secondId)
+    local pair = "owner_id=" .. firstId .. " target_id=" .. secondId
+    local ok, message, data = inzoi.cli.execute("relationships.get_value_between " .. pair)
+    if not ok then
+        return false, message
+    end
+    -- No existing relationship means there is no Friendship entry: start from 0.
+    local current = tonumber(string.match(data or "", '"Friendship":{"value":(%-?[%d%.]+)')) or 0
+    local lowered = math.floor(math.max(-100, current - SETTINGS.sabotageDrop))
+    ok, message = inzoi.cli.execute("relationships.set_value_between " .. pair
+        .. " value=" .. lowered .. " relationship_id=Friendship")
+    if not ok then
+        return false, message
+    end
+    -- Talk hack: the game already logged it as Crime_Hacking for the hacker.
+    reportTrace(hackerId, "[ZERO TRACE] messages planted.")
+    return true, lowered
+end
+
+-- Plants evidence of hacking on another Zoi: the target is booked for the same crime.
+function ZeroTrace.frame(hackerId, targetId)
+    if not findRecord(targetId) then
+        return false, "target not found"
+    end
+    commitCrime(targetId, "ZT_Talk_Frame", hackerId)
+    Rank.record(hackerId).lastFramed = targetId
+    reportTrace(hackerId, "[ZERO TRACE] evidence planted. Tip Off Police to finish the job.")
+    return true, ZeroTrace.getTrace(targetId)
+end
+
+local WIPE_TAGS = {
+    "Pay_Find_Stealing", "Pay_Find_Assault", "Pay_Find_Fraud", "Pay_Find_Hacking", "Pay_Find_Disorder",
+    "Pay_Find_TrafficAccident", "Crime_Stealing_CriminalBehavior", "Crime_Assault_CriminalBehavior",
+    "Crime_Fraud_CriminalBehavior", "Crime_Hacking_CriminalBehavior", "Crime_Disorder_CriminalBehavior",
+    "Crime_TrafficAccident_CriminalBehavior",
+}
+
+-- Clears a Zoi's crime scores and police search tags. The wipe itself leaves a fresh trace.
+function ZeroTrace.wipe(hackerId, targetId)
+    local record = findRecord(targetId)
+    if not record then
+        return false, "target not found"
+    end
+    record:ResetAllCrimeScores()
+    for _, tag in ipairs(WIPE_TAGS) do
+        pcall(runExecute, "FB2Script_Entity", "RemoveEntityTag", targetId, targetId, tag)
+    end
+    Rank.record(targetId).reported = false
+    commitCrime(hackerId, "ZT_Phone_WipeSelf", targetId)
+    reportTrace(hackerId, "[ZERO TRACE] record wiped.")
+    return true, ZeroTrace.getTrace(targetId)
+end
+
+-- Skim Funds: pay grows with rank.
+function ZeroTrace.skim(hackerId)
+    local amount = scaledPay(hackerId, SETTINGS.skimPay)
+    ZeroTrace.pay(hackerId, amount)
+    commitCrime(hackerId, "ZT_Phone_Skim", hackerId)
+    reportTrace(hackerId, "[ZERO TRACE] skimmed " .. Contracts.formatMoney(amount) .. " Mew.")
+    return true
+end
+
+-- Hack Register: the register's day takings, scaled by rank.
+function ZeroTrace.hackRegister(hackerId, registerId)
+    local amount = scaledPay(hackerId, SETTINGS.registerPay)
+    ZeroTrace.pay(hackerId, amount)
+    commitCrime(hackerId, "ZT_Biz_HackRegister", registerId or hackerId)
+    reportTrace(hackerId, "[ZERO TRACE] register skimmed: " .. Contracts.formatMoney(amount) .. " Mew.")
+    return true
+end
+
+---@param doorId number
+---@return FB2DoorObject|nil
+local function findDoor(doorId)
+    local manager = inzoi.getB2Manager("FB2EntityManager")
+    local door = manager:FindGameObject(toEntityId(doorId))
+    if door and door.SetAccessiblePermissionGroup then
+        return door
+    end
+    return nil
+end
+
+-- True when the door is set to let nobody through.
+-- GetAccessiblePermissionGroup returns a userdata TMap (mode -> group): it can't be indexed
+-- or compared to the enum, only read with :Find(mode). IsNobodyAllowDoor() reads it directly.
+---@param door FB2DoorObject
+---@return boolean
+local function isLockedDown(door)
+    if door:IsNobodyAllowDoor() then
+        return true
+    end
+    local ok, group = pcall(function()
+        return door:GetAccessiblePermissionGroup():Find(door:GetPermissionMode())
+    end)
+    return ok and group == inzoi.EB1DoorPermissionGroup.Nobody
+end
+
+-- Lock Down: locks a door for everyone (a Master Key still opens it).
+-- Using it on a door that is already locked by ZeroTrace unlocks it early.
+function ZeroTrace.lockDoor(hackerId, doorId)
+    local door = doorId and findDoor(doorId)
+    if not door then
+        notify("[ZERO TRACE] that is not a door you can lock.")
+        return false
+    end
+    -- Read the door itself: the lock is saved with the game, but this table is not.
+    if ZeroTrace.lockedDoors[doorId] or isLockedDown(door) then
+        door:ResetAccessiblePermissionGroup()
+        ZeroTrace.lockedDoors[doorId] = nil
+        commitCrime(hackerId, "ZT_Door_LockDown", doorId)
+        reportTrace(hackerId, "[ZERO TRACE] door unlocked.")
+        return true
+    end
+    door:SetAccessiblePermissionGroup(inzoi.EB1DoorPermissionGroup.Nobody)
+    ZeroTrace.lockedDoors[doorId] = SETTINGS.lockHours
+    commitCrime(hackerId, "ZT_Door_LockDown", doorId)
+    reportTrace(hackerId, "[ZERO TRACE] door locked down for " .. SETTINGS.lockHours .. " hours.")
+    return true
+end
+
+-- The game resets door access on its own (e.g. when police respond), so locked
+-- doors are re-locked often. Locking an already locked door is harmless.
+function ZeroTrace.enforceLocks()
+    for doorId in pairs(ZeroTrace.lockedDoors) do
+        local door = findDoor(doorId)
+        if door then
+            door:SetAccessiblePermissionGroup(inzoi.EB1DoorPermissionGroup.Nobody)
+        else
+            ZeroTrace.lockedDoors[doorId] = nil
+        end
+    end
+end
+
+-- Hourly: count down locked doors, unlock the expired ones, re-lock the rest.
+function ZeroTrace.tickDoors()
+    for doorId, hours in pairs(ZeroTrace.lockedDoors) do
+        if hours <= 1 then
+            local door = findDoor(doorId)
+            if door then
+                door:ResetAccessiblePermissionGroup()
+            end
+            ZeroTrace.lockedDoors[doorId] = nil
+        else
+            ZeroTrace.lockedDoors[doorId] = hours - 1
+        end
+    end
+    ZeroTrace.enforceLocks()
+end
+
+-- Business talk hacks. The game logs the crime itself (talk interaction), so only report.
+function ZeroTrace.talkHack(hackerId, text)
+    reportTrace(hackerId, text)
+    return true
+end
+
+-- The manager of the business where a Zoi currently is, or nil.
+---@param entityId number
+---@return FB1EntityId|nil
+local function bizManagerAt(entityId)
+    local zoi = findZoi(entityId)
+    if not zoi then
+        return nil
+    end
+    local bizManager = inzoi.getB2Manager("FB2HouseholdBizManager")
+    local biz = bizManager:FindHouseholdBizBySiteEntityIdPtr(zoi:GetLocatedSiteId())
+    if not biz or not biz.BizManagerEntityId or biz.BizManagerEntityId.Value <= 0 then
+        return nil
+    end
+    return biz.BizManagerEntityId
+end
+
+-- Staff hacks: the game only lets a business's manager fire staff or change pay,
+-- so the hack runs the vanilla staff command as if the manager had issued it.
+---@param hackerId number
+---@param employeeId number
+---@param command string  vanilla Execute command, e.g. "AdjustHouseholdBizSalaryLevel"
+---@param option string   its S1 value, e.g. "Up"
+---@param text string     toast text on success
+function ZeroTrace.staffHack(hackerId, employeeId, command, option, text)
+    local managerId = employeeId and bizManagerAt(employeeId)
+    if not managerId or managerId.Value == employeeId then
+        notify("[ZERO TRACE] they have no boss to fool here.")
+        return false
+    end
+    local context = inzoi.FB2ScriptContext(managerId, toEntityId(employeeId), inzoi.EB1ScriptReason.None)
+    local order = inzoi.FB1Execute()
+    order.BaseObject = inzoi.EB1BaseObject.Target
+    order.Command = inzoi.EB1ExecuteType[command]
+    order.S1 = option
+    order.Prob = 1
+    inzoi.FB2Script_HouseholdBiz["Execute_" .. command](context, order)
+    reportTrace(hackerId, text)
+    return true
+end
+
+-- Device, door, car and remote hacks. Their effect is a data script on the
+-- interaction (FinishScriptIds) or B1; here we only log the crime.
+---@param hackerId number
+---@param bagId string
+---@param targetId number
+---@param text string
+function ZeroTrace.objectHack(hackerId, bagId, targetId, text)
+    commitCrime(hackerId, bagId, targetId or hackerId)
+    reportTrace(hackerId, text)
+    return true
+end
+
+-- Trace cools down while the hacker lies low.
+---@param entityId number
+function ZeroTrace.coolDown(entityId)
+    local record = findRecord(entityId)
+    if record and record:GetCrimeScore(CRIME_ID) > 0 then
+        record:AddCrimeScore(CRIME_ID, -SETTINGS.coolPerHour)
+    end
+end
+
+local ADULT_STEPS = { Youth = true, Adult = true, Old = true, Elderly = true }
+
+-- Menu hacks only work against grown-up Zois.
+function ZeroTrace.isAdult(entityId)
+    local ok, _, data = inzoi.cli.execute("entity.get_character_info entity_id=" .. entityId)
+    local step = ok and string.match(data or "", '"growth_step":"(%a+)"')
+    return ADULT_STEPS[step or ""] == true
+end
+
+-- Plants messages that damage the target's closest friendship (never the hacker's own).
+function ZeroTrace.plantMessages(hackerId, targetId)
+    local ok, message, data = inzoi.cli.execute("relationships.list owner_id=" .. targetId)
+    if not ok then
+        return false, message
+    end
+    local friendId, best
+    for id, value in string.gmatch(data or "", '"target_id":(%d+).-"Friendship":{"value":(%-?[%d%.]+)') do
+        local otherId, friendship = tonumber(id), tonumber(value)
+        if otherId ~= hackerId and friendship > 0 and (not best or friendship > best) then
+            friendId, best = otherId, friendship
+        end
+    end
+    if not friendId then
+        notify("[ZERO TRACE] no friends to message.")
+        return false, "no friends"
+    end
+    return ZeroTrace.sabotage(hackerId, targetId, friendId)
+end
+
+-- Blackmail (talk): they pay up and never want to see you again.
+function ZeroTrace.blackmail(hackerId, targetId)
+    local amount = scaledPay(hackerId, SETTINGS.blackmailPay)
+    ZeroTrace.pay(targetId, -amount)
+    ZeroTrace.pay(hackerId, amount)
+    lowerRelationship(targetId, hackerId, "Friendship", SETTINGS.blackmailDrop)
+    reportTrace(hackerId, "[ZERO TRACE] " .. displayName(targetId) .. " paid "
+        .. Contracts.formatMoney(amount) .. " Mew to keep their secrets quiet.")
+    return true
+end
+
+-- The Zoi's spouse or closest romantic partner (not the hacker), or nil.
+local function findPartner(targetId, hackerId)
+    local ok, _, data = inzoi.cli.execute("relationships.list owner_id=" .. targetId)
+    if not ok then
+        return nil
+    end
+    -- One chunk per relationship: from one "target_id" to the next.
+    local text, entries, start = data or "", {}, nil
+    for position in string.gmatch(text, '()"target_id":') do
+        if start then
+            entries[#entries + 1] = string.sub(text, start, position - 1)
+        end
+        start = position
+    end
+    if start then
+        entries[#entries + 1] = string.sub(text, start)
+    end
+    local partnerId, partnerName, best
+    for _, entry in ipairs(entries) do
+        local id = tonumber(string.match(entry, '"target_id":(%d+)'))
+        local romance = tonumber(string.match(entry, '"Romance":{"value":(%-?[%d%.]+)')) or 0
+        if id and id ~= hackerId and romance > 10 and (not best or romance > best) then
+            partnerId, best = id, romance
+            partnerName = (string.match(entry, '"first_name":"([^"]*)"') or "") .. " "
+                .. (string.match(entry, '"last_name":"([^"]*)"') or "")
+        end
+    end
+    return partnerId, partnerName
+end
+
+-- Frame for Cheating (talk): fake texts make their partner think they are cheating.
+function ZeroTrace.frameCheating(hackerId, targetId)
+    local partnerId, partnerName = findPartner(targetId, hackerId)
+    if not partnerId then
+        notify("[ZERO TRACE] " .. displayName(targetId) .. " is single. Nobody to fool.")
+        return false
+    end
+    lowerRelationship(partnerId, targetId, "Romance", SETTINGS.cheatingRomanceDrop)
+    lowerRelationship(partnerId, targetId, "Friendship", SETTINGS.cheatingFriendDrop)
+    reportTrace(hackerId, "[ZERO TRACE] fake texts sent. " .. partnerName
+        .. " thinks " .. displayName(targetId) .. " is cheating.")
+    return true
+end
+
+-- Tip Off Police (phone): the Zoi you planted evidence on gets reported and picked up.
+function ZeroTrace.tipOff(hackerId)
+    local rec = Rank.record(hackerId)
+    local targetId = rec.lastFramed
+    if not targetId or not findRecord(targetId) then
+        notify("[ZERO TRACE] plant evidence on someone first, then tip off the police.")
+        return false
+    end
+    for _ = 1, 4 do
+        if ZeroTrace.getTrace(targetId) >= 100 then
+            break
+        end
+        commitCrime(targetId, "ZT_Talk_Frame", hackerId)
+    end
+    inzoi.cli.execute("buff.add entity_id=" .. targetId .. " buff_id=Buff_Witness_Call_Police")
+    rec.lastFramed = nil
+    commitCrime(hackerId, "ZT_Phone_TipOff", targetId)
+    reportTrace(hackerId, "[ZERO TRACE] anonymous tip sent. Police are on their way to "
+        .. displayName(targetId) .. ".")
+    return true
+end
+
+local STUDENT_STEPS = { Child = true, LowTeen = true, HighTeen = true }
+
+-- Hack School Grades (phone): every student in the hacker's household gets exam prep.
+function ZeroTrace.grades(hackerId)
+    local ok, _, data = inzoi.cli.execute("household.get_members")
+    local students = 0
+    for entry in string.gmatch(ok and data or "", "{[^{}]*}") do
+        local id = tonumber(string.match(entry, '"entity_id":(%d+)'))
+        if id and STUDENT_STEPS[string.match(entry, '"age_group":"(%a+)"') or ""] then
+            if pcall(runExecute, "FB2Script_School", "AddExamPreparation", id, id, nil, SETTINGS.gradesPrep) then
+                students = students + 1
+            end
+        end
+    end
+    if students == 0 then
+        notify("[ZERO TRACE] no students in your household to help.")
+        return false
+    end
+    commitCrime(hackerId, "ZT_Phone_Grades", hackerId)
+    reportTrace(hackerId, "[ZERO TRACE] school server patched: " .. students
+        .. " student(s) got +" .. SETTINGS.gradesPrep .. " exam prep.")
+    return true
+end
+
+-- Seal Court Records (phone, government): drops the hacker's pending court case.
+function ZeroTrace.court(hackerId)
+    local record = findRecord(hackerId)
+    if not record or not record:HasPendingImprisonment() then
+        notify("[ZERO TRACE] there is no open court case against you.")
+        return false
+    end
+    record:ClearPendingImprisonment()
+    commitCrime(hackerId, "ZT_Phone_Court", hackerId)
+    reportTrace(hackerId, "[ZERO TRACE] court file sealed. Case dismissed.")
+    return true
+end
+
+-- Camera Feed (CCTV): lists what Zois on this lot are doing; witnesses go blind for a while.
+function ZeroTrace.cameraFeed(hackerId, cameraId)
+    local lines = {}
+    local ok, _, data = inzoi.cli.execute("site.get_visitors")
+    for entry in string.gmatch(ok and data or "", "{[^{}]*}") do
+        local id = tonumber(string.match(entry, '"entity_id":(%d+)'))
+        if id and id ~= hackerId and #lines < 5 then
+            local name = string.match(entry, '"first_name":"([^"]*)"') or "?"
+            local okCur, _, current = inzoi.cli.execute("interaction.get_current entity_id=" .. id)
+            local bag = okCur and string.match(current or "", '"interaction_bag_id":"([^"]*)"') or "None"
+            lines[#lines + 1] = name .. "=" .. bag
+        end
+    end
+    Rank.record(hackerId).ghostHours = SETTINGS.cameraHours
+    commitCrime(hackerId, "ZT_Cam_Feed", cameraId or hackerId)
+    -- B1 turns interaction ids into readable names and shows the feed after the main toast.
+    inzoi.message.send_to_client(hackerId, "zt_camfeed", table.concat(lines, ";"))
+    reportTrace(hackerId, "[ZERO TRACE] camera feed tapped. Witnesses are blind for "
+        .. SETTINGS.cameraHours .. " hours.")
+    return true
+end
+
+-- True when the possessed hacker stands on a police station, city hall or court lot.
+function ZeroTrace.atGovSite()
+    local ok, _, data = inzoi.cli.execute("site.get_visitors")
+    local site = ok and string.match(data or "", '"site_id":"([^"]*)"') or ""
+    for _, pattern in ipairs(GOV_SITE_PATTERNS) do
+        if string.find(site, pattern, 1, true) then
+            return true
+        end
+    end
+    return false
+end
+
+-- Talk hacks are logged by the game before Lua sees them; take that trace back
+-- when the hack was refused (rank too low, wrong place).
+function ZeroTrace.refundTalk(hackerId, bagId)
+    if TALK[bagId] then
+        ZeroTrace.addTrace(hackerId, -(WEIGHTS[bagId] or 0))
+    end
+end
+
+-- A government hack tripped the firewall: no effect, double trace.
+function ZeroTrace.govFail(hackerId, bagId, targetId)
+    commitCrime(hackerId, bagId, targetId)
+    if not TALK[bagId] then
+        commitCrime(hackerId, bagId, targetId)
+    end
+    local rec = Rank.record(hackerId)
+    rec.heat = rec.heat + 1
+    local trace = ZeroTrace.getTrace(hackerId)
+    if trace >= 100 then
+        rec.reported = true
+    end
+    notify("[ZERO TRACE] FIREWALL TRIPPED! The hack failed and your trace spiked to "
+        .. math.min(trace, 100) .. "/100.")
+end
+
+-- After a successful hack: heat, XP, contract progress, one toast.
+---@param hackerId number
+---@param bagId string
+---@param targetId number|nil
+function ZeroTrace.afterHack(hackerId, bagId, targetId)
+    local rec = Rank.record(hackerId)
+    local weight = WEIGHTS[bagId] or 0
+    local text = ZeroTrace.pending or "[ZERO TRACE] done."
+    ZeroTrace.pending = nil
+    local notes = {}
+    if weight > 0 then
+        local before = ZeroTrace.getTrace(hackerId)
+        if rec.ghostHours > 0 then
+            ZeroTrace.addTrace(hackerId, -math.floor(weight / 2))
+            notes[#notes + 1] = "Cams blind: half trace."
+        elseif rec.heat > SETTINGS.heatFree then
+            local factor = math.min(1.5, (rec.heat - SETTINGS.heatFree) * SETTINGS.heatStep)
+            local extra = math.floor(weight * factor + 0.5)
+            ZeroTrace.addTrace(hackerId, extra)
+            notes[#notes + 1] = string.format("HEAT x%.2f.", 1 + factor)
+            -- Pushed over the edge by heat: file the report like a normal hack would.
+            if before < 100 and ZeroTrace.getTrace(hackerId) >= 100 then
+                commitCrime(hackerId, bagId, targetId)
+            end
+        end
+        rec.heat = rec.heat + 1
+    end
+    local trace = ZeroTrace.getTrace(hackerId)
+    if trace >= 100 then
+        rec.reported = true
+        text = text .. " You were traced! The police are looking for you."
+    else
+        if weight > 0 then
+            text = text .. " Trace " .. trace .. "/100."
+            local cred = weight >= 30 and 2 or 1
+            rec.hacks = rec.hacks + 1
+            local newRank = Rank.reward(hackerId, weight, cred)
+            notes[#notes + 1] = "+" .. weight .. " XP."
+            if newRank then
+                notes[#notes + 1] = "RANK UP: " .. newRank .. " " .. Rank.title(newRank) .. "!"
+            end
+        end
+    end
+    local progress = Contracts.onHack(hackerId, bagId, targetId)
+    if progress == "step" then
+        notes[#notes + 1] = "Job step done."
+    elseif progress == "done" then
+        local contract = Contracts.finish(hackerId)
+        ZeroTrace.pay(hackerId, contract.pay)
+        local newRank = Rank.reward(hackerId, contract.xp, contract.cred)
+        notes[#notes + 1] = "JOB COMPLETE: +" .. Contracts.formatMoney(contract.pay) .. " Mew, +"
+            .. contract.xp .. " XP, +" .. contract.cred .. " cred."
+        if newRank then
+            notes[#notes + 1] = "RANK UP: " .. newRank .. " " .. Rank.title(newRank) .. "!"
+        end
+    end
+    if #notes > 0 then
+        text = text .. " " .. table.concat(notes, " ")
+    end
+    notifyTo(hackerId, text)
+end
+
+return ZeroTrace

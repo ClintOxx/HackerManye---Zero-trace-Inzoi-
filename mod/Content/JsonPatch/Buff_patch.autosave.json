@@ -1,0 +1,59 @@
+{
+	"Struct": "Buff",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "Buff",
+			"Value":
+			{
+				"Id": "ZT_Buff_MasterKey",
+				"Comment": "",
+				"BuffBasicInfo":
+				{
+					"IsEssential": true,
+					"Duration": 180,
+					"ExpireTime":
+					{
+						"AfterDay": -1,
+						"TargetHour": -1,
+						"TargetMinute": -1
+					},
+					"TickInterval": 0,
+					"ScriptInterval": 0,
+					"EmotionId": "Normal",
+					"EmotionValue": 0,
+					"EmotionReasonPriority": "Invalid",
+					"Tags": [],
+					"TagIconId": "None"
+				},
+				"BuffDisplayInfo":
+				{
+					"DisplayTextId": "mod_Buff_ZT_Buff_MasterKey_DisplayTextId",
+					"ReasonTextId": "mod_Buff_ZT_Buff_MasterKey_ReasonTextId",
+					"IconId": "None",
+					"EmotionColorId1": "None",
+					"EmotionColorId2": "None",
+					"HiddenFromUI": false,
+					"AlarmIconMaterialId": "None",
+					"IsHighlight": false,
+					"EmotionReasonTitleTextId": "",
+					"EmotionReasonDescTextId": ""
+				},
+				"AddScriptIdList": [
+					"ZT_MasterKey_On"
+				],
+				"CancelScriptIdList": [
+					"ZT_MasterKey_Off"
+				],
+				"FinishScriptIdList": [
+					"ZT_MasterKey_Off"
+				],
+				"TickScriptIdList": [],
+				"IntervalScriptIdList": []
+			},
+			"Enabled": true
+		}
+	]
+}

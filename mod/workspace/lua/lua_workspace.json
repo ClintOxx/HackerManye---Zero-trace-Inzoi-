@@ -1,0 +1,52 @@
+{
+	"version": 1,
+	"files":
+	{
+		"B2/Main.lua":
+		{
+			"origin": "user",
+			"createdAt": "2026-12-01T07:34:42.038Z",
+			"analysis":
+			{
+				"errorCount": 0,
+				"warningCount": 0,
+				"analyzedAt": "2026-12-01T07:34:44.617Z",
+				"fileHash": "3f848391661c5aed740efa26de439501"
+			}
+		},
+		"B2/ZeroTraceHacks.lua":
+		{
+			"origin": "user",
+			"createdAt": "2026-12-01T07:34:42.044Z",
+			"analysis":
+			{
+				"errorCount": 0,
+				"warningCount": 0,
+				"analyzedAt": "2026-12-01T07:34:44.617Z",
+				"fileHash": "7d2c2c6013e6818a9277fe7132f359ea"
+			}
+		},
+		"B1/Main.lua":
+		{
+			"origin": "user",
+			"createdAt": "2026-12-01T07:34:42.044Z",
+			"analysis":
+			{
+				"errorCount": 0,
+				"warningCount": 0,
+				"analyzedAt": "2026-12-01T07:34:44.617Z",
+				"fileHash": "3432d2c1a2dcb101593ddc9efe342997"
+			}
+		},
+		"B1/Zoi/ZeroTraceToast.lua":
+		{
+			"origin": "user",
+			"createdAt": "2026-12-01T11:48:47.597Z"
+		},
+		"B2/Zoi/ZeroTraceRemote.lua":
+		{
+			"origin": "user",
+			"createdAt": "2026-12-01T17:47:55.917Z"
+		}
+	}
+}

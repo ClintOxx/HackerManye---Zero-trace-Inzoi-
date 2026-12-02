@@ -1,0 +1,61 @@
+{
+	"Struct": "Script",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "Script_Buff",
+			"Value":
+			{
+				"Id": "ZT_MasterKey_On",
+				"Comment": "ZeroTrace: master key on",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "SetDoorPrivilege",
+								"S1": "None",
+								"S2": "None",
+								"F1": 1,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "Script_Buff",
+			"Value":
+			{
+				"Id": "ZT_MasterKey_Off",
+				"Comment": "ZeroTrace: master key off",
+				"Scripts": [
+					{
+						"IfType": "If",
+						"Conditions": [],
+						"Executes": [
+							{
+								"BaseObject": "Self",
+								"Command": "SetDoorPrivilege",
+								"S1": "None",
+								"S2": "None",
+								"F1": 0,
+								"F2": 0,
+								"Prob": 1
+							}
+						]
+					}
+				]
+			},
+			"Enabled": true
+		}
+	]
+}

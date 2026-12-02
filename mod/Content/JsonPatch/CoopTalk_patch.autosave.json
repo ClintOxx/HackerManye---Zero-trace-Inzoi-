@@ -1,0 +1,693 @@
+{
+	"Struct": "CoopTalk",
+	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "CoopTalk",
+			"Value":
+			{
+				"Id": "ZT_Coop_GetFired",
+				"Comment": "ZeroTrace: Get Them Fired",
+				"CoopTalkInfo":
+				{
+					"bOneTime": false,
+					"bFixedStand": false,
+					"bCancelCurrentInteraction": false,
+					"TalkMood": "Positive",
+					"CoopTalkTags": [],
+					"TargetInteractionBagId": "Store_01_FeedBack",
+					"bNotPlayingHostAnim": false,
+					"HostAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "Normal1_Fit",
+									"VoiceId": "Normal1_Fit_Speaker",
+									"Weight": 1
+								},
+								{
+									"AnimId": "Normal2_Fit",
+									"VoiceId": "Normal2_Fit_Speaker",
+									"Weight": 1
+								},
+								{
+									"AnimId": "Normal3_Fit",
+									"VoiceId": "Normal3_Fit_Speaker",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"HostUpperBodyAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "TalkPool_Normal_Sit_Speaker",
+									"VoiceId": "Normal1_Fit_Speaker_Short",
+									"Weight": 1
+								},
+								{
+									"AnimId": "TalkPool_Normal_Sit_Speaker_02",
+									"VoiceId": "Normal2_Fit_Speaker_Short",
+									"Weight": 1
+								},
+								{
+									"AnimId": "TalkPool_Normal_Sit_Speaker_03",
+									"VoiceId": "Normal3_Fit_Speaker_Short",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"HostFaceAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "Normal_Fit_Face",
+									"VoiceId": "None",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"HostNotifyScriptIds": [],
+					"bNotPlayingTargetAnim": false,
+					"TargetAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "Normal1_Feedback_Fit",
+									"VoiceId": "Normal1_Fit_Listener",
+									"Weight": 1
+								},
+								{
+									"AnimId": "Normal2_Feedback_Fit",
+									"VoiceId": "Normal2_Fit_Listener",
+									"Weight": 1
+								},
+								{
+									"AnimId": "Normal3_Feedback_Fit",
+									"VoiceId": "Normal3_Fit_Listener",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"TargetUpperBodyAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "TalkPool_Normal_Sit_Listener",
+									"VoiceId": "Normal1_Fit_Listener_Short",
+									"Weight": 1
+								},
+								{
+									"AnimId": "TalkPool_Normal_Sit_Listener_02",
+									"VoiceId": "Normal2_Fit_Listener_Short",
+									"Weight": 1
+								},
+								{
+									"AnimId": "TalkPool_Normal_Sit_Listener_03",
+									"VoiceId": "Normal3_Fit_Listener_Short",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"TargetFaceAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "Normal_Fit_Face_Feedback",
+									"VoiceId": "None",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"TargetNotifyScriptIds": [],
+					"SpeakerIconInfo":
+					{
+						"IconId": "None",
+						"Probability": 0
+					},
+					"ListenerIconInfo":
+					{
+						"IconId": "InnerThoughtIcon_Friend_Business_Family_Positive",
+						"Probability": 1
+					},
+					"WalkingIconInfo":
+					{
+						"IconId": "None",
+						"Probability": 0
+					},
+					"StartScriptIds": [],
+					"FinishScriptIds": [],
+					"StartHowlingInfos": []
+				}
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "CoopTalk",
+			"Value":
+			{
+				"Id": "ZT_Coop_PayRaise",
+				"Comment": "ZeroTrace: Pay Raise",
+				"CoopTalkInfo":
+				{
+					"bOneTime": false,
+					"bFixedStand": false,
+					"bCancelCurrentInteraction": false,
+					"TalkMood": "Positive",
+					"CoopTalkTags": [],
+					"TargetInteractionBagId": "Store_01_FeedBack",
+					"bNotPlayingHostAnim": false,
+					"HostAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "Normal1_Fit",
+									"VoiceId": "Normal1_Fit_Speaker",
+									"Weight": 1
+								},
+								{
+									"AnimId": "Normal2_Fit",
+									"VoiceId": "Normal2_Fit_Speaker",
+									"Weight": 1
+								},
+								{
+									"AnimId": "Normal3_Fit",
+									"VoiceId": "Normal3_Fit_Speaker",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"HostUpperBodyAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "TalkPool_Normal_Sit_Speaker",
+									"VoiceId": "Normal1_Fit_Speaker_Short",
+									"Weight": 1
+								},
+								{
+									"AnimId": "TalkPool_Normal_Sit_Speaker_02",
+									"VoiceId": "Normal2_Fit_Speaker_Short",
+									"Weight": 1
+								},
+								{
+									"AnimId": "TalkPool_Normal_Sit_Speaker_03",
+									"VoiceId": "Normal3_Fit_Speaker_Short",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"HostFaceAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "Normal_Fit_Face",
+									"VoiceId": "None",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"HostNotifyScriptIds": [],
+					"bNotPlayingTargetAnim": false,
+					"TargetAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "Normal1_Feedback_Fit",
+									"VoiceId": "Normal1_Fit_Listener",
+									"Weight": 1
+								},
+								{
+									"AnimId": "Normal2_Feedback_Fit",
+									"VoiceId": "Normal2_Fit_Listener",
+									"Weight": 1
+								},
+								{
+									"AnimId": "Normal3_Feedback_Fit",
+									"VoiceId": "Normal3_Fit_Listener",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"TargetUpperBodyAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "TalkPool_Normal_Sit_Listener",
+									"VoiceId": "Normal1_Fit_Listener_Short",
+									"Weight": 1
+								},
+								{
+									"AnimId": "TalkPool_Normal_Sit_Listener_02",
+									"VoiceId": "Normal2_Fit_Listener_Short",
+									"Weight": 1
+								},
+								{
+									"AnimId": "TalkPool_Normal_Sit_Listener_03",
+									"VoiceId": "Normal3_Fit_Listener_Short",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"TargetFaceAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "Normal_Fit_Face_Feedback",
+									"VoiceId": "None",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"TargetNotifyScriptIds": [],
+					"SpeakerIconInfo":
+					{
+						"IconId": "None",
+						"Probability": 0
+					},
+					"ListenerIconInfo":
+					{
+						"IconId": "InnerThoughtIcon_Friend_Business_Family_Positive",
+						"Probability": 1
+					},
+					"WalkingIconInfo":
+					{
+						"IconId": "None",
+						"Probability": 0
+					},
+					"StartScriptIds": [],
+					"FinishScriptIds": [],
+					"StartHowlingInfos": []
+				}
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "CoopTalk",
+			"Value":
+			{
+				"Id": "ZT_Coop_PayCut",
+				"Comment": "ZeroTrace: Pay Cut",
+				"CoopTalkInfo":
+				{
+					"bOneTime": false,
+					"bFixedStand": false,
+					"bCancelCurrentInteraction": false,
+					"TalkMood": "Positive",
+					"CoopTalkTags": [],
+					"TargetInteractionBagId": "Store_01_FeedBack",
+					"bNotPlayingHostAnim": false,
+					"HostAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "Normal1_Fit",
+									"VoiceId": "Normal1_Fit_Speaker",
+									"Weight": 1
+								},
+								{
+									"AnimId": "Normal2_Fit",
+									"VoiceId": "Normal2_Fit_Speaker",
+									"Weight": 1
+								},
+								{
+									"AnimId": "Normal3_Fit",
+									"VoiceId": "Normal3_Fit_Speaker",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"HostUpperBodyAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "TalkPool_Normal_Sit_Speaker",
+									"VoiceId": "Normal1_Fit_Speaker_Short",
+									"Weight": 1
+								},
+								{
+									"AnimId": "TalkPool_Normal_Sit_Speaker_02",
+									"VoiceId": "Normal2_Fit_Speaker_Short",
+									"Weight": 1
+								},
+								{
+									"AnimId": "TalkPool_Normal_Sit_Speaker_03",
+									"VoiceId": "Normal3_Fit_Speaker_Short",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"HostFaceAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "Normal_Fit_Face",
+									"VoiceId": "None",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"HostNotifyScriptIds": [],
+					"bNotPlayingTargetAnim": false,
+					"TargetAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "Normal1_Feedback_Fit",
+									"VoiceId": "Normal1_Fit_Listener",
+									"Weight": 1
+								},
+								{
+									"AnimId": "Normal2_Feedback_Fit",
+									"VoiceId": "Normal2_Fit_Listener",
+									"Weight": 1
+								},
+								{
+									"AnimId": "Normal3_Feedback_Fit",
+									"VoiceId": "Normal3_Fit_Listener",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"TargetUpperBodyAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "TalkPool_Normal_Sit_Listener",
+									"VoiceId": "Normal1_Fit_Listener_Short",
+									"Weight": 1
+								},
+								{
+									"AnimId": "TalkPool_Normal_Sit_Listener_02",
+									"VoiceId": "Normal2_Fit_Listener_Short",
+									"Weight": 1
+								},
+								{
+									"AnimId": "TalkPool_Normal_Sit_Listener_03",
+									"VoiceId": "Normal3_Fit_Listener_Short",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"TargetFaceAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "Normal_Fit_Face_Feedback",
+									"VoiceId": "None",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"TargetNotifyScriptIds": [],
+					"SpeakerIconInfo":
+					{
+						"IconId": "None",
+						"Probability": 0
+					},
+					"ListenerIconInfo":
+					{
+						"IconId": "InnerThoughtIcon_Friend_Business_Family_Positive",
+						"Probability": 1
+					},
+					"WalkingIconInfo":
+					{
+						"IconId": "None",
+						"Probability": 0
+					},
+					"StartScriptIds": [],
+					"FinishScriptIds": [],
+					"StartHowlingInfos": []
+				}
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "CoopTalk",
+			"Value":
+			{
+				"Id": "ZT_Coop_RuinVisit",
+				"Comment": "ZeroTrace: Ruin Their Visit",
+				"CoopTalkInfo":
+				{
+					"bOneTime": false,
+					"bFixedStand": false,
+					"bCancelCurrentInteraction": false,
+					"TalkMood": "Positive",
+					"CoopTalkTags": [],
+					"TargetInteractionBagId": "Store_01_FeedBack",
+					"bNotPlayingHostAnim": false,
+					"HostAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "Normal1_Fit",
+									"VoiceId": "Normal1_Fit_Speaker",
+									"Weight": 1
+								},
+								{
+									"AnimId": "Normal2_Fit",
+									"VoiceId": "Normal2_Fit_Speaker",
+									"Weight": 1
+								},
+								{
+									"AnimId": "Normal3_Fit",
+									"VoiceId": "Normal3_Fit_Speaker",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"HostUpperBodyAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "TalkPool_Normal_Sit_Speaker",
+									"VoiceId": "Normal1_Fit_Speaker_Short",
+									"Weight": 1
+								},
+								{
+									"AnimId": "TalkPool_Normal_Sit_Speaker_02",
+									"VoiceId": "Normal2_Fit_Speaker_Short",
+									"Weight": 1
+								},
+								{
+									"AnimId": "TalkPool_Normal_Sit_Speaker_03",
+									"VoiceId": "Normal3_Fit_Speaker_Short",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"HostFaceAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "Normal_Fit_Face",
+									"VoiceId": "None",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"HostNotifyScriptIds": [],
+					"bNotPlayingTargetAnim": false,
+					"TargetAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "Normal1_Feedback_Fit",
+									"VoiceId": "Normal1_Fit_Listener",
+									"Weight": 1
+								},
+								{
+									"AnimId": "Normal2_Feedback_Fit",
+									"VoiceId": "Normal2_Fit_Listener",
+									"Weight": 1
+								},
+								{
+									"AnimId": "Normal3_Feedback_Fit",
+									"VoiceId": "Normal3_Fit_Listener",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"TargetUpperBodyAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "TalkPool_Normal_Sit_Listener",
+									"VoiceId": "Normal1_Fit_Listener_Short",
+									"Weight": 1
+								},
+								{
+									"AnimId": "TalkPool_Normal_Sit_Listener_02",
+									"VoiceId": "Normal2_Fit_Listener_Short",
+									"Weight": 1
+								},
+								{
+									"AnimId": "TalkPool_Normal_Sit_Listener_03",
+									"VoiceId": "Normal3_Fit_Listener_Short",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"TargetFaceAnimInfo": [
+						{
+							"HostGenderFilter": "Default",
+							"HostBodyAgeFilter": "Default",
+							"TargetGenderFilter": "Default",
+							"TargetBodyAgeFilter": "Default",
+							"AnimEntries": [
+								{
+									"AnimId": "Normal_Fit_Face_Feedback",
+									"VoiceId": "None",
+									"Weight": 1
+								}
+							]
+						}
+					],
+					"TargetNotifyScriptIds": [],
+					"SpeakerIconInfo":
+					{
+						"IconId": "None",
+						"Probability": 0
+					},
+					"ListenerIconInfo":
+					{
+						"IconId": "InnerThoughtIcon_Friend_Business_Family_Positive",
+						"Probability": 1
+					},
+					"WalkingIconInfo":
+					{
+						"IconId": "None",
+						"Probability": 0
+					},
+					"StartScriptIds": [],
+					"FinishScriptIds": [
+						"ZT_Biz_RuinVisit"
+					],
+					"StartHowlingInfos": []
+				}
+			},
+			"Enabled": true
+		}
+	]
+}
