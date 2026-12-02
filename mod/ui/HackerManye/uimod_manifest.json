@@ -1,0 +1,23 @@
+{
+	"name": "HackerManye",
+	"version": "1.0.0",
+	"description": "HackerManye: Zero Trace phone app",
+	"author": "ClintOxx",
+	"entry": "index.html",
+	"user_hideable": false,
+	"display": {
+		"width": 1920,
+		"height": 1080,
+		"transparent": true,
+		"input_policy": "overlay"
+	},
+	"triggers": [
+		{
+			"id": "hackermanye",
+			"type": "mobileapp",
+			"title": "HackerManye",
+			"icon": "icon.png",
+			"action": "show"
+		}
+	]
+}

@@ -119,6 +119,9 @@ function M.on_lua_message(self, owner, msgType, content)
             end
         end
         sendState(id)
+        if command == "state" then
+            ZeroTrace.resendMinigame(id)
+        end
         return
     end
     if kind ~= "zt_remote_ok" then

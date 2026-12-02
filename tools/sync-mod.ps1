@@ -7,8 +7,8 @@ param([switch]$Restore)
 $project = 'C:\Games\inZOIModKit\inZOIModKit\Mods\ZeroTrace_B5204066'
 $mirror  = Join-Path (Split-Path $PSScriptRoot -Parent) 'mod'
 
-# Source only: Lua workspace, data patches + string table, plugin meta and icon.
-$dirs  = @('workspace\lua', 'Content', 'Meta', 'Resources')
+# Source only: Lua workspace, phone app (ui), data patches + string table, plugin meta and icon.
+$dirs  = @('workspace\lua', 'ui', 'Content', 'Meta', 'Resources')
 $files = @('ZeroTrace_B5204066.uplugin')
 
 if ($Restore) { $from, $to = $mirror, $project } else { $from, $to = $project, $mirror }

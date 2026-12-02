@@ -9,10 +9,23 @@ Your Zoi becomes a hacker: skim money, wipe records, frame rivals, blackmail, lo
 ## Quick start
 
 1. Install, load any save.
-2. **Click your own Zoi** → phone hacks, including **Check Contracts** for Dark Net jobs.
-3. **Click an object** (TV, door, register, parked car, security camera) → world hacks.
-4. **Talk to a Zoi** → *Conflict* talk options for social hacks.
-5. Watch the toast after each hack: it shows your **Trace /100**, XP and job progress.
+2. Open your phone: the **HackerManye** app is on the home screen (see below).
+3. **Click your own Zoi** → phone hacks, including **Check Contracts** for Dark Net jobs.
+4. **Click an object** (TV, door, register, parked car, security camera) → world hacks.
+5. **Talk to a Zoi** → *Conflict* talk options for social hacks.
+6. Watch the toast after each hack: it shows your **Trace /100**, XP and job progress.
+
+---
+
+## 📱 The HackerManye phone app
+
+A neon synthwave hacker terminal that lives **in your phone's app grid** (it's a real phone app, so it also works with phone mods such as *inZOI Smartphone Extended*).
+
+- **STATUS:** rank title, XP bar, street cred, Trace /100, heat, pay multiplier, firewall odds.
+- **JOBS:** your Dark Net contract with each step ticked off; **Find a Job** or **Abandon** right there.
+- **RADAR:** a live sweep of hackable targets around you (devices, doors, cameras, registers, cars, Zois) with their ICE level. The range grows with your rank.
+- **LOG:** every hack alert, colour-coded (cyan info, amber warning, red danger).
+- **Breach mini-game:** after a big hack the target puts up **ICE**. Open HackerManye within 60 s and tap the code in order before the timer runs out. Win and half that hack's trace is scrubbed; lose (or close the app mid-breach) and it leaves extra trace and heat. Harder targets and lower ranks get longer codes; at length 5+ the grid reshuffles after every pick. Skip it and nothing changes.
 
 ---
 

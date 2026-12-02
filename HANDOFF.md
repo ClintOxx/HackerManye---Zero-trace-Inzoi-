@@ -109,6 +109,8 @@ Source: `app/hackermanye/` (index.html, style.css, app.js, icon.png; icon drawn 
 Packaged as a UIMod workspace in the ZeroTrace project (see below for status).
 
 ### How it hooks into the phone
+- The official `mobileapp` trigger replaced the earlier plan (Zoigram/Dreami-style B1 Lua icon
+  injection, see TIER2-phone-findings.md). No Lua touches the phone UI.
 - UI-mod trigger `{"id":"hackermanye","type":"mobileapp","title":"HackerManye","icon":"icon.png","action":"show"}`
   (game build 27076420+). The icon is a native B1Button in the phone grid, so phone-paging mods
   (Smartphone Extended, Nexus 1756) treat it like any other app. Tapping shows the view and fires
@@ -132,16 +134,38 @@ Packaged as a UIMod workspace in the ZeroTrace project (see below for status).
 - Radar reads `entity.scan_objects/characters/vehicles` straight from JS (radius 10 + 4 x rank).
 
 ### Mini-game
-- B2 Main `onStarted` calls `ZeroTrace.startMinigame` for big hacks the player starts (rank gate passed).
+- B2 Main `onFinished` calls `ZeroTrace.startMinigame` after a big hack succeeds (trace < 100).
+  It used to start in `onStarted`, but opening the phone during a phone hack cancels the hack, so the
+  breach is offered once the hack is done and its result applies at once.
+- `interaction.started` also fires for CLI-queued hacks the game then refuses (`Self_CantAction`):
+  another reason not to hang anything on it. CLI-queued phone hacks were refused for Ri-won all
+  session; start them from her own menu (Smartphone > Skim Funds) instead.
+- A mobileapp view can't show itself (`inzoi.view.show()` does nothing) and gets NO Lua messages while
+  hidden. So B2 keeps the game pending (`ZeroTrace.minigames[id].payload`), toasts "ICE on the X. Breach
+  it in the HackerManye phone app within 60 s", and `resendMinigame` sends it again on every `state`
+  request from the open app. Not opened within 60 s (os.time) = dropped, no bonus/penalty. Skip sends
+  `mg skip:<bag>`. Closing the app mid-game counts as a loss.
   Level = clamp(1 + floor(weight/15) + (rank<=3) - (rank>=8), 1, 4); code length 2+level; time
   2.5 + 1.5 x length + 0.25 x rank s. Win scrubs ceil(weight/2) trace; loss adds that much and +1 heat.
-  Skip = no bonus/penalty. Result applies whether it arrives before or after the hack finishes.
+  Skip = no bonus/penalty. Result applies as soon as it arrives.
+- **Package with the game closed.** A package run while the game was open "succeeded" but left out
+  `lua/B1/Zoi/` and `lua/B2/Zoi/`: bindings still registered, but no toasts and the app stuck on
+  "Connecting to the Dark Net". After packaging, check both `Zoi/` scripts are in the installed `lua/`.
 
 ### Gotchas
 - Cohtml ignores var() inside shorthand (`background:`, `border:`): colours are written out.
 - Keep the scaffold `window.js` (hover forwarding + click synthesis). Clicks need a hover first.
+- Hide with `inzoi.view.command('hide')`; `inzoi.view.hide()` leaves a mobileapp view on screen.
+- Taps on the app's header row never reach it (the phone's own top-row widgets, e.g. the weather
+  button, win the hit test), so the close button lives in the tab bar.
+- The overlay covers the phone's own X; the phone button (bottom bar) closes the phone, and the app
+  follows via its phone_open poll.
+- `interaction.execute` fails with NotSimulatedEntity for Zois the B2 side isn't simulating (Connor).
+  Modtest now has Ri-won Baek (19225) in Mitchell's household as the phone-capable test Zoi (saved).
+- The packaged mod's `ui/` files are encrypted too (IZUI header): test UI changes in a spike mod.
 - Only one B1 Zoi:* binding per Zoi ticks (ours); never depend on a second one.
-- Mitchell (20522) in Modtest is phone-restricted ("Imprisoned"): test the phone as Connor (19135).
+- Mitchell (20522) in Modtest is phone-restricted ("Imprisoned" from the prisoner outfit, not a
+  crime status): test the phone as Ri-won (19225).
 - No BlueClient.log in shipping: Lua print goes to `%LOCALAPPDATA%\BlueClient\Saved\inzoi_lua.log`.
 
 ## >>> RESUME HERE (2026-12-02, Dec 2 build regression test) <<<

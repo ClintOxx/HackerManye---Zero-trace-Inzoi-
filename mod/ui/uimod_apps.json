@@ -1,0 +1,9 @@
+{
+	"apps": [
+		{
+			"name": "HackerManye",
+			"default": true,
+			"enabled": true
+		}
+	]
+}

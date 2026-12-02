@@ -127,7 +127,6 @@ function M.on_lua_message(self, owner, msgType, content)
         pcall(function()
             id = owner:GetEntityId().Value
         end)
-        print("[ZeroTrace] state: " .. tostring(content))
         State.set(tonumber(id), content)
     elseif kind == "zt_bubble" then
         bubble(content)

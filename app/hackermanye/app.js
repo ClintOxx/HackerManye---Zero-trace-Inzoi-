@@ -105,7 +105,8 @@
     function showView() { try { inzoi.view.show(); } catch (e) {} }
     function hideView() {
         try { inzoi.view.hover(false); } catch (e) {}
-        try { inzoi.view.hide(); } catch (e) {}
+        // The documented call; inzoi.view.hide() alone does not always hide a mobileapp view.
+        try { inzoi.view.command('hide'); } catch (e) { try { inzoi.view.hide(); } catch (e2) {} }
     }
 
     // ------------------------------------------------------------------ state
@@ -392,15 +393,16 @@
     function hexPair() { return HEX[Math.floor(Math.random() * 16)] + HEX[Math.floor(Math.random() * 16)]; }
     function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
 
+    // A mobileapp view can't show itself and gets no Lua messages while hidden, so B2 keeps a
+    // pending mini-game and sends it again each time the open app asks for state.
     function startGame(d) {
-        if (game && !game.over) { return; }
+        if (game || !visible) { return; }
         var len = Math.max(3, Math.min(7, parseInt(d.length, 10) || 4));
         var seconds = Math.max(4, parseFloat(d.seconds) || 9);
         var code = [];
         while (code.length < len) { var p = hexPair(); if (code.indexOf(p) < 0) { code.push(p); } }
         game = { bag: String(d.bag || ''), label: String(d.label || 'TARGET'), code: code, pos: 0, total: seconds, left: seconds,
-            shuffleGrid: len >= 5, wasVisible: visible, over: false };
-        if (!visible) { place(rect); showView(); }
+            shuffleGrid: len >= 5, over: false };
         $('hm-game').className = '';
         buildGrid();
         drawGame();
@@ -470,14 +472,13 @@
         game.over = true;
         game.win = !!win;
         game.skipped = !!skipped;
-        if (!skipped) { send('mg', (win ? 'win' : 'lose') + ':' + game.bag); }
+        send('mg', (skipped ? 'skip' : (win ? 'win' : 'lose')) + ':' + game.bag);
         drawGame();
         var g = game;
         setTimeout(function () {
             if (game !== g) { return; }
             game = null;
             $('hm-game').className = 'hm-hidden';
-            if (!g.wasVisible && !visible) { hideView(); }
         }, 1800);
     }
 
@@ -497,7 +498,9 @@
     function closeApp() {
         visible = false;
         $('hm-banner').className = 'hm-hidden';
-        if (!game) { hideView(); }
+        // Closing the phone mid-breach lets the ICE trace you.
+        if (game && !game.over) { endGame(false); }
+        hideView();
         if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
     }
     // While open: follow the phone (close with it), keep data fresh.

@@ -166,14 +166,6 @@ local function onStarted(payload)
         if ZeroTrace.GOVERNMENT[bagId] then
             inzoi.message.send_to_client(remoteRoute(actorId), "zt_govsites_req", tostring(actorId))
         end
-        -- The HackerManye app pops a timed code-match mini-game (skipped when the rank gate refuses).
-        local need = ZeroTrace.REQUIRED_RANK[bagId]
-        if not need or Rank.record(actorId).rank >= need then
-            local ok, err = pcall(ZeroTrace.startMinigame, actorId, bagId, MINIGAME_LABELS[bagId])
-            if not ok then
-                print("[ZeroTrace] minigame: " .. tostring(err))
-            end
-        end
     end
 end
 
@@ -233,6 +225,14 @@ local function onFinished(payload)
         local ok, err = pcall(ZeroTrace.afterHack, hackerId, bagId, targetId)
         if not ok then
             print("[ZeroTrace] " .. tostring(err))
+        end
+        -- Big hacks then offer the HackerManye app's timed code-match mini-game. It starts only
+        -- after the hack ends: opening the phone during a phone hack cancels the hack.
+        if BIG_HACKS[bagId] and ZeroTrace.getTrace(hackerId) < 100 then
+            local mgOk, mgErr = pcall(ZeroTrace.startMinigame, hackerId, bagId, MINIGAME_LABELS[bagId])
+            if not mgOk then
+                print("[ZeroTrace] minigame: " .. tostring(mgErr))
+            end
         end
     end
 end

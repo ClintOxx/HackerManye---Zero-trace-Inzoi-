@@ -16,6 +16,18 @@
 			"IsFirstCreated": 1,
 			"SuppressResourceCopyDialog": 0,
 			"DLCCode": "None"
+		},
+		{
+			"Id": "HackerManyeApp",
+			"BookId": "None",
+			"Class": "UIMod",
+			"Categories": [],
+			"DisplayName": "HackerManyeApp",
+			"TableName": "None",
+			"ThumbnailPath": "None",
+			"IsFirstCreated": 1,
+			"SuppressResourceCopyDialog": 0,
+			"DLCCode": "None"
 		}
 	]
 }

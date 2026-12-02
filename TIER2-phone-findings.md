@@ -1,5 +1,12 @@
 # Tier 2: how phone-app mods put an app in the native phone (2026-12-01)
 
+> **Superseded (2026-12-02):** game build 27076420 added an official UI-mod trigger,
+> `{"type":"mobileapp","title":...,"icon":"icon.png","action":"show"}`, which puts the app's icon in the
+> native phone grid and shows the HTML view when it is tapped. HackerManye uses that trigger. The
+> Zoigram/Dreami-style Lua icon injection described below is no longer used or needed. Current
+> design, data paths and gotchas: HANDOFF.md, section "Tier 2: HackerManye phone app".
+
+
 Studied (read only, not run): Zoigram v1.2 (Nexus 1474), `H:\Downloads\Mods\Zoigram 1474 1.2 2026-09-25T13-53Z yPcsQzf1e\InzoiSocial_YV6DPJ`. Its Lua is plain text (bundled into `lua/B1/PhoneIntegration.lua`, ~745 KB). Smartphone Extended's Lua is encrypted. Learn the technique only; write our own code.
 
 ## Key finding: it is NOT a UI Mod
