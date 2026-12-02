@@ -1,7 +1,7 @@
 {
 	"Struct": "InteractionBag",
 	"BaseVersion": "20261026.16562.W.MODKIT.EGS",
-	"SaveVersion": "20261026.16562.W.MODKIT.EGS",
+	"SaveVersion": "20261126.17532.W.MODKIT.EGS",
 	"PatchList": [
 		{
 			"Method": "Append",
@@ -855,6 +855,216 @@
 				"ActionHintText": "None",
 				"CurrentStateHintText": "None",
 				"ActionHintTextForSLM": "Sending fake texts to frame someone for cheating",
+				"ActionHintTextList": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag_Talk",
+			"Value":
+			{
+				"Id": "ZT_Talk_Smear",
+				"Comment": "ZeroTrace: Smear on Bubbly. Fake leak post + reputation hit.",
+				"InteractionRewards": [],
+				"PreferenceRewards": [],
+				"InteractionBagTags": [],
+				"AddOnAnimId": "Default",
+				"TPOTags": [],
+				"CustomTPOPlanTag": "None",
+				"AutonomyGroupTag": "None",
+				"GroupID": "None",
+				"PostureGroupId": "TalkGroup",
+				"InteractionBagCategory": "None",
+				"StrongEmotionFilters": [],
+				"EnqueueConditionIds": [],
+				"InteractionVisibleConditionIds": [],
+				"InteractionEnableConditionIds": [],
+				"AutonomyTimeRanges": [],
+				"AgingConditionFlags": 480,
+				"AutonomyAgingConditionFlags": 0,
+				"ZoiGroupFlags": 0,
+				"ZoiGroupRotationCoopId": "None",
+				"bAddSameInteractionToGroupMember": false,
+				"CompetitionRuleId": "None",
+				"RepeatCount": 1,
+				"InteractionSequence": [
+					{
+						"Id": "None",
+						"Probability": 1,
+						"bSequencial": true,
+						"EnableConditionId": "None",
+						"SequenceStartInfos": [
+							{
+								"ConditionId": "SiteRoleNPC",
+								"StartLabel": "B"
+							}
+						],
+						"MainInteractionId": "None",
+						"InteractionInfos": [
+							{
+								"InteractionId": "TalkBase_Talkable",
+								"Label": "A",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							},
+							{
+								"InteractionId": "TalkBase",
+								"Label": "B",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							}
+						],
+						"CoopId": "Co_Store_01",
+						"bIsTalk": true,
+						"NextInteractionBagId": "None"
+					}
+				],
+				"DisplayInfo":
+				{
+					"DisplayCategoryTextId": "",
+					"DisplayTextId": "mod_InteractionBag_DisplayInfo_ZT_Talk_Smear_DisplayTextId",
+					"OverrideQueueTextId": "",
+					"Icon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_Talk_Conflict.Action_Talk_Conflict'",
+					"InteractionQueueIcon": "None",
+					"PanelIcon": "None",
+					"PanelIconId": "None",
+					"PanelIconColorId": "None",
+					"LeftMarkerId": "None",
+					"PanelIconWithBG":
+					{
+						"IconId": "None",
+						"BGColor1Id": "None",
+						"BGColor2Id": "None"
+					},
+					"bHideUI": false
+				},
+				"bRejectable": false,
+				"bUniqueInQueue": false,
+				"bForFixedDesk": false,
+				"bNonCancelable": false,
+				"SelectedScriptId": "None",
+				"StartScriptIds": [],
+				"FinishScriptIds": [],
+				"StartHowlingInfos": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"bIgnoreConsumeCurrencyCheck": false,
+				"bGhostAvailable": false,
+				"AutonomyCooltimeMin": 0,
+				"bAlwaysExposeToSLM": false,
+				"AutonomySLMCooltimeMin": 0,
+				"ActionsPerformedInThePastHourText": "None",
+				"ActionHintText": "None",
+				"CurrentStateHintText": "None",
+				"ActionHintTextForSLM": "Leaking fake dirt about someone on Bubbly",
+				"ActionHintTextList": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "InteractionBag_Talk",
+			"Value":
+			{
+				"Id": "ZT_Talk_Boost",
+				"Comment": "ZeroTrace: Boost on Bubbly. Bot fan post + reputation boost.",
+				"InteractionRewards": [],
+				"PreferenceRewards": [],
+				"InteractionBagTags": [],
+				"AddOnAnimId": "Default",
+				"TPOTags": [],
+				"CustomTPOPlanTag": "None",
+				"AutonomyGroupTag": "None",
+				"GroupID": "None",
+				"PostureGroupId": "TalkGroup",
+				"InteractionBagCategory": "None",
+				"StrongEmotionFilters": [],
+				"EnqueueConditionIds": [],
+				"InteractionVisibleConditionIds": [],
+				"InteractionEnableConditionIds": [],
+				"AutonomyTimeRanges": [],
+				"AgingConditionFlags": 480,
+				"AutonomyAgingConditionFlags": 0,
+				"ZoiGroupFlags": 0,
+				"ZoiGroupRotationCoopId": "None",
+				"bAddSameInteractionToGroupMember": false,
+				"CompetitionRuleId": "None",
+				"RepeatCount": 1,
+				"InteractionSequence": [
+					{
+						"Id": "None",
+						"Probability": 1,
+						"bSequencial": true,
+						"EnableConditionId": "None",
+						"SequenceStartInfos": [
+							{
+								"ConditionId": "SiteRoleNPC",
+								"StartLabel": "B"
+							}
+						],
+						"MainInteractionId": "None",
+						"InteractionInfos": [
+							{
+								"InteractionId": "TalkBase_Talkable",
+								"Label": "A",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							},
+							{
+								"InteractionId": "TalkBase",
+								"Label": "B",
+								"SuccessNextLabel": "None",
+								"FailNextLabel": "None",
+								"bIsOptional": false
+							}
+						],
+						"CoopId": "Co_Store_01",
+						"bIsTalk": true,
+						"NextInteractionBagId": "None"
+					}
+				],
+				"DisplayInfo":
+				{
+					"DisplayCategoryTextId": "",
+					"DisplayTextId": "mod_InteractionBag_DisplayInfo_ZT_Talk_Boost_DisplayTextId",
+					"OverrideQueueTextId": "",
+					"Icon": "/Script/Engine.Texture2D'/Game/UI/Icon/Object/Action_Talk_Conflict.Action_Talk_Conflict'",
+					"InteractionQueueIcon": "None",
+					"PanelIcon": "None",
+					"PanelIconId": "None",
+					"PanelIconColorId": "None",
+					"LeftMarkerId": "None",
+					"PanelIconWithBG":
+					{
+						"IconId": "None",
+						"BGColor1Id": "None",
+						"BGColor2Id": "None"
+					},
+					"bHideUI": false
+				},
+				"bRejectable": false,
+				"bUniqueInQueue": false,
+				"bForFixedDesk": false,
+				"bNonCancelable": false,
+				"SelectedScriptId": "None",
+				"StartScriptIds": [],
+				"FinishScriptIds": [],
+				"StartHowlingInfos": [],
+				"ConsumeCurrencyId": "None",
+				"ConsumeCurrencyValue": 0,
+				"bIgnoreConsumeCurrencyCheck": false,
+				"bGhostAvailable": false,
+				"AutonomyCooltimeMin": 0,
+				"bAlwaysExposeToSLM": false,
+				"AutonomySLMCooltimeMin": 0,
+				"ActionsPerformedInThePastHourText": "None",
+				"ActionHintText": "None",
+				"CurrentStateHintText": "None",
+				"ActionHintTextForSLM": "Running a bot campaign to hype someone up on Bubbly",
 				"ActionHintTextList": "None"
 			},
 			"Enabled": true

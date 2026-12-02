@@ -1,0 +1,52 @@
+{
+	"Struct": "SNSHashTag",
+	"BaseVersion": "20261126.17532.W.MODKIT.EGS",
+	"SaveVersion": "20261126.17532.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "SNSHashTag",
+			"Value":
+			{
+				"Id": "ZT_Exposed",
+				"Comment": "",
+				"DisplayTextId": "mod_SNSHashTag_ZT_Exposed_DisplayTextId",
+				"FollowDM": "None",
+				"ReplySetId": "None",
+				"bUsePlayer": false,
+				"bUseNPC": true
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "SNSHashTag",
+			"Value":
+			{
+				"Id": "ZT_Leaked",
+				"Comment": "",
+				"DisplayTextId": "mod_SNSHashTag_ZT_Leaked_DisplayTextId",
+				"FollowDM": "None",
+				"ReplySetId": "None",
+				"bUsePlayer": false,
+				"bUseNPC": true
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "SNSHashTag",
+			"Value":
+			{
+				"Id": "ZT_Legend",
+				"Comment": "",
+				"DisplayTextId": "mod_SNSHashTag_ZT_Legend_DisplayTextId",
+				"FollowDM": "None",
+				"ReplySetId": "None",
+				"bUsePlayer": false,
+				"bUseNPC": true
+			},
+			"Enabled": true
+		}
+	]
+}

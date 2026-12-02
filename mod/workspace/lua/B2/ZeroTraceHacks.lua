@@ -36,17 +36,20 @@ local WEIGHTS = {
     ZT_Talk_PayCut = 20, ZT_Talk_RuinVisit = 15,
     ZT_Talk_Blackmail = 30, ZT_Talk_Cheating = 25, ZT_Phone_TipOff = 20, ZT_Phone_Grades = 25,
     ZT_Phone_Court = 40, ZT_Cam_Feed = 15, ZT_Phone_Contracts = 0,
+    ZT_Talk_Smear = 25, ZT_Talk_Boost = 15,
 }
 
 -- Talk hacks: the game logs their crime itself when the talk ends.
 local TALK = {
     ZT_Talk_Frame = true, ZT_Talk_Messages = true, ZT_Talk_GetFired = true, ZT_Talk_PayRaise = true,
     ZT_Talk_PayCut = true, ZT_Talk_RuinVisit = true, ZT_Talk_Blackmail = true, ZT_Talk_Cheating = true,
+    ZT_Talk_Smear = true, ZT_Talk_Boost = true,
 }
 
 -- Lowest rank that can run each hack (hacks not listed: rank 1).
 local REQUIRED_RANK = {
     ZT_Door_LockDown = 2, ZT_Talk_PayRaise = 2, ZT_Talk_PayCut = 2, ZT_Talk_Cheating = 2, ZT_Phone_Grades = 2,
+    ZT_Talk_Smear = 2,
     ZT_Talk_Frame = 3, ZT_Talk_GetFired = 3,
     ZT_Talk_Blackmail = 4,
     ZT_Phone_RemoteDrive = 5, ZT_Phone_TipOff = 5,
@@ -532,6 +535,70 @@ function ZeroTrace.frameCheating(hackerId, targetId)
     lowerRelationship(partnerId, targetId, "Friendship", SETTINGS.cheatingFriendDrop)
     reportTrace(hackerId, "[ZERO TRACE] fake texts sent. " .. partnerName
         .. " thinks " .. displayName(targetId) .. " is cheating.")
+    return true
+end
+
+-- Bubbly (the game's social app) posts our hacks can plant. Rows live in our SNSEventFeed patch.
+local SMEAR_POSTS = { "ZT_Smear_Scam", "ZT_Smear_Cheating", "ZT_Smear_PastCrime" }
+local BOOST_POST = "ZT_Boost_Fan"
+-- FameEvent rows (vanilla): fame points plus a reputation grade and direction.
+local SMEAR_FAME_EVENT = "Fame_Middle_Reputation_Negative_High"
+local BOOST_FAME_EVENT = "Fame_Middle_Reputation_Positive_High"
+
+-- A Zoi's reputation points, or nil when unknown.
+---@param entityId number
+---@return number|nil
+local function reputationOf(entityId)
+    local zoi = findZoi(entityId)
+    if not zoi or not inzoi.EB2ComponentType.Fame then
+        return nil
+    end
+    local fame = zoi:GetComponent(inzoi.EB2ComponentType.Fame)
+    if not fame then
+        return nil
+    end
+    return tonumber(fame.ReputationPoint)
+end
+
+-- Posts on Bubbly about the target and shifts their reputation. Returns rep before, after.
+local function bubblyCampaign(targetId, post, fameEvent)
+    local before = reputationOf(targetId)
+    runExecute("FB2Script_SNS", "AddEventFeed", targetId, targetId, post)
+    runExecute("FB2Script_Fame", "ApplyFameEvent", targetId, targetId, fameEvent, 1)
+    return before, reputationOf(targetId)
+end
+
+local function repChange(before, after)
+    if before and after then
+        return string.format(" (rep %d -> %d)", math.floor(before + 0.5), math.floor(after + 0.5))
+    end
+    return ""
+end
+
+-- Smear on Bubbly (talk): an anonymous "leak" about the target goes viral; their reputation drops.
+function ZeroTrace.smear(hackerId, targetId)
+    local post = SMEAR_POSTS[math.random(#SMEAR_POSTS)]
+    local ok, before, after = pcall(bubblyCampaign, targetId, post, SMEAR_FAME_EVENT)
+    if not ok then
+        print("[ZeroTrace] smear: " .. tostring(before))
+        notify("[ZERO TRACE] Bubbly's servers bounced the post. Try again later.")
+        return false
+    end
+    reportTrace(hackerId, "[ZERO TRACE] leak posted on Bubbly. " .. displayName(targetId)
+        .. "'s name is trending for all the wrong reasons" .. repChange(before, after) .. ".")
+    return true
+end
+
+-- Boost on Bubbly (talk): a bot army hypes the target up; their reputation rises.
+function ZeroTrace.boost(hackerId, targetId)
+    local ok, before, after = pcall(bubblyCampaign, targetId, BOOST_POST, BOOST_FAME_EVENT)
+    if not ok then
+        print("[ZeroTrace] boost: " .. tostring(before))
+        notify("[ZERO TRACE] Bubbly's servers bounced the post. Try again later.")
+        return false
+    end
+    reportTrace(hackerId, "[ZERO TRACE] bot campaign live. Bubbly loves " .. displayName(targetId)
+        .. " right now" .. repChange(before, after) .. ".")
     return true
 end
 

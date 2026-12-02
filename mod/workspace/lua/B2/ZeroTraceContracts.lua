@@ -18,6 +18,7 @@ local ADULT = { Youth = true, Adult = true, Old = true, Elderly = true }
 local TEMPLATES = {
     { bag = "ZT_Talk_Messages", rank = 1, zoi = true, text = "Plant messages on %s" },
     { bag = "ZT_Talk_Cheating", rank = 2, zoi = true, married = true, text = "Frame %s for cheating" },
+    { bag = "ZT_Talk_Smear", rank = 2, zoi = true, text = "Smear %s on Bubbly" },
     { bag = "ZT_Talk_Frame", rank = 3, zoi = true, text = "Plant evidence on %s (from a police station or city hall)" },
     { bag = "ZT_Talk_Blackmail", rank = 4, zoi = true, text = "Blackmail %s" },
     { bag = "ZT_Biz_HackRegister", rank = 1, text = "Skim a shop's cash register" },

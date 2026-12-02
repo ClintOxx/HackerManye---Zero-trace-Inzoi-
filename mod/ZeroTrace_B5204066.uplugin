@@ -2,7 +2,7 @@
 	"FileVersion": 3,
 	"Version": 1,
 	"VersionName": "1.0",
-	"FriendlyName": "HackerManye: Zero Trace",
+	"FriendlyName": "HackerManye - Zero Trace",
 	"Description": "Hack the city from your phone: skim money, wipe records, frame rivals, lock doors, steal cars and take over other drivers. Just don't let your trace hit 100.",
 	"Category": "Other",
 	"CreatedBy": "ModAuthor",
@@ -15,5 +15,6 @@
 	"IsExperimentalVersion": false,
 	"Installed": false,
 	"ModCode": "B5204066",
-	"MigrationState": 5
+	"MigrationState": 5,
+	"ContentFlags": 6
 }

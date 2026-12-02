@@ -30,6 +30,12 @@ local HACKS = {
     ZT_Talk_Cheating = function(hackerId, targetId)
         return ZeroTrace.isAdult(targetId) and ZeroTrace.frameCheating(hackerId, targetId)
     end,
+    ZT_Talk_Smear = function(hackerId, targetId)
+        return ZeroTrace.isAdult(targetId) and ZeroTrace.smear(hackerId, targetId)
+    end,
+    ZT_Talk_Boost = function(hackerId, targetId)
+        return ZeroTrace.isAdult(targetId) and ZeroTrace.boost(hackerId, targetId)
+    end,
     ZT_Phone_TipOff = function(hackerId)
         return ZeroTrace.tipOff(hackerId)
     end,
