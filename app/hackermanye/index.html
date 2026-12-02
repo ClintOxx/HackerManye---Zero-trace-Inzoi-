@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HackerManye</title>
+<link rel="stylesheet" href="coui://inzoi/mod/inzoi-fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app-root">
+  <!-- Scaffold chrome: hidden by style.css, but window.js expects these ids. -->
+  <div id="title-bar"><span id="title-text">HackerManye</span>
+    <div id="title-buttons"><span id="minimize-btn">_</span><span id="close-btn">X</span></div></div>
+  <div id="content">
+    <div id="hm-phone">
+      <div id="hm-header">
+        <div id="hm-logo"><div class="hm-glitch">HACKERMANYE<span class="g1">HACKERMANYE</span><span class="g2">HACKERMANYE</span></div><div class="hm-sub">// ZERO TRACE <span id="hm-who"></span></div></div>
+        <div id="hm-close">&#215;</div>
+      </div>
+      <div id="hm-banner" class="hm-hidden"></div>
+      <div id="hm-body">
+        <div class="hm-screen" id="scr-status"></div>
+        <div class="hm-screen hm-hidden" id="scr-jobs"></div>
+        <div class="hm-screen hm-hidden" id="scr-radar"></div>
+        <div class="hm-screen hm-hidden" id="scr-log"></div>
+      </div>
+      <div id="hm-tabs">
+        <div class="hm-tab hm-on" data-tab="status">STATUS</div>
+        <div class="hm-tab" data-tab="jobs">JOBS</div>
+        <div class="hm-tab" data-tab="radar">RADAR</div>
+        <div class="hm-tab" data-tab="log">LOG</div>
+      </div>
+      <div id="hm-game" class="hm-hidden"></div>
+      <div class="hm-scan"></div>
+    </div>
+  </div>
+</div>
+<!-- REQUIRED SCRIPTS: keep these four, in this order
+     (engine bridge, inzoi SDK, scaffold window manager, app). -->
+<script src="coui://inzoi/cohtml.js"></script>
+<script src="coui://inzoi/mod/inzoi-sdk.js"></script>
+<script src="window.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

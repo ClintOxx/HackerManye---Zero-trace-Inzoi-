@@ -68,10 +68,24 @@ local ZeroTrace = {
     GOVERNMENT = GOVERNMENT,
 }
 
+-- JSON string literal (the phone app only receives Lua message content that is JSON).
+local function jsonString(text)
+    text = string.gsub(tostring(text or ""), '[%c"\\]', function(c)
+        if c == '"' or c == "\\" then
+            return "\\" .. c
+        end
+        return " "
+    end)
+    return '"' .. text .. '"'
+end
+ZeroTrace.jsonString = jsonString
+
 -- toast.show is a game-thread (B1) command, so hand the text to the B1 bound script.
+-- The phone app gets the same text as a "zt_alert" ({"text": ...}).
 local function notifyTo(entityId, text)
     if entityId then
         inzoi.message.send_to_client(entityId, "zt_toast", text)
+        inzoi.message.send_to_client(entityId, "zt_alert", '{"text":' .. jsonString(text) .. "}")
     end
 end
 ZeroTrace.notifyTo = notifyTo
@@ -732,6 +746,70 @@ function ZeroTrace.govFail(hackerId, bagId, targetId)
         .. math.min(trace, 100) .. "/100.")
 end
 
+-- Phone app state: rank/cred/contract (Rank.toJson) plus the current trace, as one JSON object.
+-- Sent with send_to_client, so it reaches the B1 scripts and the HackerManye app.
+function ZeroTrace.sendState(entityId)
+    local ok, json = pcall(Rank.toJson, entityId)
+    if not ok then
+        print("[ZeroTrace] state: " .. tostring(json))
+        return
+    end
+    local trace = 0
+    pcall(function()
+        trace = ZeroTrace.getTrace(entityId)
+    end)
+    json = '{"trace":' .. math.min(100, math.floor(trace)) .. "," .. string.sub(json, 2)
+    inzoi.message.send_to_client(entityId, "zt_state", json)
+end
+
+-- Phone app mini-game (timed code match) shown when a big hack starts.
+-- [hackerId] = { bag, result = "win"|"lose"|nil, finished = true once afterHack ran }
+ZeroTrace.minigames = {}
+
+-- Difficulty 1-4: heavier hacks and lower ranks get longer codes and less time per pair.
+function ZeroTrace.startMinigame(hackerId, bagId, label)
+    local rank = Rank.record(hackerId).rank
+    local weight = WEIGHTS[bagId] or 20
+    local level = 1 + math.floor(weight / 15) + (rank <= 3 and 1 or 0) - (rank >= 8 and 1 or 0)
+    level = math.max(1, math.min(4, level))
+    local length = 2 + level
+    local seconds = math.floor((2.5 + length * 1.5 + rank * 0.25) * 10) / 10
+    ZeroTrace.minigames[hackerId] = { bag = bagId }
+    inzoi.message.send_to_client(hackerId, "zt_minigame", string.format('{"bag":%s,"length":%d,"seconds":%.1f,"label":%s}',
+        jsonString(bagId), length, seconds, jsonString(label or "TARGET")))
+end
+
+-- Win: half the hack's trace is scrubbed. Lose: half again as extra trace, +1 heat.
+function ZeroTrace.applyMinigame(hackerId, game)
+    local amount = math.ceil((WEIGHTS[game.bag] or 0) / 2)
+    if game.result == "win" then
+        ZeroTrace.addTrace(hackerId, -amount)
+        return "CLEAN BREACH: -" .. amount .. " trace."
+    end
+    local before = ZeroTrace.getTrace(hackerId)
+    ZeroTrace.addTrace(hackerId, amount)
+    Rank.record(hackerId).heat = Rank.record(hackerId).heat + 1
+    if before < 100 and ZeroTrace.getTrace(hackerId) >= 100 then
+        commitCrime(hackerId, game.bag, hackerId)
+    end
+    return "ICE caught you: +" .. amount .. " trace."
+end
+
+-- Result from the app ("win"/"lose"). Applied by afterHack, or now if the hack already ended.
+function ZeroTrace.minigameResult(hackerId, result, bagId)
+    local game = ZeroTrace.minigames[hackerId]
+    if not game or (bagId and bagId ~= "" and bagId ~= game.bag) then
+        return
+    end
+    game.result = (result == "win") and "win" or "lose"
+    if game.finished then
+        ZeroTrace.minigames[hackerId] = nil
+        local note = ZeroTrace.applyMinigame(hackerId, game)
+        notifyTo(hackerId, "[ZERO TRACE] " .. note .. " Trace " .. math.min(100, ZeroTrace.getTrace(hackerId)) .. "/100.")
+        ZeroTrace.sendState(hackerId)
+    end
+end
+
 -- After a successful hack: heat, XP, contract progress, one toast.
 ---@param hackerId number
 ---@param bagId string
@@ -755,6 +833,16 @@ function ZeroTrace.afterHack(hackerId, bagId, targetId)
             -- Pushed over the edge by heat: file the report like a normal hack would.
             if before < 100 and ZeroTrace.getTrace(hackerId) >= 100 then
                 commitCrime(hackerId, bagId, targetId)
+            end
+        end
+        -- Phone app mini-game for this hack: apply its result now, or when it arrives.
+        local game = ZeroTrace.minigames[hackerId]
+        if game and game.bag == bagId then
+            if game.result then
+                ZeroTrace.minigames[hackerId] = nil
+                notes[#notes + 1] = ZeroTrace.applyMinigame(hackerId, game)
+            else
+                game.finished = true
             end
         end
         rec.heat = rec.heat + 1
@@ -792,6 +880,7 @@ function ZeroTrace.afterHack(hackerId, bagId, targetId)
         text = text .. " " .. table.concat(notes, " ")
     end
     notify(text)
+    ZeroTrace.sendState(hackerId)
 end
 
 return ZeroTrace

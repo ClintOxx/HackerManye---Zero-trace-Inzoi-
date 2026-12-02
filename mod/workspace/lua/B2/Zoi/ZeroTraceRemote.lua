@@ -17,19 +17,8 @@ local function ownerId(owner)
     return ok and tonumber(id) or nil
 end
 
--- Rank/cred/contract snapshot (Rank.toJson) plus the current trace, as one JSON object.
 local function sendState(id)
-    local ok, json = pcall(Rank.toJson, id)
-    if not ok then
-        print("[ZeroTrace] state: " .. tostring(json))
-        return
-    end
-    local trace = 0
-    pcall(function()
-        trace = ZeroTrace.getTrace(id)
-    end)
-    json = '{"trace":' .. math.min(100, math.floor(trace)) .. "," .. string.sub(json, 2)
-    inzoi.message.send_to_client(id, "zt_state", json)
+    ZeroTrace.sendState(id)
 end
 
 ---@param self table
@@ -105,6 +94,31 @@ function M.on_lua_message(self, owner, msgType, content)
             end
             sendState(id)
         end
+        return
+    end
+    -- HackerManye phone app (UI mod -> cfg file -> B1 Main -> here).
+    -- Content = "<command>|<argument>|<hackerId>"; commands: state, accept, abandon, mg.
+    if kind == "zt_app" then
+        local command, argument, idText = string.match(tostring(content or ""), "^([%w_]+)|([^|]*)|(%d*)$")
+        local id = tonumber(idText) or ownerId(owner)
+        if not command or not id then
+            return
+        end
+        if command == "accept" or command == "abandon" then
+            local ok, text = pcall(Contracts[command], id)
+            if ok and text then
+                ZeroTrace.notifyTo(id, text)
+            else
+                print("[ZeroTrace] contract " .. command .. ": " .. tostring(text))
+            end
+        elseif command == "mg" then
+            local result, bagId = string.match(argument, "^(%a+):?(.*)$")
+            local ok, err = pcall(ZeroTrace.minigameResult, id, result, bagId)
+            if not ok then
+                print("[ZeroTrace] minigame: " .. tostring(err))
+            end
+        end
+        sendState(id)
         return
     end
     if kind ~= "zt_remote_ok" then

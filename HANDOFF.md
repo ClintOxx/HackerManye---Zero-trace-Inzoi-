@@ -103,6 +103,47 @@ Verified in Modtest (read scores with `entity_reflect Component=Crime`):
 - Verified at Gozne Bakery (biz 18569, site 806, manager 18568; Gangnam_BusinessSite4, open 10:00-18:00) on Juhyeon 19432: Pay Raise Normal -> High, Pay Cut High -> Normal, Get Fired removed him from the employee list; all with toasts.
 - Test tips: the player's autonomy steals the queue (`autonomy_set_enable false` on Mitchell for tests). Several hacks in a row push trace past 100 and get Mitchell arrested; run Wipe My Record between tests.
 
+## Tier 2: HackerManye phone app (2026-12-02)
+
+Source: `app/hackermanye/` (index.html, style.css, app.js, icon.png; icon drawn by `tools/make_icon.py`).
+Packaged as a UIMod workspace in the ZeroTrace project (see below for status).
+
+### How it hooks into the phone
+- UI-mod trigger `{"id":"hackermanye","type":"mobileapp","title":"HackerManye","icon":"icon.png","action":"show"}`
+  (game build 27076420+). The icon is a native B1Button in the phone grid, so phone-paging mods
+  (Smartphone Extended, Nexus 1756) treat it like any other app. Tapping shows the view and fires
+  `inzoi.trigger.onActivated`.
+- The app measures the phone with `ui.find {window:'Smartphone', name:'ScrollBox_AppList'}` and
+  `BW_Button_OpenWeatherEdit`, draws itself over the phone screen and calls `inzoi.view.setContentRect`.
+  It polls `phone.list_apps` and hides itself when `phone_open` goes false.
+- Verified with and without Smartphone Extended 1.1.1 (icon in grid, overlay aligned, radar, close).
+  With 17 icons the grid is still one page, so Extended had nothing to page.
+
+### Data paths
+- Lua -> app: only B2 `inzoi.message.send_to_client(id, type, content)` reaches the UI, as
+  `lua_message.<type>`. Content MUST be JSON: its fields are merged into the event object.
+  Plain-text content is dropped. B1 send_to_client never reaches the UI.
+  Messages: `zt_state` (Rank.toJson + trace), `zt_alert` `{"text"}` (sent by notifyTo), `zt_minigame`
+  `{"bag","length","seconds","label"}`.
+- App -> Lua: JS `uimod.cfg_save` writes `bridge/cmd` (queue `seq|cmd|arg|zoiId`, 6 entries);
+  `B1/ZeroTraceApp.lua` polls it from B1 Main on_tick and forwards `zt_app` to B2
+  (`B2/Zoi/ZeroTraceRemote.lua` handles state / accept / abandon / mg).
+- The JS supplies the Zoi id: `entity.get_possessed` is sim-thread only and fails in B1 Lua.
+- Radar reads `entity.scan_objects/characters/vehicles` straight from JS (radius 10 + 4 x rank).
+
+### Mini-game
+- B2 Main `onStarted` calls `ZeroTrace.startMinigame` for big hacks the player starts (rank gate passed).
+  Level = clamp(1 + floor(weight/15) + (rank<=3) - (rank>=8), 1, 4); code length 2+level; time
+  2.5 + 1.5 x length + 0.25 x rank s. Win scrubs ceil(weight/2) trace; loss adds that much and +1 heat.
+  Skip = no bonus/penalty. Result applies whether it arrives before or after the hack finishes.
+
+### Gotchas
+- Cohtml ignores var() inside shorthand (`background:`, `border:`): colours are written out.
+- Keep the scaffold `window.js` (hover forwarding + click synthesis). Clicks need a hover first.
+- Only one B1 Zoi:* binding per Zoi ticks (ours); never depend on a second one.
+- Mitchell (20522) in Modtest is phone-restricted ("Imprisoned"): test the phone as Connor (19135).
+- No BlueClient.log in shipping: Lua print goes to `%LOCALAPPDATA%\BlueClient\Saved\inzoi_lua.log`.
+
 ## >>> RESUME HERE (2026-12-02, Dec 2 build regression test) <<<
 **Game build 27076420 (Dec 2 update): Zero Trace works unchanged. No fixes, no repackage needed.** Next: Tier 2 phone app (`TIER2-phone-findings.md`).
 

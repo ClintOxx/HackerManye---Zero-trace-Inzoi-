@@ -107,6 +107,14 @@ local MAINFRAME_LINES = {
     "Enhance... I'm in.",
 }
 
+-- What the phone app's mini-game says it is breaking into.
+local MINIGAME_LABELS = {
+    ZT_Phone_RemoteDrive = "DRIVE-BY-WIRE", ZT_Car_Hijack = "CAR IMMOBILIZER", ZT_Phone_WipeSelf = "POLICE DATABASE",
+    ZT_Talk_Frame = "EVIDENCE LOCKER", ZT_Talk_GetFired = "HR SERVER", ZT_Biz_HackRegister = "POS TERMINAL",
+    ZT_Talk_Blackmail = "PRIVATE CLOUD", ZT_Phone_Court = "COURT RECORDS", ZT_Phone_TipOff = "DISPATCH LINE",
+    ZT_Phone_Grades = "SCHOOL SERVER", ZT_Cam_Feed = "CCTV NODE", ZT_Phone_Skim = "BANK GATEWAY",
+}
+
 -- Interactions that mean "this Zoi is getting out of a car".
 local EXIT_VEHICLE = {
     ExitVehicle = true,
@@ -157,6 +165,14 @@ local function onStarted(payload)
         -- Government hacks check the distance to government lots; B1 knows the map's lots.
         if ZeroTrace.GOVERNMENT[bagId] then
             inzoi.message.send_to_client(remoteRoute(actorId), "zt_govsites_req", tostring(actorId))
+        end
+        -- The HackerManye app pops a timed code-match mini-game (skipped when the rank gate refuses).
+        local need = ZeroTrace.REQUIRED_RANK[bagId]
+        if not need or Rank.record(actorId).rank >= need then
+            local ok, err = pcall(ZeroTrace.startMinigame, actorId, bagId, MINIGAME_LABELS[bagId])
+            if not ok then
+                print("[ZeroTrace] minigame: " .. tostring(err))
+            end
         end
     end
 end
