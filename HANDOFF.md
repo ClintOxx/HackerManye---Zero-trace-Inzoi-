@@ -168,7 +168,27 @@ Packaged as a UIMod workspace in the ZeroTrace project (see below for status).
   crime status): test the phone as Ri-won (19225).
 - No BlueClient.log in shipping: Lua print goes to `%LOCALAPPDATA%\BlueClient\Saved\inzoi_lua.log`.
 
-## >>> RESUME HERE (2026-12-02, Dec 2 build regression test) <<<
+## >>> RESUME HERE (2026-12-02 evening): Bubbly / fame / idol spike <<<
+Plan and data findings: `PLAN-next-round.md`, section "Research results". Tier 1 + Tier 2 are done (below).
+- **ModKit updated by the user (build 17532, Dec 2 15:52).** It now has the 0.12.0 APIs: `cpp_export.json` contains `FB2Script_SNS` (Execute_AddEventFeed / AddNPCFeed / AddMyFeed / SendSNSDM), `FB2Script_Fame` (Execute_ApplyFameEvent, AddFameLevel, MakeFan, RemoveFan), `FB2Script_Idol`, `FB2RumorManager`. CLI gained `phone.list_apps/open/invoke/get_actions`. Same signature as AddCurrency: `(FB2ScriptContext, FB1Execute)`, so `runExecute` in `B2/ZeroTraceHacks.lua` can call them unchanged.
+- Spike goal: from B2 Lua, (1) `runExecute("FB2Script_SNS","AddEventFeed", target, target, "SnsFeed_Scandal_PastCrime")` shows a Bubbly post about the target; (2) `runExecute("FB2Script_Fame","ApplyFameEvent", target, target, "Fame_Low_Reputation_Negative_Low", 1)` lowers reputation (read back with a fame/reputation CLI or the Zoi info panel).
+- Spike status: see "Spike log" just below (updated as it goes).
+
+### Spike log
+- Probe = `H:\Documents\inZOI\Mods\InGame\ZeroTraceTest_2OAAHZ\lua\B2\Main.lua` (on_begin runs the test once; `luamod.mount` it, read `ZTDBG` in `%LOCALAPPDATA%\BlueClient\Saved\inzoi_lua.log`). The validator needs `---@type FB2Character|nil` on `FindCharacter` results before `:GetComponent`.
+- Fame read: `zoi:GetComponent(inzoi.EB2ComponentType.Fame)` → `.FamePoint`, `.ReputationPoint`. Feed count: `inzoi.getB2Manager("FB2SNSManager"):GetFeedList()`.
+- **PASS (Modtest, Ri-won 19225):** `runExecute("FB2Script_SNS","AddEventFeed", id, "SnsFeed_Scandal_PastCrime")` → feed count 61 → 62. `runExecute("FB2Script_Fame","ApplyFameEvent", id, "Fame_Middle_Reputation_Negative_High", 1)` → fame 0 → 6, reputation 0 → -8. Both return without error.
+- **PASS, visible in game:** Bubbly Public Feed shows "POP Weekly: Past controversy surrounding Ri-won Baek resurfaces..." with #PastControversy #FactCheck and Ri-won's own photo (the feed fills in the subject's name and portrait). Screenshot: `docs/spike-bubbly-post.jpg`. The game had also posted "Zoi News: Mitchell Bennett reported for hacking..." on its own (vanilla `SnsFeed_City_Crime_Cyber` from our earlier hack tests).
+- Open: a `Mod_Apply_Error` popup showed after loading Modtest (dismissed with `ui.dismiss`). Zero Trace loaded fine (log: `[ZeroTrace] B1 ready`, both bindings). Suspect another installed mod (PhonePages / Smartphone Extended) after the update; check which mod in the mod manager next session.
+- `phone.list_apps` lists only the 16 vanilla apps; our HackerManye mobileapp icon isn't in that list (expected? check), and apps are `InputBlocked` while any popup is open.
+- Probe unmounted. Probe file left with the spike code (harmless while unmounted).
+
+### Next steps (in order)
+1. Custom post rows: Append `SNSEventFeed` rows (ZT_Smear_Scam / ZT_Smear_Cheating / ZT_Boost_Fan) + String Table text + maybe `SNSHashTag` rows (#Exposed #Leaked). Test whether a custom row posts (needs the updated ModKit to edit those tables: check `modkit_list_tables` shows SNSEventFeed). Fallback: vanilla `SnsFeed_Scandal_*` / `SnsFeed_Common_*_Fame0..5`.
+2. Build "Smear Campaign" / "Boost Campaign" hacks in `B2/ZeroTraceHacks.lua` with `runExecute` (feed + ApplyFameEvent), with trace, rank gating, and menu entries like the other hacks. Also an app button.
+3. Idol checks: find an idol in the world (AdamEntertainment; the condition `IsIdol`/`IdolTeamTier`), test `SnsFeed_Scandal_*` + `Idol_CC_RepDown` fame event + `RemoveFan`, then Stage Sabotage (remove `Buff_Idol_StageReady_High/Mid` before `Idol_Stage_*_Finish`).
+
+## Earlier RESUME HERE (2026-12-02, Dec 2 build regression test)
 **Game build 27076420 (Dec 2 update): Zero Trace works unchanged. No fixes, no repackage needed.** Next: Tier 2 phone app (`TIER2-phone-findings.md`).
 
 ### Modtest save changed
