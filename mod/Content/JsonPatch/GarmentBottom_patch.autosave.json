@@ -1,0 +1,147 @@
+{
+	"Struct": "GarmentBottom",
+	"BaseVersion": "20261126.17532.W.MODKIT.EGS",
+	"SaveVersion": "20261126.17532.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "GarmentBottom",
+			"Value":
+			{
+				"Id": "ZT_OutfitA_Trousers_85c50c",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitA_Trousers_UI.T_ZT_OutfitA_Trousers_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"LongPants"
+				],
+				"IsLockedItem": false,
+				"PartsId": "Garment_11",
+				"bCustomizable": false,
+				"NumColorChannels": 1,
+				"AITextureChannels": 1,
+				"Variants": [
+					"ZT_OutfitA_Trousers_85c50c"
+				],
+				"HiddenFromUI": false,
+				"VariantGroups": [],
+				"PartsGroup": [],
+				"OutfitCategoryTags": [
+					"Everyday"
+				],
+				"Tags": [],
+				"OutfitBuffList": [],
+				"IncompatibleBootsType": "Long",
+				"BlockHighHeelMask": "All"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentBottom",
+			"Value":
+			{
+				"Id": "ZT_OutfitB_SlimJeans_99ad33",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitB_SlimJeans_UI.T_ZT_OutfitB_SlimJeans_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"LongPants"
+				],
+				"IsLockedItem": false,
+				"PartsId": "Garment_11",
+				"bCustomizable": false,
+				"NumColorChannels": 1,
+				"AITextureChannels": 1,
+				"Variants": [
+					"ZT_OutfitB_SlimJeans_99ad33"
+				],
+				"HiddenFromUI": false,
+				"VariantGroups": [],
+				"PartsGroup": [],
+				"OutfitCategoryTags": [
+					"Everyday"
+				],
+				"Tags": [],
+				"OutfitBuffList": [],
+				"IncompatibleBootsType": "Long",
+				"BlockHighHeelMask": "All"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentBottom",
+			"Value":
+			{
+				"Id": "ZT_OutfitC_CargoPants_d209a4",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitC_CargoPants_UI.T_ZT_OutfitC_CargoPants_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"LongPants"
+				],
+				"IsLockedItem": false,
+				"PartsId": "Garment_11",
+				"bCustomizable": false,
+				"NumColorChannels": 1,
+				"AITextureChannels": 1,
+				"Variants": [
+					"ZT_OutfitC_CargoPants_d209a4"
+				],
+				"HiddenFromUI": false,
+				"VariantGroups": [],
+				"PartsGroup": [],
+				"OutfitCategoryTags": [
+					"Everyday"
+				],
+				"Tags": [],
+				"OutfitBuffList": [],
+				"IncompatibleBootsType": "Long",
+				"BlockHighHeelMask": "All"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentBottom",
+			"Value":
+			{
+				"Id": "ZT_OutfitD_SlimCargos_895113",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitD_SlimCargos_UI.T_ZT_OutfitD_SlimCargos_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"LongPants"
+				],
+				"IsLockedItem": false,
+				"PartsId": "Garment_11",
+				"bCustomizable": false,
+				"NumColorChannels": 1,
+				"AITextureChannels": 1,
+				"Variants": [
+					"ZT_OutfitD_SlimCargos_895113"
+				],
+				"HiddenFromUI": false,
+				"VariantGroups": [],
+				"PartsGroup": [],
+				"OutfitCategoryTags": [
+					"Everyday"
+				],
+				"Tags": [],
+				"OutfitBuffList": [],
+				"IncompatibleBootsType": "Long",
+				"BlockHighHeelMask": "All"
+			},
+			"Enabled": true
+		}
+	]
+}

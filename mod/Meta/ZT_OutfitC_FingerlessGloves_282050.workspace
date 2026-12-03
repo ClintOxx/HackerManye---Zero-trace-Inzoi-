@@ -1,0 +1,17 @@
+{
+	"thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitC_FingerlessGloves_UI.T_ZT_OutfitC_FingerlessGloves_UI",
+	"genderType": "Male",
+	"bodyAgeType": "Adult",
+	"accessoryType": "Bracelet",
+	"mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_FingerlessGloves_Ultra.SK_ZT_OutfitC_FingerlessGloves_Ultra",
+	"deformedMesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_FingerlessGloves_Ultra.SK_ZT_OutfitC_FingerlessGloves_Ultra",
+	"matchingGenderId":
+	{
+	},
+	"matchingBodyAgeId":
+	{
+	},
+	"layerPriority": 0,
+	"drawingRegions": [],
+	"skinningTarget": "Body"
+}

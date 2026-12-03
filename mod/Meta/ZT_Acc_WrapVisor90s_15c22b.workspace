@@ -1,0 +1,19 @@
+{
+	"thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_Acc_WrapVisor90s_UI.T_ZT_Acc_WrapVisor90s_UI",
+	"genderType": "Male",
+	"bodyAgeType": "Adult",
+	"accessoryType": "Glasses",
+	"socketByMeshMap":
+	{
+		"Glasses": "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_WrapVisor90s_Ultra.SM_ZT_Acc_WrapVisor90s_Ultra"
+	},
+	"matchingGenderId":
+	{
+		"female": "W_Glasses008"
+	},
+	"matchingBodyAgeId":
+	{
+		"baby": "None",
+		"youth": "M_C_Glasses008"
+	}
+}

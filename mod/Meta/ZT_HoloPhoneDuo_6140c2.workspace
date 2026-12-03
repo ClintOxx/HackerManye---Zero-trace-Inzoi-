@@ -1,0 +1,393 @@
+{
+	"meshDatas": [
+		{
+			"componentName": "StaticMesh",
+			"meshType": "StaticMesh",
+			"staticMesh": "/ZeroTrace_B5204066/Mesh/SM_ZT_HoloPhone_Duo.SM_ZT_HoloPhone_Duo",
+			"skeletalMesh": "None",
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"overrideMaterials": [
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Duo_Titanium.MI_ZT_Duo_Titanium",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Build_HydraulicChrome.MI_ZT_Build_HydraulicChrome",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Build_CyberCyanLED.MI_ZT_Build_CyberCyanLED",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Duo_BackGlass.MI_ZT_Duo_BackGlass",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Build_DarkGlass.MI_ZT_Build_DarkGlass",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Duo_ScreenL.MI_ZT_Duo_ScreenL",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Build_CrimsonLED.MI_ZT_Build_CrimsonLED",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Build_DarkGlass.MI_ZT_Build_DarkGlass",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Build_CyberCyanLED.MI_ZT_Build_CyberCyanLED",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Duo_RearLogo.MI_ZT_Duo_RearLogo",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Duo_ScreenR.MI_ZT_Duo_ScreenR",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Duo_HoloBeam.MI_ZT_Duo_HoloBeam",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Duo_HoloMain.MI_ZT_Duo_HoloMain",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Duo_HoloLeft.MI_ZT_Duo_HoloLeft",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Duo_HoloRight.MI_ZT_Duo_HoloRight"
+			]
+		}
+	],
+	"components": [
+		{
+			"componentName": "MeshRootComponent",
+			"componentClass": "SceneComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "LookAtComponent",
+			"componentClass": "LookAtComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "ObjectAreaBoxComponent",
+			"componentClass": "ObjectAreaBoxComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 12.499000000000001
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 12.499000000000001,
+				"y": 12.499000000000001,
+				"z": 12.499000000000001
+			}
+		},
+		{
+			"componentName": "StaticMesh",
+			"componentClass": "StaticMeshComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "InteractionSlot",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 70,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -180,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		}
+	],
+	"lightSlots": [],
+	"slotComponents": [
+		{
+			"componentName": "InteractionSlot",
+			"slotName": "InteractionSlot",
+			"location":
+			{
+				"x": 0,
+				"y": 70,
+				"z": 0
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -180,
+				"roll": 0
+			},
+			"slotType": "Interaction",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": true,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "None",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		}
+	],
+	"bounds":
+	{
+		"bUseMeshBoundsForAreaBox": false,
+		"bUseMeshCollisionBox": false,
+		"bIsCeil": false,
+		"areaBoxSize":
+		{
+			"x": 1,
+			"y": 1,
+			"z": 1
+		},
+		"ignoreComponentNames": [],
+		"size":
+		{
+			"x": 2571.039794921875,
+			"y": 677.71796798706055,
+			"z": 2610.9997590629555
+		},
+		"boxOriginOffset":
+		{
+			"x": 0,
+			"y": 286.99971961975098,
+			"z": 1305.4998763278973
+		},
+		"entranceTransform":
+		{
+			"rotation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			},
+			"translation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"scale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			}
+		},
+		"exitTransform":
+		{
+			"rotation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			},
+			"translation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"scale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			}
+		}
+	},
+	"isCameraCollision": false,
+	"placement":
+	{
+		"bHasOwnTemplate": false,
+		"objectTemplateId": "Phone01_Template",
+		"placementFlags": 2,
+		"followSlotRotation": false,
+		"bForceChildFollowSlotRotation": false,
+		"isCarriable": false,
+		"carryHandStyle": "Invalid",
+		"customizeType": "MaterialOnly",
+		"isWettable": true,
+		"weatherAutonomyBehavior": "AvoidBadWeather",
+		"ignoreSlotToEntityCheck": false,
+		"ownershipCategory": "None",
+		"templateObjectTags": []
+	},
+	"interaction":
+	{
+		"stateVariationId": "Normal",
+		"initialStatId": [],
+		"availableStatId": [],
+		"objectSoundNotifyId": "None",
+		"grabDtId": "None",
+		"objectInventoryId": "None",
+		"popUpDescriptionId": "None",
+		"maskObjectId": "None",
+		"useBowlOption": "None"
+	},
+	"customize":
+	{
+		"parts": [
+			{
+				"listKey": "1049",
+				"partsCategory": "None",
+				"partsName": "ObjectCustomizeMaterialParts_Parts_1049_Phone01_PartsName",
+				"description": [
+					{
+						"meshName": "StaticMesh",
+						"materialSlot": 0,
+						"layerIndex": 1
+					}
+				],
+				"paramUsageId": "DefaultParam",
+				"customUsageId": "PlasticWoodFabricMetalWallTile02"
+			},
+			{
+				"listKey": "1050",
+				"partsCategory": "None",
+				"partsName": "ObjectCustomizeMaterialParts_Parts_1050_Phone01_PartsName",
+				"description": [
+					{
+						"meshName": "StaticMesh",
+						"materialSlot": 0,
+						"layerIndex": 2
+					}
+				],
+				"paramUsageId": "DefaultParam",
+				"customUsageId": "PaintedMetalWoodFabricMetalWallTile02"
+			}
+		],
+		"changeActorId": "None"
+	},
+	"icon": "None",
+	"rightUpperIcon": "None",
+	"price": 28,
+	"objectCategory": "T3_SS",
+	"filterCategory": "HomeOffice_Electronic",
+	"objectFilterTags": [],
+	"objectTags": [],
+	"weight": 1,
+	"isUnlockable": false,
+	"marketPriceId": "None",
+	"taxId": "None"
+}

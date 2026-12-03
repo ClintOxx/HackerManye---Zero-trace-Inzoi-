@@ -1,0 +1,24 @@
+{
+	"mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_StealthHoodie_Ultra.SK_ZT_OutfitB_StealthHoodie_Ultra",
+	"thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitB_StealthHoodie_UI.T_ZT_OutfitB_StealthHoodie_UI",
+	"bUseOriginalOverrideMaterial": false,
+	"genderType": "Male",
+	"bodyAgeType": "Adult",
+	"layerPriority": 100,
+	"drawingRegions": [],
+	"coveringRegions": [
+		"ArmsAll",
+		"UpperBodyClosed",
+		"Gloves",
+		"BottomMid"
+	],
+	"bDeformingTop": true,
+	"bDeformingBottom": true,
+	"bDeformingGloves": true,
+	"bodyRegions": [
+		"ArmsAll",
+		"UpperBody",
+		"LowerWaist"
+	],
+	"tags": []
+}

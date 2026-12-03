@@ -1,0 +1,110 @@
+{
+	"Struct": "SkinnedAccessory",
+	"BaseVersion": "20261126.17532.W.MODKIT.EGS",
+	"SaveVersion": "20261126.17532.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "SkinnedAccessory",
+			"Value":
+			{
+				"Id": "ZT_OutfitB_TechBackpack_7920f2",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitB_TechBackpack_UI.T_ZT_OutfitB_TechBackpack_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"ChokerNecklace"
+				],
+				"IsLockedItem": false,
+				"Price": 0,
+				"PartsId": "Garment_22",
+				"bCustomizable": false,
+				"NumColorChannels": 2,
+				"AITextureChannels": 2,
+				"Variants": [
+					"ZT_OutfitB_TechBackpack_7920f2"
+				],
+				"HiddenFromUI": false,
+				"VariantGroups": [],
+				"PartsGroup": [],
+				"OutfitCategoryTags": [
+					"Everyday"
+				],
+				"Tags": [],
+				"OutfitBuffList": [],
+				"AccessoryType": "Necklace"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "SkinnedAccessory",
+			"Value":
+			{
+				"Id": "ZT_OutfitC_FingerlessGloves_282050",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitC_FingerlessGloves_UI.T_ZT_OutfitC_FingerlessGloves_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"BraceletBracelet"
+				],
+				"IsLockedItem": false,
+				"Price": 0,
+				"PartsId": "Garment_11",
+				"bCustomizable": false,
+				"NumColorChannels": 1,
+				"AITextureChannels": 1,
+				"Variants": [
+					"ZT_OutfitC_FingerlessGloves_282050"
+				],
+				"HiddenFromUI": false,
+				"VariantGroups": [],
+				"PartsGroup": [],
+				"OutfitCategoryTags": [],
+				"Tags": [],
+				"OutfitBuffList": [],
+				"AccessoryType": "Bracelet"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "SkinnedAccessory",
+			"Value":
+			{
+				"Id": "ZT_OutfitD_SkullGaiter_4ab495",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitD_SkullGaiter_UI.T_ZT_OutfitD_SkullGaiter_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"ChokerNecklace"
+				],
+				"IsLockedItem": false,
+				"Price": 0,
+				"PartsId": "Garment_22",
+				"bCustomizable": false,
+				"NumColorChannels": 2,
+				"AITextureChannels": 2,
+				"Variants": [
+					"ZT_OutfitD_SkullGaiter_4ab495"
+				],
+				"HiddenFromUI": false,
+				"VariantGroups": [],
+				"PartsGroup": [],
+				"OutfitCategoryTags": [
+					"Everyday"
+				],
+				"Tags": [],
+				"OutfitBuffList": [],
+				"AccessoryType": "Necklace"
+			},
+			"Enabled": true
+		}
+	]
+}

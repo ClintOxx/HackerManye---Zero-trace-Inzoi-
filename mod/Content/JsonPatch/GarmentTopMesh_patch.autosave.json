@@ -1,0 +1,287 @@
+{
+	"Struct": "GarmentTopMesh",
+	"BaseVersion": "20261126.17532.W.MODKIT.EGS",
+	"SaveVersion": "20261126.17532.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "GarmentTopMesh",
+			"Value":
+			{
+				"Id": "ZT_GearE_TechUndershirt_de97bd",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_GearE_TechUndershirt_UI.T_ZT_GearE_TechUndershirt_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [],
+				"IsLockedItem": false,
+				"Mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_GearE_TechUndershirt_Ultra.SK_ZT_GearE_TechUndershirt_Ultra",
+				"GroupId": "ZT_GearE_TechUndershirt_de97bd",
+				"OverrideMaterial": [],
+				"bRequireCustomParts": false,
+				"SkinningTarget": "Body",
+				"LayerPriority": 80,
+				"DrawingRegions": [
+					"UpperBodyShortClosed",
+					"ArmsAllShort",
+					"Waist",
+					"BellyLower"
+				],
+				"CoveringRegions": [
+					"UpperBodyShortClosed",
+					"PantsWaist",
+					"BellyLower"
+				],
+				"BodyRegions": [
+					"UpperBodyClosed",
+					"Shoulders",
+					"LowerWaist"
+				],
+				"Tags": [
+					"MannequinMaleCloth"
+				],
+				"HairCutHeight": 0,
+				"bDeformingBottom": true,
+				"bDeformingHead": true,
+				"bDeformingNecklace": true,
+				"bDeformingGloves": false,
+				"DeformedMesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_GearE_TechUndershirt_Ultra.SK_ZT_GearE_TechUndershirt_Ultra",
+				"MatchingGenderId":
+				{
+					"Female": "W_Top_TS_S001_001"
+				},
+				"MatchingBodyAgeId":
+				{
+					"Baby": "None",
+					"Youth": "M_C_Top_TS_S001_001"
+				}
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentTopMesh",
+			"Value":
+			{
+				"Id": "ZT_OutfitA_MockNeck_9f993f",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitA_MockNeck_UI.T_ZT_OutfitA_MockNeck_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [],
+				"IsLockedItem": false,
+				"Mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitA_MockNeck_Ultra.SK_ZT_OutfitA_MockNeck_Ultra",
+				"GroupId": "ZT_OutfitA_MockNeck_9f993f",
+				"OverrideMaterial": [],
+				"bRequireCustomParts": false,
+				"SkinningTarget": "Body",
+				"LayerPriority": 80,
+				"DrawingRegions": [
+					"UpperBodyShortClosed",
+					"ArmsAllShort",
+					"Waist",
+					"BellyLower"
+				],
+				"CoveringRegions": [
+					"UpperBodyShortClosed",
+					"PantsWaist",
+					"BellyLower"
+				],
+				"BodyRegions": [
+					"UpperBodyClosed",
+					"Shoulders",
+					"LowerWaist"
+				],
+				"Tags": [
+					"MannequinMaleCloth"
+				],
+				"HairCutHeight": 0,
+				"bDeformingBottom": true,
+				"bDeformingHead": true,
+				"bDeformingNecklace": true,
+				"bDeformingGloves": false,
+				"DeformedMesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitA_MockNeck_Ultra.SK_ZT_OutfitA_MockNeck_Ultra",
+				"MatchingGenderId":
+				{
+					"Female": "W_Top_TS_S001_001"
+				},
+				"MatchingBodyAgeId":
+				{
+					"Baby": "None",
+					"Youth": "M_C_Top_TS_S001_001"
+				}
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentTopMesh",
+			"Value":
+			{
+				"Id": "ZT_OutfitB_CrewTee_bad576",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitB_CrewTee_UI.T_ZT_OutfitB_CrewTee_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [],
+				"IsLockedItem": false,
+				"Mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_CrewTee_Ultra.SK_ZT_OutfitB_CrewTee_Ultra",
+				"GroupId": "ZT_OutfitB_CrewTee_bad576",
+				"OverrideMaterial": [],
+				"bRequireCustomParts": false,
+				"SkinningTarget": "Body",
+				"LayerPriority": 80,
+				"DrawingRegions": [
+					"UpperBodyShortClosed",
+					"ArmsAllShort",
+					"Waist",
+					"BellyLower"
+				],
+				"CoveringRegions": [
+					"UpperBodyShortClosed",
+					"PantsWaist",
+					"BellyLower"
+				],
+				"BodyRegions": [
+					"UpperBodyClosed",
+					"Shoulders",
+					"LowerWaist"
+				],
+				"Tags": [
+					"MannequinMaleCloth"
+				],
+				"HairCutHeight": 0,
+				"bDeformingBottom": true,
+				"bDeformingHead": true,
+				"bDeformingNecklace": true,
+				"bDeformingGloves": false,
+				"DeformedMesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_CrewTee_Ultra.SK_ZT_OutfitB_CrewTee_Ultra",
+				"MatchingGenderId":
+				{
+					"Female": "W_Top_TS_S001_001"
+				},
+				"MatchingBodyAgeId":
+				{
+					"Baby": "None",
+					"Youth": "M_C_Top_TS_S001_001"
+				}
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentTopMesh",
+			"Value":
+			{
+				"Id": "ZT_OutfitC_NeonMeshTop_b8af71",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitC_NeonMeshTop_UI.T_ZT_OutfitC_NeonMeshTop_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [],
+				"IsLockedItem": false,
+				"Mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_NeonMeshTop_Ultra.SK_ZT_OutfitC_NeonMeshTop_Ultra",
+				"GroupId": "ZT_OutfitC_NeonMeshTop_b8af71",
+				"OverrideMaterial": [],
+				"bRequireCustomParts": false,
+				"SkinningTarget": "Body",
+				"LayerPriority": 80,
+				"DrawingRegions": [
+					"UpperBodyShortClosed",
+					"ArmsAllShort",
+					"Waist",
+					"BellyLower"
+				],
+				"CoveringRegions": [
+					"UpperBodyShortClosed",
+					"PantsWaist",
+					"BellyLower"
+				],
+				"BodyRegions": [
+					"UpperBodyClosed",
+					"Shoulders",
+					"LowerWaist"
+				],
+				"Tags": [
+					"MannequinMaleCloth"
+				],
+				"HairCutHeight": 0,
+				"bDeformingBottom": true,
+				"bDeformingHead": true,
+				"bDeformingNecklace": true,
+				"bDeformingGloves": false,
+				"DeformedMesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_NeonMeshTop_Ultra.SK_ZT_OutfitC_NeonMeshTop_Ultra",
+				"MatchingGenderId":
+				{
+					"Female": "W_Top_TS_S001_001"
+				},
+				"MatchingBodyAgeId":
+				{
+					"Baby": "None",
+					"Youth": "M_C_Top_TS_S001_001"
+				}
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentTopMesh",
+			"Value":
+			{
+				"Id": "ZT_OutfitD_InnerTop_c1e384",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitD_InnerTop_UI.T_ZT_OutfitD_InnerTop_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [],
+				"IsLockedItem": false,
+				"Mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_InnerTop_Ultra.SK_ZT_OutfitD_InnerTop_Ultra",
+				"GroupId": "ZT_OutfitD_InnerTop_c1e384",
+				"OverrideMaterial": [],
+				"bRequireCustomParts": false,
+				"SkinningTarget": "Body",
+				"LayerPriority": 80,
+				"DrawingRegions": [
+					"UpperBodyShortClosed",
+					"ArmsAllShort",
+					"Waist",
+					"BellyLower"
+				],
+				"CoveringRegions": [
+					"UpperBodyShortClosed",
+					"PantsWaist",
+					"BellyLower"
+				],
+				"BodyRegions": [
+					"UpperBodyClosed",
+					"Shoulders",
+					"LowerWaist"
+				],
+				"Tags": [
+					"MannequinMaleCloth"
+				],
+				"HairCutHeight": 0,
+				"bDeformingBottom": true,
+				"bDeformingHead": true,
+				"bDeformingNecklace": true,
+				"bDeformingGloves": false,
+				"DeformedMesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_InnerTop_Ultra.SK_ZT_OutfitD_InnerTop_Ultra",
+				"MatchingGenderId":
+				{
+					"Female": "W_Top_TS_S001_001"
+				},
+				"MatchingBodyAgeId":
+				{
+					"Baby": "None",
+					"Youth": "M_C_Top_TS_S001_001"
+				}
+			},
+			"Enabled": true
+		}
+	]
+}

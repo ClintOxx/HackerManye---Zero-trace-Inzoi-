@@ -384,3 +384,42 @@ Older steps (kept for reference):
 - Computer use: grant the game as `inzoi-win64-shipping.exe` and the ModKit as its full exe path `C:\Games\inZOIModKit\Engine\Binaries\Win64\UnrealEditor.exe`. Bring the game forward with Win32 ShowWindow/SetForegroundWindow (AppActivate fails on it).
 - `movement_teleport` X/Y/Z are not the same units as `entity_get_vehicle_info` locations; use site ids or `movement_go_home`.
 - Teleporting a jailed Zoi counts as a prison break.
+
+## CAZ clothing: Gear E jacket, Opus2 version (2026-12-03)
+- Build headless: `"C:\Program Files\Blender Foundation\Blender 4.5\blender.exe" -b --python assets/caz/build_gear_e_edgerunner_opus2.py` (~70 s). Writes `ZT_GearE_ChromaticEdgerunner_Opus2.blend`, FBX `SK_ZT_GearE_EdgerunnerJacket_Opus2` / `SK_ZT_GearE_TechUndershirt_Opus2` / `SM_ZT_Acc_CyberHUDVisor_Opus2`, renders `renders/caz/ZT_GearE_Edgerunner_Opus2_*` (incl. `_vsRef` side-by-side with the reference photos).
+- Reference photos live in `Modding Dev/refs/gear_e/` (outside the public repo).
+- Planned as a standalone CurseForge download. The user wants an exact match of the reference jacket, with "EMERGENCY" on the collar and the Zero Trace `>_` logo on the back. Gemini/Neon's `_Opus` files are untouched.
+- `caz_tailor_opus.py` v2 helpers: convexify_torso / convexify_limb (roomy fit), gather_folds_random (sleeve bunching), render_reference_compare, `color="true_color"` renders.
+- Neckline cut raised to z 154 (NECK_CO): at 152.2 it sliced holes in the shoulder tops beside the collar.
+- Rays cast from above at |x| < ~13 fall through the neck opening; put shoulder-top probes at |x| >= 13.
+- Open: foil reads grey under the studio light; check in game. Not yet imported to ModKit.
+
+### Opus2 v9/v10 (2026-12-03)
+- Shell is now woven EMT fabric (`co.woven_fabric` + `co.soft_fabric_wrinkles`, 16 cm tile, sheen 0.35), not leather.
+- Cloth folds: `co.torso_folds(..., weight_fn=pocket_calm)` with `random_torso_folds(width_scale=1.8, depth_scale=1.35)`; folds fade out under the patch pockets (folds there made pocket rays miss -> yellow spike shards). Pocket `surf()` now rejects off-azimuth hits.
+- Collar lower (back 8.6 cm, fronts ~12 cm, slight funnel); brushed-grey silver facing (`M_ZTEdgeO2_SilverFacing`) frames the holo panel and rolls down both front edges (zip teeth removed).
+- Clasps: gunmetal rectangular loops on a black tab sewn inside the facing, 3 per side (z 136/116.5/104.5); LED clips removed.
+- v11/v12: white bands nearly flat (ribbon thick 0.16 / lift 0.10, rib normal 1.4 x 0.6). Collar inside = big holo panel (t 0.08-0.93) with a PUFFY silver facing (v13): padded roll along the BOTTOM of the inside, ~7 cm tall at the front narrowing to ~3 cm at the nape (~1.2 visible), thin strip up each front edge; pushed 0.7 cm off the body so it never clips (`puff()` in build_collar, `bvh_body` param). Collar close-up render: `renders/caz/ZT_GearE_Edgerunner_Opus2_Collar_QA.png`.
+
+## 3D Asset Pipeline & ModKit Import Complete (2026-12-03)
+- **Private 3D Asset Backup Repo:** `https://github.com/ClintOxx/ZeroTrace-Assets` (`main`, commit `b446ac5`). Contains all Blender `.blend`/`.py` builders, FBX exports, packed textures, thumbnails, and QA renders (`ZeroTrace/assets/` is gitignored from the public repo).
+- **CAZ Tailor v3 (`assets/caz/caz_tailor_opus.py`) & `_Ultra` Outfit Set:** Upgraded all 5 CAZ outfits (Outfits A–D + Gear E) to `_Ultra` with ARM Red-channel AO + geometric Contact AO, subdivided cloth geometry (`subdivide_garment`), sharp sculpted torso/limb folds, and Gear E lower-back 4-ribbed hem strip clipping fix. Baseline / `_Opus` / `_Opus2` versions preserved untouched.
+- **All 29 New Asset Workspaces Imported, Textured, Validated & Saved in `ZeroTrace_B5204066` (31 total workspaces incl. `ZeroTrace` Script + `HackerManyeApp` UIMod; 257 textures, 73 materials, 29 meshes):**
+  - **Build / Props (4):**
+    - `ZT_BattlestationChair_333466` (`Chair04`, Gaming_DeskChair — 10 slots)
+    - `ZT_ExecChair_7dc8fb` (`Chair02`, DeskChair — 6 slots)
+    - `ZT_ProWorkstationDesk_0eb21d` (`Table02`, Desk — 13 slots)
+    - `ZT_HoloPhoneDuo_6140c2` (`Phone01`, HomeOffice_Electronic — 15 slots)
+  - **CAZ Gear E `_Ultra` (3):** `ZT_GearE_EdgerunnerJacket_0c5818` (`Jacket`), `ZT_GearE_TechUndershirt_de97bd` (`Top`, Mesh+DeformedMesh), `ZT_Acc_CyberHUDVisor_97af2f` (`AttachedAccessory`, `Glasses`)
+  - **CAZ Outfit A `_Ultra` (5):** `ZT_OutfitA_TrenchCoat_9fa73f` (`Jacket`), `ZT_OutfitA_MockNeck_9f993f` (`Top`), `ZT_OutfitA_Trousers_85c50c` (`Bottom`), `ZT_OutfitA_CombatBoots_7a0af4` (`Shoes`), `ZT_Acc_MicroShades_6184c3` (`AttachedAccessory`, `Glasses`)
+  - **CAZ Outfit B `_Ultra` (5):** `ZT_OutfitB_StealthHoodie_e115c2` (`Jacket`), `ZT_OutfitB_CrewTee_bad576` (`Top`), `ZT_OutfitB_SlimJeans_99ad33` (`Bottom`), `ZT_OutfitB_CanvasSneakers_9fbf3f` (`Shoes`), `ZT_OutfitB_TechBackpack_7920f2` (`SkinnedAccessory`, `M_Necklace001`)
+  - **CAZ Outfit C `_Ultra` (6):** `ZT_OutfitC_SilverWindbreaker_6176c3` (`Jacket`), `ZT_OutfitC_NeonMeshTop_b8af71` (`Top`), `ZT_OutfitC_CargoPants_d209a4` (`Bottom`), `ZT_OutfitC_FingerlessGloves_282050` (`SkinnedAccessory`, `M_Bracelet001_001`), `ZT_OutfitC_PlatformSneakers_424e84` (`Shoes`), `ZT_Acc_WrapVisor90s_15c22b` (`AttachedAccessory`, `Glasses`)
+  - **CAZ Outfit D `_Ultra` (6):** `ZT_OutfitD_UtilityCoat_4f4e9e` (`Jacket`), `ZT_OutfitD_InnerTop_c1e384` (`Top`), `ZT_OutfitD_SlimCargos_895113` (`Bottom`), `ZT_OutfitD_RuggedBoots_1ea23d` (`Shoes`), `ZT_OutfitD_SkullGaiter_4ab495` (`SkinnedAccessory`, `M_Necklace001`), `ZT_Acc_BlackCap_75cceb` (`AttachedAccessory`, `Head`)
+- **ModKit Import Gotchas Learned:**
+  - Always create workspaces with `open=True` and call `modkit_save` before switching workspaces (`open=False` workspaces do not persist `set_data_batch` changes and crash `open_workspace` on BUILD items).
+  - Texture Format Migration modal only triggers when opening a workspace if newly referenced textures haven't been migrated yet: bulk-import all textures + create/wire all materials first, click **OK** once on the migration dialog, and all subsequent workspace opens run hands-free with zero popups.
+  - For `Top`, `Bottom`, and `SkinnedAccessory`, set **both** `Mesh` and `DeformedMesh` so layering a jacket doesn't revert to vanilla meshes. For `SkinnedAccessory`, clone simple single-mesh books (`M_Necklace001`, `M_Bracelet001_001`) rather than multi-part `M_Custom_*` books.
+- **Upcoming Standalone Mod Requests (Queued Next):**
+  1. **Clean Wood-Top Desk Pack** — Standalone mod with item-free Pro Workstation Desk variants featuring multiple wood-top finishes (matching reference image).
+  2. **Standalone Colorable Edgerunner Jacket** — Jacket-only mod (`bCustomizable: true`, clean RGB mask `_M` + `_D` alpha channel) so players can recolor it and layer it over any shirt.
+- **Next Verification Step:** Close inZOI game (if running), run `modkit_package` on `ZeroTrace_B5204066`, and visually test the 4 Build items + 25 CAZ `_Ultra` pieces in-game (`Modtest` save).

@@ -1,0 +1,187 @@
+{
+	"Struct": "GarmentTop",
+	"BaseVersion": "20261126.17532.W.MODKIT.EGS",
+	"SaveVersion": "20261126.17532.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "GarmentTop",
+			"Value":
+			{
+				"Id": "ZT_GearE_TechUndershirt_de97bd",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_GearE_TechUndershirt_UI.T_ZT_GearE_TechUndershirt_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"Tshirts"
+				],
+				"IsLockedItem": false,
+				"Price": 0,
+				"PartsId": "Garment_33",
+				"bCustomizable": false,
+				"NumColorChannels": 3,
+				"AITextureChannels": 3,
+				"Variants": [
+					"ZT_GearE_TechUndershirt_de97bd"
+				],
+				"HiddenFromUI": false,
+				"VariantGroups": [],
+				"PartsGroup": [],
+				"OutfitCategoryTags": [
+					"Everyday",
+					"Summer"
+				],
+				"Tags": [],
+				"OutfitBuffList": [],
+				"BlockGloveMask": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentTop",
+			"Value":
+			{
+				"Id": "ZT_OutfitA_MockNeck_9f993f",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitA_MockNeck_UI.T_ZT_OutfitA_MockNeck_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"Tshirts"
+				],
+				"IsLockedItem": false,
+				"Price": 0,
+				"PartsId": "Garment_33",
+				"bCustomizable": false,
+				"NumColorChannels": 3,
+				"AITextureChannels": 3,
+				"Variants": [
+					"ZT_OutfitA_MockNeck_9f993f"
+				],
+				"HiddenFromUI": false,
+				"VariantGroups": [],
+				"PartsGroup": [],
+				"OutfitCategoryTags": [
+					"Everyday",
+					"Summer"
+				],
+				"Tags": [],
+				"OutfitBuffList": [],
+				"BlockGloveMask": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentTop",
+			"Value":
+			{
+				"Id": "ZT_OutfitB_CrewTee_bad576",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitB_CrewTee_UI.T_ZT_OutfitB_CrewTee_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"Tshirts"
+				],
+				"IsLockedItem": false,
+				"Price": 0,
+				"PartsId": "Garment_33",
+				"bCustomizable": false,
+				"NumColorChannels": 3,
+				"AITextureChannels": 3,
+				"Variants": [
+					"ZT_OutfitB_CrewTee_bad576"
+				],
+				"HiddenFromUI": false,
+				"VariantGroups": [],
+				"PartsGroup": [],
+				"OutfitCategoryTags": [
+					"Everyday",
+					"Summer"
+				],
+				"Tags": [],
+				"OutfitBuffList": [],
+				"BlockGloveMask": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentTop",
+			"Value":
+			{
+				"Id": "ZT_OutfitC_NeonMeshTop_b8af71",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitC_NeonMeshTop_UI.T_ZT_OutfitC_NeonMeshTop_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"Tshirts"
+				],
+				"IsLockedItem": false,
+				"Price": 0,
+				"PartsId": "Garment_33",
+				"bCustomizable": false,
+				"NumColorChannels": 3,
+				"AITextureChannels": 3,
+				"Variants": [
+					"ZT_OutfitC_NeonMeshTop_b8af71"
+				],
+				"HiddenFromUI": false,
+				"VariantGroups": [],
+				"PartsGroup": [],
+				"OutfitCategoryTags": [
+					"Everyday",
+					"Summer"
+				],
+				"Tags": [],
+				"OutfitBuffList": [],
+				"BlockGloveMask": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentTop",
+			"Value":
+			{
+				"Id": "ZT_OutfitD_InnerTop_c1e384",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitD_InnerTop_UI.T_ZT_OutfitD_InnerTop_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"Tshirts"
+				],
+				"IsLockedItem": false,
+				"Price": 0,
+				"PartsId": "Garment_33",
+				"bCustomizable": false,
+				"NumColorChannels": 3,
+				"AITextureChannels": 3,
+				"Variants": [
+					"ZT_OutfitD_InnerTop_c1e384"
+				],
+				"HiddenFromUI": false,
+				"VariantGroups": [],
+				"PartsGroup": [],
+				"OutfitCategoryTags": [
+					"Everyday",
+					"Summer"
+				],
+				"Tags": [],
+				"OutfitBuffList": [],
+				"BlockGloveMask": "None"
+			},
+			"Enabled": true
+		}
+	]
+}

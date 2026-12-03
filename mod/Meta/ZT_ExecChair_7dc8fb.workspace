@@ -1,0 +1,949 @@
+{
+	"meshDatas": [
+		{
+			"componentName": "SkeletalMesh",
+			"meshType": "SkeletalMesh",
+			"staticMesh": "None",
+			"skeletalMesh": "None",
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"overrideMaterials": []
+		},
+		{
+			"componentName": "StaticMesh",
+			"meshType": "StaticMesh",
+			"staticMesh": "/ZeroTrace_B5204066/Mesh/SM_ZT_ExecChair.SM_ZT_ExecChair",
+			"skeletalMesh": "None",
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"overrideMaterials": [
+				"/ZeroTrace_B5204066/Materials/MI_ZT_ExecChair_Leather.MI_ZT_ExecChair_Leather",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_ExecChair_Walnut.MI_ZT_ExecChair_Walnut",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Build_MatteBlack.MI_ZT_Build_MatteBlack",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Build_HydraulicChrome.MI_ZT_Build_HydraulicChrome",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Build_TechPolymer.MI_ZT_Build_TechPolymer",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Build_BrushedTitanium.MI_ZT_Build_BrushedTitanium"
+			]
+		}
+	],
+	"components": [
+		{
+			"componentName": "MeshRootComponent",
+			"componentClass": "SceneComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "LookAtComponent",
+			"componentClass": "LookAtComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "ObjectAreaBoxComponent",
+			"componentClass": "ObjectAreaBoxComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 49.999000000000002
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 37.499000000000002,
+				"y": 37.499000000000002,
+				"z": 49.999000000000002
+			}
+		},
+		{
+			"componentName": "SkeletalMesh",
+			"componentClass": "SkeletalMeshComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "StaticMesh",
+			"componentClass": "StaticMeshComponent",
+			"attachParentName": "SkeletalMesh",
+			"attachSocketName": "body",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "InteractionSlot_Normal",
+			"componentClass": "SlotComponent",
+			"attachParentName": "StaticMesh",
+			"attachSocketName": "None",
+			"componentTags": [
+				"Green"
+			],
+			"relativeLocation":
+			{
+				"x": -0,
+				"y": 47,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "InteractionSlot_Occupying_R",
+			"componentClass": "SlotComponent",
+			"attachParentName": "StaticMesh",
+			"attachSocketName": "None",
+			"componentTags": [
+				"Green"
+			],
+			"relativeLocation":
+			{
+				"x": 59,
+				"y": 0,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 90.000000000000014,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "ExtraRequireSlot",
+			"componentClass": "SlotComponent",
+			"attachParentName": "StaticMesh",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": -50,
+				"z": -0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "AudioSlot",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 40
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "Shadow",
+			"componentClass": "FakeShadowMeshComponent",
+			"attachParentName": "StaticMesh",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0.01
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 0.69999999999999996,
+				"y": 0.69999999999999996,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "InteractionSlot_Occupying_L",
+			"componentClass": "SlotComponent",
+			"attachParentName": "StaticMesh",
+			"attachSocketName": "None",
+			"componentTags": [
+				"Green"
+			],
+			"relativeLocation":
+			{
+				"x": -59,
+				"y": 0,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -90.000000000000014,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "InteractionSlot_Occupying_L_B",
+			"componentClass": "SlotComponent",
+			"attachParentName": "InteractionSlot_Occupying_L",
+			"attachSocketName": "None",
+			"componentTags": [
+				"Green"
+			],
+			"relativeLocation":
+			{
+				"x": 43,
+				"y": 23,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 90.000000000000014,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "InteractionSlot_Occupying_R_B",
+			"componentClass": "SlotComponent",
+			"attachParentName": "InteractionSlot_Occupying_R",
+			"attachSocketName": "None",
+			"componentTags": [
+				"Green"
+			],
+			"relativeLocation":
+			{
+				"x": -43,
+				"y": 23,
+				"z": -0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -90.000000000000028,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		}
+	],
+	"lightSlots": [],
+	"slotComponents": [
+		{
+			"componentName": "InteractionSlot_Normal",
+			"slotName": "Chair02",
+			"location":
+			{
+				"x": 0,
+				"y": 47,
+				"z": 0
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": -0
+			},
+			"slotType": "Interaction",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "Chair02",
+			"bodyAge": "Default",
+			"requireSpace": true,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [
+				"Sit"
+			],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "None",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "InteractionSlot_Occupying_R",
+			"slotName": "Chair02",
+			"location":
+			{
+				"x": 59,
+				"y": 0,
+				"z": 0
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 90.000000000000014,
+				"roll": -0
+			},
+			"slotType": "Interaction",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "Chair02",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [
+				"Computer",
+				"MovingChair_Sit",
+				"ChessTable"
+			],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "None",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "ExtraRequireSlot",
+			"slotName": "ExtraRequireSlot",
+			"location":
+			{
+				"x": 0,
+				"y": -50,
+				"z": 0
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": -0
+			},
+			"slotType": "ExtraRequireSpace",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": true,
+			"objectSlotId": "None",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "AudioSlot",
+			"slotName": "AudioSlot",
+			"location":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 40
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": -0
+			},
+			"slotType": "Audio",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "None",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "InteractionSlot_Occupying_L",
+			"slotName": "Chair02",
+			"location":
+			{
+				"x": -59,
+				"y": 0,
+				"z": 0
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -90.000000000000014,
+				"roll": 0
+			},
+			"slotType": "Interaction",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "Chair02",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [
+				"Computer",
+				"MovingChair_Sit",
+				"ChessTable"
+			],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "None",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "InteractionSlot_Occupying_L_B",
+			"slotName": "Chair02",
+			"location":
+			{
+				"x": -36,
+				"y": -43.000000000000007,
+				"z": 0
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": -0
+			},
+			"slotType": "Interaction",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "Chair02",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [
+				"Computer",
+				"MovingChair_Sit",
+				"ChessTable"
+			],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "None",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "InteractionSlot_Occupying_R_B",
+			"slotName": "Chair02",
+			"location":
+			{
+				"x": 36,
+				"y": -43.000000000000007,
+				"z": 0
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": -2.544443745170814e-14,
+				"roll": 0
+			},
+			"slotType": "Interaction",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "Chair02",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [
+				"Computer",
+				"MovingChair_Sit",
+				"ChessTable"
+			],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "None",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		}
+	],
+	"bounds":
+	{
+		"bUseMeshBoundsForAreaBox": false,
+		"bUseMeshCollisionBox": false,
+		"bIsCeil": false,
+		"areaBoxSize":
+		{
+			"x": 3,
+			"y": 3,
+			"z": 4
+		},
+		"ignoreComponentNames": [],
+		"size":
+		{
+			"x": 7260,
+			"y": 7223.0029296875,
+			"z": 12448.9638671875
+		},
+		"boxOriginOffset":
+		{
+			"x": 0,
+			"y": -31.50146484375,
+			"z": 6224.48193359375
+		},
+		"entranceTransform":
+		{
+			"rotation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			},
+			"translation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"scale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			}
+		},
+		"exitTransform":
+		{
+			"rotation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			},
+			"translation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"scale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			}
+		}
+	},
+	"isCameraCollision": false,
+	"placement":
+	{
+		"bHasOwnTemplate": false,
+		"objectTemplateId": "Chair02_Template",
+		"placementFlags": 3,
+		"followSlotRotation": true,
+		"bForceChildFollowSlotRotation": false,
+		"isCarriable": false,
+		"carryHandStyle": "Invalid",
+		"customizeType": "MaterialOnly",
+		"isWettable": true,
+		"weatherAutonomyBehavior": "AvoidBadWeather",
+		"ignoreSlotToEntityCheck": false,
+		"ownershipCategory": "None",
+		"templateObjectTags": [
+			"Seat"
+		]
+	},
+	"interaction":
+	{
+		"stateVariationId": "Chair02",
+		"initialStatId": [],
+		"availableStatId": [],
+		"objectSoundNotifyId": "Chair_Wheel",
+		"grabDtId": "None",
+		"objectInventoryId": "None",
+		"popUpDescriptionId": "None",
+		"maskObjectId": "None",
+		"useBowlOption": "None"
+	},
+	"customize":
+	{
+		"parts": [
+			{
+				"listKey": "383",
+				"partsCategory": "None",
+				"partsName": "ObjectCustomizeMaterialParts_Parts_383_Chair02_PartsName",
+				"description": [
+					{
+						"meshName": "StaticMesh",
+						"materialSlot": 0,
+						"layerIndex": 0
+					}
+				],
+				"paramUsageId": "DefaultParam",
+				"customUsageId": "FabricWoodMetalWallTile02WallTile03"
+			},
+			{
+				"listKey": "384",
+				"partsCategory": "None",
+				"partsName": "ObjectCustomizeMaterialParts_Parts_384_Chair02_PartsName",
+				"description": [
+					{
+						"meshName": "StaticMesh",
+						"materialSlot": 0,
+						"layerIndex": 2
+					}
+				],
+				"paramUsageId": "DefaultParam",
+				"customUsageId": "FabricWoodMetalWallTile02WallTile03"
+			},
+			{
+				"listKey": "385",
+				"partsCategory": "None",
+				"partsName": "ObjectCustomizeMaterialParts_Parts_385_Chair02_PartsName",
+				"description": [
+					{
+						"meshName": "StaticMesh",
+						"materialSlot": 0,
+						"layerIndex": 1
+					}
+				],
+				"paramUsageId": "DefaultParam",
+				"customUsageId": "PlasticWoodFabricMetalWallTile02"
+			}
+		],
+		"changeActorId": "None"
+	},
+	"icon": "None",
+	"rightUpperIcon": "None",
+	"price": 158,
+	"objectCategory": "MovingChair",
+	"filterCategory": "DeskChair",
+	"objectFilterTags": [],
+	"objectTags": [],
+	"weight": 1,
+	"isUnlockable": false,
+	"marketPriceId": "None",
+	"taxId": "None"
+}

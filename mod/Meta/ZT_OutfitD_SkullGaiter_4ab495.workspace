@@ -1,0 +1,17 @@
+{
+	"thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitD_SkullGaiter_UI.T_ZT_OutfitD_SkullGaiter_UI",
+	"genderType": "Male",
+	"bodyAgeType": "Adult",
+	"accessoryType": "Necklace",
+	"mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_SkullGaiter_Ultra.SK_ZT_OutfitD_SkullGaiter_Ultra",
+	"deformedMesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_SkullGaiter_Ultra.SK_ZT_OutfitD_SkullGaiter_Ultra",
+	"matchingGenderId":
+	{
+	},
+	"matchingBodyAgeId":
+	{
+	},
+	"layerPriority": 0,
+	"drawingRegions": [],
+	"skinningTarget": "Head"
+}

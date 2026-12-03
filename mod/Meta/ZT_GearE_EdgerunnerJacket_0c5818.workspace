@@ -1,0 +1,22 @@
+{
+	"mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_GearE_EdgerunnerJacket_Ultra.SK_ZT_GearE_EdgerunnerJacket_Ultra",
+	"thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_GearE_EdgerunnerJacket_UI.T_ZT_GearE_EdgerunnerJacket_UI",
+	"bUseOriginalOverrideMaterial": false,
+	"genderType": "Male",
+	"bodyAgeType": "Adult",
+	"layerPriority": 100,
+	"drawingRegions": [],
+	"coveringRegions": [
+		"ArmsAll",
+		"UpperBodyShort",
+		"Gloves"
+	],
+	"bDeformingTop": true,
+	"bDeformingBottom": true,
+	"bDeformingGloves": true,
+	"bodyRegions": [
+		"ArmsAll",
+		"UpperBody"
+	],
+	"tags": []
+}

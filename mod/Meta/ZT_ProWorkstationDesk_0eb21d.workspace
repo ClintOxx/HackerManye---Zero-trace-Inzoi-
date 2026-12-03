@@ -1,0 +1,4252 @@
+{
+	"meshDatas": [
+		{
+			"componentName": "StaticMesh",
+			"meshType": "StaticMesh",
+			"staticMesh": "/ZeroTrace_B5204066/Mesh/SM_ZT_ProWorkstation_Desk.SM_ZT_ProWorkstation_Desk",
+			"skeletalMesh": "None",
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": -5,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"overrideMaterials": [
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_SilverAlum.MI_ZT_Desk_SilverAlum",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_SilverAlum.MI_ZT_Desk_SilverAlum",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Build_HydraulicChrome.MI_ZT_Build_HydraulicChrome",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_MatrixScreen.MI_ZT_Desk_MatrixScreen",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_SilverAlum.MI_ZT_Desk_SilverAlum",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Build_DarkGlass.MI_ZT_Build_DarkGlass",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_DisplayRear.MI_ZT_Desk_DisplayRear",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_LatticeGrille.MI_ZT_Desk_LatticeGrille",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_TowerSide.MI_ZT_Desk_TowerSide",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Build_AcidGreenLED.MI_ZT_Build_AcidGreenLED",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Build_MatteBlack.MI_ZT_Build_MatteBlack",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Build_BrassAccent.MI_ZT_Build_BrassAccent",
+				"/ZeroTrace_B5204066/Materials/MI_ZT_Build_CyberCyanLED.MI_ZT_Build_CyberCyanLED"
+			]
+		}
+	],
+	"components": [
+		{
+			"componentName": "MeshRootComponent",
+			"componentClass": "SceneComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "LookAtComponent",
+			"componentClass": "LookAtComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 31.437131999999998,
+				"z": 93.146843000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "ObjectAreaBoxComponent",
+			"componentClass": "ObjectAreaBoxComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 37.499001
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 99.998999999999995,
+				"y": 49.999000000000002,
+				"z": 37.499000000000002
+			}
+		},
+		{
+			"componentName": "InteractionSlot",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -85,
+				"y": 80,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -180,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "StaticMesh",
+			"componentClass": "StaticMeshComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": -5,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "ObjectSlot_ChairSlot",
+			"componentClass": "SlotComponent",
+			"attachParentName": "StaticMesh",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 78,
+				"z": 1.9999999999999999e-06
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -180,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "ObjectSlot_T1_LS",
+			"componentClass": "SlotComponent",
+			"attachParentName": "StaticMesh",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -1.9999999999999999e-06,
+				"y": 4.1298940000000002,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "InteractionSlot1",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 85,
+				"y": 80,
+				"z": -0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -180,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "ObjectSlot_Formeal",
+			"componentClass": "SlotComponent",
+			"attachParentName": "StaticMesh",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 32,
+				"z": 75
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999999999974e-07,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 81.049233000000001,
+				"y": 27.748089,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot1",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 14.472481999999999,
+				"y": 13.756451,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -19.999999000000006,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot2",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0.73485500000000004,
+				"y": 26.442679999999999,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot3",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -32.031305000000003,
+				"y": 10.591576999999999,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot4",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -63.892389999999999,
+				"y": -4.4821140000000002,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot5",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -10.570663,
+				"y": -16.184778000000001,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot6",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 50.769021000000002,
+				"y": -16.401723,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot7",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -56.692214,
+				"y": -17.892205000000001,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot8",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 44.334955999999998,
+				"y": -32.098191999999997,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 20.000001000000022,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot9",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0.53742800000000002,
+				"y": -33.221809,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot10",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 22.244282999999999,
+				"y": -33.101076999999997,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot11",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -21.402822,
+				"y": -33.38729,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot12",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -45.278041999999999,
+				"y": -33.791718000000003,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 20.000001000000022,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot13",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -79.655174000000002,
+				"y": -18.635686,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 10.00000099999998,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot14",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 69.043824000000001,
+				"y": -17.278205,
+				"z": 75.683902000000003
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -19.999999000000006,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot15",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -34.667422999999999,
+				"y": -16.216888999999998,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 20.000001000000022,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot16",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 31.282681,
+				"y": -16.199849,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 10.00000099999998,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot17",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 63.449486999999998,
+				"y": -32.653632999999999,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot18",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -68.320369999999997,
+				"y": -34.540519000000003,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot19",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -12.199954,
+				"y": 12.117787,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 10.00000099999998,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot20",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 37.895375000000001,
+				"y": 28.160609999999998,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 10.00000099999998,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot21",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 10.350045,
+				"y": -14.853135999999999,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot22",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -72.394891999999999,
+				"y": 8.4569749999999999,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 10.00000099999998,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot23",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -82.034493999999995,
+				"y": 27.831543,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot24",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -60.827061,
+				"y": 28.447854,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 10.00000099999998,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot25",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -39.620933000000001,
+				"y": 25.763126,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot26",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 79.557193999999996,
+				"y": -33.277585999999999,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot27",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 20.942063000000001,
+				"y": 27.744092999999999,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot28",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 71.468036999999995,
+				"y": 12.294701999999999,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot29",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -52.86206,
+				"y": 8.792999,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot30",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 62.408447000000002,
+				"y": 28.310455000000001,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot31",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -21.590447000000001,
+				"y": 27.355782999999999,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot32",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 52.363453,
+				"y": 14.941962999999999,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot33",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 41.419801999999997,
+				"y": -2.0190830000000002,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot34",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 80.934747999999999,
+				"y": 2.2828490000000001,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot35",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 21.161066000000002,
+				"y": -1.1611389999999999,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot36",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -86.006280000000004,
+				"y": -34.970481999999997,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot37",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 60.307659999999998,
+				"y": -3.0965020000000001,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot38",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 85.739472000000006,
+				"y": -15.083467000000001,
+				"z": 75.683902000000003
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot39",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 32.141756999999998,
+				"y": 15.875608,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot40",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -84.843378000000001,
+				"y": -0.76447200000000004,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 10.00000099999998,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot41",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -42.968446999999998,
+				"y": 0.24232100000000001,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "B1Slot42",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -21.564810000000001,
+				"y": -5.1121239999999997,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 10.00000099999998,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "ObjectSlot_T2_MS",
+			"componentClass": "SlotComponent",
+			"attachParentName": "StaticMesh",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 22.417307999999998,
+				"y": 16.824005,
+				"z": 74.922256000000004
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "Coop_Main",
+			"componentClass": "SlotComponent",
+			"attachParentName": "StaticMesh",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": -195.646727,
+				"y": 0,
+				"z": -9.9999999999999995e-07
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -90.000000000000014,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "Coop_Sub1",
+			"componentClass": "SlotComponent",
+			"attachParentName": "StaticMesh",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 100,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 180,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "Coop_Sub2",
+			"componentClass": "SlotComponent",
+			"attachParentName": "StaticMesh",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": -100,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "InteractionSlot_Reform",
+			"componentClass": "SlotComponent",
+			"attachParentName": "DefaultSceneRoot",
+			"attachSocketName": "None",
+			"componentTags": [
+				"Green"
+			],
+			"relativeLocation":
+			{
+				"x": -85,
+				"y": 85,
+				"z": 0
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 180,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "Shadow",
+			"componentClass": "FakeShadowMeshComponent",
+			"attachParentName": "StaticMesh",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0.01
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1.99,
+				"y": 0.98999999999999999,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		},
+		{
+			"componentName": "HandcraftSlot",
+			"componentClass": "SlotComponent",
+			"attachParentName": "StaticMesh",
+			"attachSocketName": "None",
+			"componentTags": [],
+			"relativeLocation":
+			{
+				"x": 0,
+				"y": 25,
+				"z": 75
+			},
+			"relativeRotation":
+			{
+				"pitch": 0,
+				"yaw": -119.99999999999997,
+				"roll": 0
+			},
+			"relativeScale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			},
+			"bIsBoxComponent": false,
+			"boxExtent":
+			{
+				"x": 32,
+				"y": 32,
+				"z": 32
+			}
+		}
+	],
+	"lightSlots": [],
+	"slotComponents": [
+		{
+			"componentName": "InteractionSlot",
+			"slotName": "InteractionSlot",
+			"location":
+			{
+				"x": -85,
+				"y": 80,
+				"z": 0
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -180,
+				"roll": 0
+			},
+			"slotType": "Interaction",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "None",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "ObjectSlot_ChairSlot",
+			"slotName": "ObjectSlot_ChairSlot",
+			"location":
+			{
+				"x": 0,
+				"y": 73,
+				"z": 1.9999999999999999e-06
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -180,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "ChairSlot",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "ObjectSlot_T1_LS",
+			"slotName": "ObjectSlot_T1_LS",
+			"location":
+			{
+				"x": -1.9999999999999999e-06,
+				"y": -0.87010599999999982,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T1_LS",
+			"connectedChairComponenetName": "ObjectSlot_ChairSlot",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "InteractionSlot1",
+			"slotName": "InteractionSlot1",
+			"location":
+			{
+				"x": 85,
+				"y": 80,
+				"z": 0
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -180,
+				"roll": 0
+			},
+			"slotType": "Interaction",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "None",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "ObjectSlot_Formeal",
+			"slotName": "ObjectSlot_Formeal",
+			"location":
+			{
+				"x": 0,
+				"y": 27,
+				"z": 75
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999999999974e-07,
+				"roll": -0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "ObjectPutSlot",
+			"connectedChairComponenetName": "ObjectSlot_ChairSlot",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot",
+			"slotName": "B1Slot",
+			"location":
+			{
+				"x": 81.049233000000001,
+				"y": 27.748089,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot1",
+			"slotName": "B1Slot1",
+			"location":
+			{
+				"x": 14.472481999999999,
+				"y": 13.756451,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -19.999999000000006,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot2",
+			"slotName": "B1Slot2",
+			"location":
+			{
+				"x": 0.73485500000000004,
+				"y": 26.442679999999999,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot3",
+			"slotName": "B1Slot3",
+			"location":
+			{
+				"x": -32.031305000000003,
+				"y": 10.591576999999999,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot4",
+			"slotName": "B1Slot4",
+			"location":
+			{
+				"x": -63.892389999999999,
+				"y": -4.4821140000000002,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot5",
+			"slotName": "B1Slot5",
+			"location":
+			{
+				"x": -10.570663,
+				"y": -16.184778000000001,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot6",
+			"slotName": "B1Slot6",
+			"location":
+			{
+				"x": 50.769021000000002,
+				"y": -16.401723,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot7",
+			"slotName": "B1Slot7",
+			"location":
+			{
+				"x": -56.692214,
+				"y": -17.892205000000001,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot8",
+			"slotName": "B1Slot8",
+			"location":
+			{
+				"x": 44.334955999999998,
+				"y": -32.098191999999997,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 20.000001000000022,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot9",
+			"slotName": "B1Slot9",
+			"location":
+			{
+				"x": 0.53742800000000002,
+				"y": -33.221809,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot10",
+			"slotName": "B1Slot10",
+			"location":
+			{
+				"x": 22.244282999999999,
+				"y": -33.101076999999997,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot11",
+			"slotName": "B1Slot11",
+			"location":
+			{
+				"x": -21.402822,
+				"y": -33.38729,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot12",
+			"slotName": "B1Slot12",
+			"location":
+			{
+				"x": -45.278041999999999,
+				"y": -33.791718000000003,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 20.000001000000022,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot13",
+			"slotName": "B1Slot13",
+			"location":
+			{
+				"x": -79.655174000000002,
+				"y": -18.635686,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 10.00000099999998,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot14",
+			"slotName": "B1Slot14",
+			"location":
+			{
+				"x": 69.043824000000001,
+				"y": -17.278205,
+				"z": 75.683902000000003
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -19.999999000000006,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot15",
+			"slotName": "B1Slot15",
+			"location":
+			{
+				"x": -34.667422999999999,
+				"y": -16.216888999999998,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 20.000001000000022,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot16",
+			"slotName": "B1Slot16",
+			"location":
+			{
+				"x": 31.282681,
+				"y": -16.199849,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 10.00000099999998,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot17",
+			"slotName": "B1Slot17",
+			"location":
+			{
+				"x": 63.449486999999998,
+				"y": -32.653632999999999,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot18",
+			"slotName": "B1Slot18",
+			"location":
+			{
+				"x": -68.320369999999997,
+				"y": -34.540519000000003,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot19",
+			"slotName": "B1Slot19",
+			"location":
+			{
+				"x": -12.199954,
+				"y": 12.117787,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 10.00000099999998,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot20",
+			"slotName": "B1Slot20",
+			"location":
+			{
+				"x": 37.895375000000001,
+				"y": 28.160609999999998,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 10.00000099999998,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot21",
+			"slotName": "B1Slot21",
+			"location":
+			{
+				"x": 10.350045,
+				"y": -14.853135999999999,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot22",
+			"slotName": "B1Slot22",
+			"location":
+			{
+				"x": -72.394891999999999,
+				"y": 8.4569749999999999,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 10.00000099999998,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot23",
+			"slotName": "B1Slot23",
+			"location":
+			{
+				"x": -82.034493999999995,
+				"y": 27.831543,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot24",
+			"slotName": "B1Slot24",
+			"location":
+			{
+				"x": -60.827061,
+				"y": 28.447854,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 10.00000099999998,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot25",
+			"slotName": "B1Slot25",
+			"location":
+			{
+				"x": -39.620933000000001,
+				"y": 25.763126,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot26",
+			"slotName": "B1Slot26",
+			"location":
+			{
+				"x": 79.557193999999996,
+				"y": -33.277585999999999,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot27",
+			"slotName": "B1Slot27",
+			"location":
+			{
+				"x": 20.942063000000001,
+				"y": 27.744092999999999,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot28",
+			"slotName": "B1Slot28",
+			"location":
+			{
+				"x": 71.468036999999995,
+				"y": 12.294701999999999,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot29",
+			"slotName": "B1Slot29",
+			"location":
+			{
+				"x": -52.86206,
+				"y": 8.792999,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot30",
+			"slotName": "B1Slot30",
+			"location":
+			{
+				"x": 62.408447000000002,
+				"y": 28.310455000000001,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot31",
+			"slotName": "B1Slot31",
+			"location":
+			{
+				"x": -21.590447000000001,
+				"y": 27.355782999999999,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot32",
+			"slotName": "B1Slot32",
+			"location":
+			{
+				"x": 52.363453,
+				"y": 14.941962999999999,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot33",
+			"slotName": "B1Slot33",
+			"location":
+			{
+				"x": 41.419801999999997,
+				"y": -2.0190830000000002,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot34",
+			"slotName": "B1Slot34",
+			"location":
+			{
+				"x": 80.934747999999999,
+				"y": 2.2828490000000001,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot35",
+			"slotName": "B1Slot35",
+			"location":
+			{
+				"x": 21.161066000000002,
+				"y": -1.1611389999999999,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot36",
+			"slotName": "B1Slot36",
+			"location":
+			{
+				"x": -86.006280000000004,
+				"y": -34.970481999999997,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -9.9999990000000007,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot37",
+			"slotName": "B1Slot37",
+			"location":
+			{
+				"x": 60.307659999999998,
+				"y": -3.0965020000000001,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot38",
+			"slotName": "B1Slot38",
+			"location":
+			{
+				"x": 85.739472000000006,
+				"y": -15.083467000000001,
+				"z": 75.683902000000003
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot39",
+			"slotName": "B1Slot39",
+			"location":
+			{
+				"x": 32.141756999999998,
+				"y": 15.875608,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot40",
+			"slotName": "B1Slot40",
+			"location":
+			{
+				"x": -84.843378000000001,
+				"y": -0.76447200000000004,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 10.00000099999998,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot41",
+			"slotName": "B1Slot41",
+			"location":
+			{
+				"x": -42.968446999999998,
+				"y": 0.24232100000000001,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "B1Slot42",
+			"slotName": "B1Slot42",
+			"location":
+			{
+				"x": -21.564810000000001,
+				"y": -5.1121239999999997,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 10.00000099999998,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T3_MS",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "ObjectSlot_T2_MS",
+			"slotName": "ObjectSlot_T2_MS",
+			"location":
+			{
+				"x": 22.417307999999998,
+				"y": 11.824005,
+				"z": 74.922256000000004
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 9.9999999254298447e-07,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "T2_MS",
+			"connectedChairComponenetName": "ObjectSlot_ChairSlot",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "Coop_Main",
+			"slotName": "Coop_Main",
+			"location":
+			{
+				"x": -195.646727,
+				"y": -5,
+				"z": -9.9999999999999995e-07
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -90.000000000000014,
+				"roll": 0
+			},
+			"slotType": "Interaction",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [
+				"Coop_Main"
+			],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "None",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "Coop_Sub1",
+			"slotName": "Coop_Sub1",
+			"location":
+			{
+				"x": 0,
+				"y": 95,
+				"z": 0
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 180,
+				"roll": -0
+			},
+			"slotType": "Interaction",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [
+				"Coop_Sub1"
+			],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "None",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "Coop_Sub2",
+			"slotName": "Coop_Sub2",
+			"location":
+			{
+				"x": 0,
+				"y": -105,
+				"z": 0
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 0,
+				"roll": -0
+			},
+			"slotType": "Interaction",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [
+				"Coop_Sub2"
+			],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "None",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "InteractionSlot_Reform",
+			"slotName": "InteractionSlot_Reform",
+			"location":
+			{
+				"x": -85,
+				"y": 85,
+				"z": 0
+			},
+			"rotation":
+			{
+				"pitch": 0,
+				"yaw": 180,
+				"roll": -0
+			},
+			"slotType": "Interaction",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [
+				"Reform"
+			],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "None",
+			"connectedChairComponenetName": "None",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		},
+		{
+			"componentName": "HandcraftSlot",
+			"slotName": "HandcraftSlot",
+			"location":
+			{
+				"x": 0,
+				"y": 20,
+				"z": 75
+			},
+			"rotation":
+			{
+				"pitch": -0,
+				"yaw": -119.99999999999997,
+				"roll": 0
+			},
+			"slotType": "Object",
+			"linkedSlotMap":
+			{
+			},
+			"slotGroupId": "None",
+			"bodyAge": "Default",
+			"requireSpace": false,
+			"showRequireSpace": "Default",
+			"showDisabledSlot": false,
+			"enableOnlyInteractionTags": [],
+			"slotOwnershipTag": "None",
+			"vehiclePostureAnimId": "None",
+			"fXType": "Niagara",
+			"niagaraSystem": "None",
+			"niagaraFXObject": "None",
+			"particleSystem": "None",
+			"cullDistance": 3000,
+			"extraRequireSpace": false,
+			"objectSlotId": "HandCraftSlot",
+			"connectedChairComponenetName": "ObjectSlot_ChairSlot",
+			"hideParentMesh": false,
+			"useMaskedParentMesh": false,
+			"maskParameterName": "Opacity",
+			"characterAttachPostureId": "None"
+		}
+	],
+	"bounds":
+	{
+		"bUseMeshBoundsForAreaBox": false,
+		"bUseMeshCollisionBox": false,
+		"bIsCeil": false,
+		"areaBoxSize":
+		{
+			"x": 8,
+			"y": 4,
+			"z": 3
+		},
+		"ignoreComponentNames": [],
+		"size":
+		{
+			"x": 19200,
+			"y": 8400,
+			"z": 13780.000400784891
+		},
+		"boxOriginOffset":
+		{
+			"x": 0,
+			"y": -5.0009765625,
+			"z": 6889.9997996075545
+		},
+		"entranceTransform":
+		{
+			"rotation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			},
+			"translation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"scale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			}
+		},
+		"exitTransform":
+		{
+			"rotation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0,
+				"w": 1
+			},
+			"translation":
+			{
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"scale3D":
+			{
+				"x": 1,
+				"y": 1,
+				"z": 1
+			}
+		}
+	},
+	"isCameraCollision": false,
+	"placement":
+	{
+		"bHasOwnTemplate": false,
+		"objectTemplateId": "Table02_Template",
+		"placementFlags": 1,
+		"followSlotRotation": true,
+		"bForceChildFollowSlotRotation": false,
+		"isCarriable": false,
+		"carryHandStyle": "Invalid",
+		"customizeType": "MaterialOnly",
+		"isWettable": true,
+		"weatherAutonomyBehavior": "AvoidBadWeather",
+		"ignoreSlotToEntityCheck": false,
+		"ownershipCategory": "None",
+		"templateObjectTags": [
+			"Table02",
+			"ObjectTag_PutDownTarget"
+		]
+	},
+	"interaction":
+	{
+		"stateVariationId": "Normal",
+		"initialStatId": [],
+		"availableStatId": [],
+		"objectSoundNotifyId": "None",
+		"grabDtId": "None",
+		"objectInventoryId": "None",
+		"popUpDescriptionId": "None",
+		"maskObjectId": "None",
+		"useBowlOption": "None"
+	},
+	"customize":
+	{
+		"parts": [
+			{
+				"listKey": "243",
+				"partsCategory": "None",
+				"partsName": "ObjectCustomizeMaterialParts_Parts_243_Table02_PartsName",
+				"description": [
+					{
+						"meshName": "StaticMesh",
+						"materialSlot": 0,
+						"layerIndex": 0
+					}
+				],
+				"paramUsageId": "DefaultParam",
+				"customUsageId": "WoodFabricMetalWallTile02WallTile03"
+			},
+			{
+				"listKey": "244",
+				"partsCategory": "None",
+				"partsName": "ObjectCustomizeMaterialParts_Parts_244_Table02_PartsName",
+				"description": [
+					{
+						"meshName": "StaticMesh",
+						"materialSlot": 0,
+						"layerIndex": 1
+					}
+				],
+				"paramUsageId": "DefaultParam",
+				"customUsageId": "PlasticWoodFabricMetalWallTile02"
+			}
+		],
+		"changeActorId": "None"
+	},
+	"icon": "/ZeroTrace_B5204066/Textures/T_ZTDesk_UI.T_ZTDesk_UI",
+	"rightUpperIcon": "None",
+	"price": 4850,
+	"objectCategory": "None",
+	"filterCategory": "Desk",
+	"objectFilterTags": [],
+	"objectTags": [],
+	"weight": 1,
+	"isUnlockable": false,
+	"marketPriceId": "None",
+	"taxId": "None"
+}

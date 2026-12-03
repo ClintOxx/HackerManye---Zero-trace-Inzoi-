@@ -1,0 +1,19 @@
+{
+	"thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_Acc_BlackCap_UI.T_ZT_Acc_BlackCap_UI",
+	"genderType": "Male",
+	"bodyAgeType": "Adult",
+	"accessoryType": "HairAccessory",
+	"socketByMeshMap":
+	{
+		"Head": "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_BlackCap_Ultra.SM_ZT_Acc_BlackCap_Ultra"
+	},
+	"matchingGenderId":
+	{
+		"female": "W_HairAcc001"
+	},
+	"matchingBodyAgeId":
+	{
+		"baby": "None",
+		"youth": "M_C_HairAcc001"
+	}
+}

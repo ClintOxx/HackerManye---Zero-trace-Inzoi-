@@ -1,0 +1,191 @@
+{
+	"Struct": "GarmentBottomMesh",
+	"BaseVersion": "20261126.17532.W.MODKIT.EGS",
+	"SaveVersion": "20261126.17532.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "GarmentBottomMesh",
+			"Value":
+			{
+				"Id": "ZT_OutfitA_Trousers_85c50c",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitA_Trousers_UI.T_ZT_OutfitA_Trousers_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [],
+				"IsLockedItem": false,
+				"Mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitA_Trousers_Ultra.SK_ZT_OutfitA_Trousers_Ultra",
+				"GroupId": "ZT_OutfitA_Trousers_85c50c",
+				"OverrideMaterial": [],
+				"bRequireCustomParts": false,
+				"SkinningTarget": "Body",
+				"LayerPriority": 15,
+				"DrawingRegions": [
+					"BottomLong",
+					"Waist",
+					"SocksMid",
+					"PantsWaist"
+				],
+				"CoveringRegions": [
+					"BottomLong"
+				],
+				"BodyRegions": [
+					"BottomLong"
+				],
+				"Tags": [],
+				"DeformedMesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitA_Trousers_Ultra.SK_ZT_OutfitA_Trousers_Ultra",
+				"MatchingGenderId":
+				{
+					"Female": "W_Pants_L008_001"
+				},
+				"MatchingBodyAgeId":
+				{
+					"Baby": "None",
+					"Youth": "W_C_Pants_L001_001"
+				},
+				"bCanWearLegWarmer": true
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentBottomMesh",
+			"Value":
+			{
+				"Id": "ZT_OutfitB_SlimJeans_99ad33",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitB_SlimJeans_UI.T_ZT_OutfitB_SlimJeans_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [],
+				"IsLockedItem": false,
+				"Mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_SlimJeans_Ultra.SK_ZT_OutfitB_SlimJeans_Ultra",
+				"GroupId": "ZT_OutfitB_SlimJeans_99ad33",
+				"OverrideMaterial": [],
+				"bRequireCustomParts": false,
+				"SkinningTarget": "Body",
+				"LayerPriority": 15,
+				"DrawingRegions": [
+					"BottomLong",
+					"Waist",
+					"SocksMid",
+					"PantsWaist"
+				],
+				"CoveringRegions": [
+					"BottomLong"
+				],
+				"BodyRegions": [
+					"BottomLong"
+				],
+				"Tags": [],
+				"DeformedMesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_SlimJeans_Ultra.SK_ZT_OutfitB_SlimJeans_Ultra",
+				"MatchingGenderId":
+				{
+					"Female": "W_Pants_L008_001"
+				},
+				"MatchingBodyAgeId":
+				{
+					"Baby": "None",
+					"Youth": "W_C_Pants_L001_001"
+				},
+				"bCanWearLegWarmer": true
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentBottomMesh",
+			"Value":
+			{
+				"Id": "ZT_OutfitC_CargoPants_d209a4",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitC_CargoPants_UI.T_ZT_OutfitC_CargoPants_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [],
+				"IsLockedItem": false,
+				"Mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_CargoPants_Ultra.SK_ZT_OutfitC_CargoPants_Ultra",
+				"GroupId": "ZT_OutfitC_CargoPants_d209a4",
+				"OverrideMaterial": [],
+				"bRequireCustomParts": false,
+				"SkinningTarget": "Body",
+				"LayerPriority": 15,
+				"DrawingRegions": [
+					"BottomLong",
+					"Waist",
+					"SocksMid",
+					"PantsWaist"
+				],
+				"CoveringRegions": [
+					"BottomLong"
+				],
+				"BodyRegions": [
+					"BottomLong"
+				],
+				"Tags": [],
+				"DeformedMesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_CargoPants_Ultra.SK_ZT_OutfitC_CargoPants_Ultra",
+				"MatchingGenderId":
+				{
+					"Female": "W_Pants_L008_001"
+				},
+				"MatchingBodyAgeId":
+				{
+					"Baby": "None",
+					"Youth": "W_C_Pants_L001_001"
+				},
+				"bCanWearLegWarmer": true
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentBottomMesh",
+			"Value":
+			{
+				"Id": "ZT_OutfitD_SlimCargos_895113",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitD_SlimCargos_UI.T_ZT_OutfitD_SlimCargos_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [],
+				"IsLockedItem": false,
+				"Mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_SlimCargos_Ultra.SK_ZT_OutfitD_SlimCargos_Ultra",
+				"GroupId": "ZT_OutfitD_SlimCargos_895113",
+				"OverrideMaterial": [],
+				"bRequireCustomParts": false,
+				"SkinningTarget": "Body",
+				"LayerPriority": 15,
+				"DrawingRegions": [
+					"BottomLong",
+					"Waist",
+					"SocksMid",
+					"PantsWaist"
+				],
+				"CoveringRegions": [
+					"BottomLong"
+				],
+				"BodyRegions": [
+					"BottomLong"
+				],
+				"Tags": [],
+				"DeformedMesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_SlimCargos_Ultra.SK_ZT_OutfitD_SlimCargos_Ultra",
+				"MatchingGenderId":
+				{
+					"Female": "W_Pants_L008_001"
+				},
+				"MatchingBodyAgeId":
+				{
+					"Baby": "None",
+					"Youth": "W_C_Pants_L001_001"
+				},
+				"bCanWearLegWarmer": true
+			},
+			"Enabled": true
+		}
+	]
+}

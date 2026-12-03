@@ -1,0 +1,23 @@
+{
+	"mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_SlimJeans_Ultra.SK_ZT_OutfitB_SlimJeans_Ultra",
+	"overlapPreviewMesh": "None",
+	"thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitB_SlimJeans_UI.T_ZT_OutfitB_SlimJeans_UI",
+	"deformedMesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_SlimJeans_Ultra.SK_ZT_OutfitB_SlimJeans_Ultra",
+	"bUseOriginalOverrideMaterial": false,
+	"genderType": "Male",
+	"bodyAgeType": "Adult",
+	"layerPriority": 15,
+	"drawingRegions": [
+		"BottomLong",
+		"Waist",
+		"SocksMid",
+		"PantsWaist"
+	],
+	"coveringRegions": [
+		"BottomLong"
+	],
+	"bodyRegions": [
+		"BottomLong"
+	],
+	"tags": []
+}

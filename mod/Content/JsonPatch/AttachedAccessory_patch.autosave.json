@@ -1,0 +1,199 @@
+{
+	"Struct": "AttachedAccessory",
+	"BaseVersion": "20261126.17532.W.MODKIT.EGS",
+	"SaveVersion": "20261126.17532.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "AttachedAccessory",
+			"Value":
+			{
+				"Id": "ZT_Acc_CyberHUDVisor_97af2f",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_Acc_CyberHUDVisor_UI.T_ZT_Acc_CyberHUDVisor_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"GlassesGlasses"
+				],
+				"IsLockedItem": false,
+				"Price": 1000,
+				"AccessoryType": "Glasses",
+				"HiddenFromUI": false,
+				"Variants": [
+					"ZT_Acc_CyberHUDVisor_97af2f"
+				],
+				"MaterialSectionGroups": [
+					{
+						"ListKey": "0",
+						"MaterialSection": 0,
+						"MaterialType": "Accessory",
+						"NumColorChannels": 2,
+						"ChannelDatas": [
+							{
+								"ListKey": "R",
+								"AITexture": true,
+								"DescTextId": "AttachedAccessory_MaterialSectionGroups_0_ChannelDatas_R_M_Glasses008_DescTextId"
+							},
+							{
+								"ListKey": "G",
+								"AITexture": true,
+								"DescTextId": "AttachedAccessory_MaterialSectionGroups_0_ChannelDatas_G_M_Glasses008_DescTextId"
+							}
+						]
+					}
+				],
+				"OutfitCategoryTags": [
+					"Everyday"
+				],
+				"Tags": [],
+				"OutfitBuffList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "AttachedAccessory",
+			"Value":
+			{
+				"Id": "ZT_Acc_MicroShades_6184c3",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_Acc_MicroShades_UI.T_ZT_Acc_MicroShades_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"GlassesGlasses"
+				],
+				"IsLockedItem": false,
+				"Price": 1000,
+				"AccessoryType": "Glasses",
+				"HiddenFromUI": false,
+				"Variants": [
+					"ZT_Acc_MicroShades_6184c3"
+				],
+				"MaterialSectionGroups": [
+					{
+						"ListKey": "0",
+						"MaterialSection": 0,
+						"MaterialType": "Accessory",
+						"NumColorChannels": 2,
+						"ChannelDatas": [
+							{
+								"ListKey": "R",
+								"AITexture": true,
+								"DescTextId": "AttachedAccessory_MaterialSectionGroups_0_ChannelDatas_R_M_Glasses008_DescTextId"
+							},
+							{
+								"ListKey": "G",
+								"AITexture": true,
+								"DescTextId": "AttachedAccessory_MaterialSectionGroups_0_ChannelDatas_G_M_Glasses008_DescTextId"
+							}
+						]
+					}
+				],
+				"OutfitCategoryTags": [
+					"Everyday"
+				],
+				"Tags": [],
+				"OutfitBuffList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "AttachedAccessory",
+			"Value":
+			{
+				"Id": "ZT_Acc_WrapVisor90s_15c22b",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_Acc_WrapVisor90s_UI.T_ZT_Acc_WrapVisor90s_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"GlassesGlasses"
+				],
+				"IsLockedItem": false,
+				"Price": 1000,
+				"AccessoryType": "Glasses",
+				"HiddenFromUI": false,
+				"Variants": [
+					"ZT_Acc_WrapVisor90s_15c22b"
+				],
+				"MaterialSectionGroups": [
+					{
+						"ListKey": "0",
+						"MaterialSection": 0,
+						"MaterialType": "Accessory",
+						"NumColorChannels": 2,
+						"ChannelDatas": [
+							{
+								"ListKey": "R",
+								"AITexture": true,
+								"DescTextId": "AttachedAccessory_MaterialSectionGroups_0_ChannelDatas_R_M_Glasses008_DescTextId"
+							},
+							{
+								"ListKey": "G",
+								"AITexture": true,
+								"DescTextId": "AttachedAccessory_MaterialSectionGroups_0_ChannelDatas_G_M_Glasses008_DescTextId"
+							}
+						]
+					}
+				],
+				"OutfitCategoryTags": [
+					"Everyday"
+				],
+				"Tags": [],
+				"OutfitBuffList": []
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "AttachedAccessory",
+			"Value":
+			{
+				"Id": "ZT_Acc_BlackCap_75cceb",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_Acc_BlackCap_UI.T_ZT_Acc_BlackCap_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"OthersHairAccessory"
+				],
+				"IsLockedItem": false,
+				"Price": 1000,
+				"AccessoryType": "HairAccessory",
+				"HiddenFromUI": false,
+				"Variants": [
+					"ZT_Acc_BlackCap_75cceb"
+				],
+				"MaterialSectionGroups": [
+					{
+						"ListKey": "0",
+						"MaterialSection": 0,
+						"MaterialType": "Accessory",
+						"NumColorChannels": 1,
+						"ChannelDatas": [
+							{
+								"ListKey": "R",
+								"AITexture": true,
+								"DescTextId": "AttachedAccessory_MaterialSectionGroups_0_ChannelDatas_R_M_HairAcc001_DescTextId"
+							}
+						]
+					}
+				],
+				"OutfitCategoryTags": [
+					"Everyday",
+					"Party"
+				],
+				"Tags": [],
+				"OutfitBuffList": []
+			},
+			"Enabled": true
+		}
+	]
+}

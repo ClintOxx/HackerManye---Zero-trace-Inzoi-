@@ -1,0 +1,155 @@
+{
+	"Struct": "AttachedAccessoryMesh",
+	"BaseVersion": "20261126.17532.W.MODKIT.EGS",
+	"SaveVersion": "20261126.17532.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "AttachedAccessoryMesh",
+			"Value":
+			{
+				"Id": "ZT_Acc_CyberHUDVisor_97af2f",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_Acc_CyberHUDVisor_UI.T_ZT_Acc_CyberHUDVisor_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [],
+				"IsLockedItem": false,
+				"AccessoryType": "Glasses",
+				"RotationOffset":
+				{
+					"Pitch": 0,
+					"Yaw": 0,
+					"Roll": 0
+				},
+				"OverrideMaterial": [],
+				"SocketByMesh":
+				{
+					"SOC_M_Glasses": "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_CyberHUDVisor_Ultra.SM_ZT_Acc_CyberHUDVisor_Ultra"
+				},
+				"MatchingGenderId":
+				{
+					"Female": "W_Glasses008"
+				},
+				"MatchingBodyAgeId":
+				{
+					"Baby": "None",
+					"Youth": "M_C_Glasses008"
+				}
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "AttachedAccessoryMesh",
+			"Value":
+			{
+				"Id": "ZT_Acc_MicroShades_6184c3",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_Acc_MicroShades_UI.T_ZT_Acc_MicroShades_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [],
+				"IsLockedItem": false,
+				"AccessoryType": "Glasses",
+				"RotationOffset":
+				{
+					"Pitch": 0,
+					"Yaw": 0,
+					"Roll": 0
+				},
+				"OverrideMaterial": [],
+				"SocketByMesh":
+				{
+					"SOC_M_Glasses": "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_MicroShades_Ultra.SM_ZT_Acc_MicroShades_Ultra"
+				},
+				"MatchingGenderId":
+				{
+					"Female": "W_Glasses008"
+				},
+				"MatchingBodyAgeId":
+				{
+					"Baby": "None",
+					"Youth": "M_C_Glasses008"
+				}
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "AttachedAccessoryMesh",
+			"Value":
+			{
+				"Id": "ZT_Acc_WrapVisor90s_15c22b",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_Acc_WrapVisor90s_UI.T_ZT_Acc_WrapVisor90s_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [],
+				"IsLockedItem": false,
+				"AccessoryType": "Glasses",
+				"RotationOffset":
+				{
+					"Pitch": 0,
+					"Yaw": 0,
+					"Roll": 0
+				},
+				"OverrideMaterial": [],
+				"SocketByMesh":
+				{
+					"SOC_M_Glasses": "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_WrapVisor90s_Ultra.SM_ZT_Acc_WrapVisor90s_Ultra"
+				},
+				"MatchingGenderId":
+				{
+					"Female": "W_Glasses008"
+				},
+				"MatchingBodyAgeId":
+				{
+					"Baby": "None",
+					"Youth": "M_C_Glasses008"
+				}
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "AttachedAccessoryMesh",
+			"Value":
+			{
+				"Id": "ZT_Acc_BlackCap_75cceb",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_Acc_BlackCap_UI.T_ZT_Acc_BlackCap_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [],
+				"IsLockedItem": false,
+				"AccessoryType": "HairAccessory",
+				"RotationOffset":
+				{
+					"Pitch": 0,
+					"Yaw": 0,
+					"Roll": 0
+				},
+				"OverrideMaterial": [],
+				"SocketByMesh":
+				{
+					"SOC_head_top": "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_BlackCap_Ultra.SM_ZT_Acc_BlackCap_Ultra"
+				},
+				"MatchingGenderId":
+				{
+					"Female": "W_HairAcc001"
+				},
+				"MatchingBodyAgeId":
+				{
+					"Baby": "None",
+					"Youth": "M_C_HairAcc001"
+				}
+			},
+			"Enabled": true
+		}
+	]
+}

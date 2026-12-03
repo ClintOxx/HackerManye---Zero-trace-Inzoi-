@@ -1,0 +1,17 @@
+{
+	"thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitB_TechBackpack_UI.T_ZT_OutfitB_TechBackpack_UI",
+	"genderType": "Male",
+	"bodyAgeType": "Adult",
+	"accessoryType": "Necklace",
+	"mesh": "None",
+	"deformedMesh": "None",
+	"matchingGenderId":
+	{
+	},
+	"matchingBodyAgeId":
+	{
+	},
+	"layerPriority": 0,
+	"drawingRegions": [],
+	"skinningTarget": "Body"
+}

@@ -1,0 +1,185 @@
+{
+	"Struct": "SkinnedAccessoryMesh",
+	"BaseVersion": "20261126.17532.W.MODKIT.EGS",
+	"SaveVersion": "20261126.17532.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Override",
+			"Query": "SkinnedAccessoryMesh[Id=ZT_OutfitB_TechBackpack_ced39e].OverrideMaterial",
+			"Value": [],
+			"Enabled": false
+		},
+		{
+			"Method": "Override",
+			"Query": "SkinnedAccessoryMesh[Id=ZT_OutfitB_TechBackpack_ced39e].GroupId",
+			"Value": "ZT_OutfitB_TechBackpack_ced39e",
+			"Enabled": false
+		},
+		{
+			"Method": "Override",
+			"Query": "SkinnedAccessoryMesh[Id=ZT_OutfitB_TechBackpack_ced39e].MatchingGenderId",
+			"Value":
+			{
+			},
+			"Enabled": false
+		},
+		{
+			"Method": "Override",
+			"Query": "SkinnedAccessoryMesh[Id=ZT_OutfitB_TechBackpack_ced39e].MatchingBodyAgeId",
+			"Value":
+			{
+			},
+			"Enabled": false
+		},
+		{
+			"Method": "Override",
+			"Query": "SkinnedAccessoryMesh[Id=ZT_OutfitB_TechBackpack_ced39e].LayerPriority",
+			"Value": 0,
+			"Enabled": false
+		},
+		{
+			"Method": "Override",
+			"Query": "SkinnedAccessoryMesh[Id=ZT_OutfitB_TechBackpack_ced39e].SkinningTarget",
+			"Value": 0,
+			"Enabled": false
+		},
+		{
+			"Method": "Override",
+			"Query": "SkinnedAccessoryMesh[Id=ZT_OutfitB_TechBackpack_ced39e].Mesh",
+			"Value": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_TechBackpack_Ultra.SK_ZT_OutfitB_TechBackpack_Ultra",
+			"Enabled": false
+		},
+		{
+			"Method": "Override",
+			"Query": "SkinnedAccessoryMesh[Id=ZT_OutfitB_TechBackpack_ced39e].Thumbnail",
+			"Value": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitB_TechBackpack_UI.T_ZT_OutfitB_TechBackpack_UI",
+			"Enabled": false
+		},
+		{
+			"Method": "Override",
+			"Query": "SkinnedAccessoryMesh[Id=ZT_OutfitB_TechBackpack_ced39e].GenderType",
+			"Value": "Male",
+			"Enabled": false
+		},
+		{
+			"Method": "Override",
+			"Query": "SkinnedAccessoryMesh[Id=ZT_OutfitB_TechBackpack_ced39e].BodyAgeType",
+			"Value": "Adult",
+			"Enabled": false
+		},
+		{
+			"Method": "Override",
+			"Query": "SkinnedAccessoryMesh[Id=ZT_OutfitB_TechBackpack_ced39e].DeformedMesh",
+			"Value": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_TechBackpack_Ultra.SK_ZT_OutfitB_TechBackpack_Ultra",
+			"Enabled": false
+		},
+		{
+			"Method": "Append",
+			"Query": "SkinnedAccessoryMesh",
+			"Value":
+			{
+				"Id": "ZT_OutfitB_TechBackpack_7920f2",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitB_TechBackpack_UI.T_ZT_OutfitB_TechBackpack_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [],
+				"IsLockedItem": false,
+				"Mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_TechBackpack_Ultra.SK_ZT_OutfitB_TechBackpack_Ultra",
+				"GroupId": "ZT_OutfitB_TechBackpack_7920f2",
+				"OverrideMaterial": [],
+				"bRequireCustomParts": false,
+				"SkinningTarget": 1,
+				"LayerPriority": 0,
+				"DrawingRegions": [
+					"Back",
+					"NeckTight"
+				],
+				"CoveringRegions": [],
+				"BodyRegions": [],
+				"Tags": [],
+				"AccessoryType": "Necklace",
+				"DeformedMesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_TechBackpack_Ultra.SK_ZT_OutfitB_TechBackpack_Ultra",
+				"MatchingGenderId":
+				{
+				},
+				"MatchingBodyAgeId":
+				{
+				}
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "SkinnedAccessoryMesh",
+			"Value":
+			{
+				"Id": "ZT_OutfitC_FingerlessGloves_282050",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitC_FingerlessGloves_UI.T_ZT_OutfitC_FingerlessGloves_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [],
+				"IsLockedItem": false,
+				"Mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_FingerlessGloves_Ultra.SK_ZT_OutfitC_FingerlessGloves_Ultra",
+				"GroupId": "ZT_OutfitC_FingerlessGloves_282050",
+				"OverrideMaterial": [],
+				"bRequireCustomParts": false,
+				"SkinningTarget": 0,
+				"LayerPriority": 0,
+				"DrawingRegions": [],
+				"CoveringRegions": [],
+				"BodyRegions": [],
+				"Tags": [],
+				"AccessoryType": "Bracelet",
+				"DeformedMesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_FingerlessGloves_Ultra.SK_ZT_OutfitC_FingerlessGloves_Ultra",
+				"MatchingGenderId":
+				{
+				},
+				"MatchingBodyAgeId":
+				{
+				}
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "SkinnedAccessoryMesh",
+			"Value":
+			{
+				"Id": "ZT_OutfitD_SkullGaiter_4ab495",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitD_SkullGaiter_UI.T_ZT_OutfitD_SkullGaiter_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [],
+				"IsLockedItem": false,
+				"Mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_SkullGaiter_Ultra.SK_ZT_OutfitD_SkullGaiter_Ultra",
+				"GroupId": "ZT_OutfitD_SkullGaiter_4ab495",
+				"OverrideMaterial": [],
+				"bRequireCustomParts": false,
+				"SkinningTarget": 1,
+				"LayerPriority": 0,
+				"DrawingRegions": [
+					"Back",
+					"NeckTight"
+				],
+				"CoveringRegions": [],
+				"BodyRegions": [],
+				"Tags": [],
+				"AccessoryType": "Necklace",
+				"DeformedMesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_SkullGaiter_Ultra.SK_ZT_OutfitD_SkullGaiter_Ultra",
+				"MatchingGenderId":
+				{
+				},
+				"MatchingBodyAgeId":
+				{
+				}
+			},
+			"Enabled": true
+		}
+	]
+}

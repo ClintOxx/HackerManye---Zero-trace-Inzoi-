@@ -13,3 +13,11 @@ __pycache__/
 mod/Saved/
 mod/Intermediate/
 mod/DataStage/
+
+# 3D asset sources & renders (tracked in separate private repo ClintOxx/ZeroTrace-Assets)
+assets/
+
+# Large binary Unreal assets mirrored by sync-mod.ps1 (re-importable from private ZeroTrace-Assets)
+mod/Content/Mesh/
+mod/Content/Textures/
+mod/Content/Materials/

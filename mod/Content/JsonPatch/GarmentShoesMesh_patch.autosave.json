@@ -1,0 +1,181 @@
+{
+	"Struct": "GarmentShoesMesh",
+	"BaseVersion": "20261126.17532.W.MODKIT.EGS",
+	"SaveVersion": "20261126.17532.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "GarmentShoesMesh",
+			"Value":
+			{
+				"Id": "ZT_OutfitA_CombatBoots_7a0af4",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitA_CombatBoots_UI.T_ZT_OutfitA_CombatBoots_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [],
+				"IsLockedItem": false,
+				"Mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitA_CombatBoots_Ultra.SK_ZT_OutfitA_CombatBoots_Ultra",
+				"GroupId": "ZT_OutfitA_CombatBoots_7a0af4",
+				"OverrideMaterial": [
+					"/Script/Engine.MaterialInterface'/Game/Characters/Costumes/Male/Shoes/Boots/Medium/Boots_M004/Materials/MI_M_Costume_Shoes_Boots_M004_001.MI_M_Costume_Shoes_Boots_M004_001'"
+				],
+				"bRequireCustomParts": false,
+				"SkinningTarget": "Body",
+				"LayerPriority": 23,
+				"DrawingRegions": [],
+				"CoveringRegions": [
+					"SocksLong"
+				],
+				"BodyRegions": [
+					"Socks"
+				],
+				"Tags": [],
+				"FootType": "Flat",
+				"MatchingGenderId":
+				{
+					"Female": "W_Shoes_Boots_M004_001"
+				},
+				"MatchingBodyAgeId":
+				{
+					"Baby": "None",
+					"Youth": "M_C_Shoes_Boots_M004_001"
+				}
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentShoesMesh",
+			"Value":
+			{
+				"Id": "ZT_OutfitB_CanvasSneakers_9fbf3f",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitB_CanvasSneakers_UI.T_ZT_OutfitB_CanvasSneakers_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [],
+				"IsLockedItem": false,
+				"Mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_CanvasSneakers_Ultra.SK_ZT_OutfitB_CanvasSneakers_Ultra",
+				"GroupId": "ZT_OutfitB_CanvasSneakers_9fbf3f",
+				"OverrideMaterial": [
+					"/Script/Engine.MaterialInterface'/Game/Characters/Costumes/Male/Shoes/Sneakers/SNK012/Materials/MI_M_Costume_Shoes_SNK012_001_002.MI_M_Costume_Shoes_SNK012_001_002'"
+				],
+				"bRequireCustomParts": false,
+				"SkinningTarget": "Body",
+				"LayerPriority": 23,
+				"DrawingRegions": [
+					"SocksLong"
+				],
+				"CoveringRegions": [
+					"Shoes",
+					"SocksMid"
+				],
+				"BodyRegions": [
+					"BootsLong"
+				],
+				"Tags": [],
+				"FootType": "Flat",
+				"MatchingGenderId":
+				{
+					"Female": "W_Shoes_SNK012_001"
+				},
+				"MatchingBodyAgeId":
+				{
+					"Baby": "None",
+					"Youth": "M_C_Shoes_Boots_M006_001"
+				}
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentShoesMesh",
+			"Value":
+			{
+				"Id": "ZT_OutfitC_PlatformSneakers_424e84",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitC_PlatformSneakers_UI.T_ZT_OutfitC_PlatformSneakers_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [],
+				"IsLockedItem": false,
+				"Mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_PlatformSneakers_Ultra.SK_ZT_OutfitC_PlatformSneakers_Ultra",
+				"GroupId": "ZT_OutfitC_PlatformSneakers_424e84",
+				"OverrideMaterial": [
+					"/Script/Engine.MaterialInterface'/Game/Characters/Costumes/Male/Shoes/Sneakers/SNK012/Materials/MI_M_Costume_Shoes_SNK012_001_002.MI_M_Costume_Shoes_SNK012_001_002'"
+				],
+				"bRequireCustomParts": false,
+				"SkinningTarget": "Body",
+				"LayerPriority": 23,
+				"DrawingRegions": [
+					"SocksLong"
+				],
+				"CoveringRegions": [
+					"Shoes",
+					"SocksMid"
+				],
+				"BodyRegions": [
+					"BootsLong"
+				],
+				"Tags": [],
+				"FootType": "Flat",
+				"MatchingGenderId":
+				{
+					"Female": "W_Shoes_SNK012_001"
+				},
+				"MatchingBodyAgeId":
+				{
+					"Baby": "None",
+					"Youth": "M_C_Shoes_Boots_M006_001"
+				}
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentShoesMesh",
+			"Value":
+			{
+				"Id": "ZT_OutfitD_RuggedBoots_1ea23d",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitD_RuggedBoots_UI.T_ZT_OutfitD_RuggedBoots_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [],
+				"IsLockedItem": false,
+				"Mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_RuggedBoots_Ultra.SK_ZT_OutfitD_RuggedBoots_Ultra",
+				"GroupId": "ZT_OutfitD_RuggedBoots_1ea23d",
+				"OverrideMaterial": [
+					"/Script/Engine.MaterialInterface'/Game/Characters/Costumes/Male/Shoes/Boots/Medium/Boots_M004/Materials/MI_M_Costume_Shoes_Boots_M004_001.MI_M_Costume_Shoes_Boots_M004_001'"
+				],
+				"bRequireCustomParts": false,
+				"SkinningTarget": "Body",
+				"LayerPriority": 23,
+				"DrawingRegions": [],
+				"CoveringRegions": [
+					"SocksLong"
+				],
+				"BodyRegions": [
+					"Socks"
+				],
+				"Tags": [],
+				"FootType": "Flat",
+				"MatchingGenderId":
+				{
+					"Female": "W_Shoes_Boots_M004_001"
+				},
+				"MatchingBodyAgeId":
+				{
+					"Baby": "None",
+					"Youth": "M_C_Shoes_Boots_M004_001"
+				}
+			},
+			"Enabled": true
+		}
+	]
+}

@@ -1,0 +1,29 @@
+{
+	"mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitA_MockNeck_Ultra.SK_ZT_OutfitA_MockNeck_Ultra",
+	"overlapPreviewMesh": "None",
+	"thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitA_MockNeck_UI.T_ZT_OutfitA_MockNeck_UI",
+	"deformedMesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitA_MockNeck_Ultra.SK_ZT_OutfitA_MockNeck_Ultra",
+	"bUseOriginalOverrideMaterial": false,
+	"genderType": "Male",
+	"bodyAgeType": "Adult",
+	"layerPriority": 80,
+	"drawingRegions": [
+		"UpperBodyShortClosed",
+		"ArmsAllShort",
+		"Waist",
+		"BellyLower"
+	],
+	"coveringRegions": [
+		"UpperBodyShortClosed",
+		"PantsWaist",
+		"BellyLower"
+	],
+	"bodyRegions": [
+		"UpperBodyClosed",
+		"Shoulders",
+		"LowerWaist"
+	],
+	"tags": [
+		"MannequinMaleCloth"
+	]
+}

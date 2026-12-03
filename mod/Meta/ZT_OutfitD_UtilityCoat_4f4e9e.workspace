@@ -1,0 +1,23 @@
+{
+	"mesh": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_UtilityCoat_Ultra.SK_ZT_OutfitD_UtilityCoat_Ultra",
+	"thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitD_UtilityCoat_UI.T_ZT_OutfitD_UtilityCoat_UI",
+	"bUseOriginalOverrideMaterial": false,
+	"genderType": "Male",
+	"bodyAgeType": "Adult",
+	"layerPriority": 100,
+	"drawingRegions": [],
+	"coveringRegions": [
+		"ArmsAll",
+		"UpperBody",
+		"Gloves",
+		"Buttocks"
+	],
+	"bDeformingTop": true,
+	"bDeformingBottom": true,
+	"bDeformingGloves": true,
+	"bodyRegions": [
+		"ArmsAll",
+		"UpperBody"
+	],
+	"tags": []
+}

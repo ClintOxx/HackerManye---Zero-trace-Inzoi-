@@ -1,0 +1,5288 @@
+{
+	"Struct": "ObjectBP",
+	"BaseVersion": "20261126.17532.W.MODKIT.EGS",
+	"SaveVersion": "20261126.17532.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "ObjectBP",
+			"Value":
+			{
+				"parentClass": "BP_Chair04_Template",
+				"boxOriginOffset":
+				{
+					"x": -0.00048828125,
+					"y": 580.057861328125,
+					"z": 10440.10298450361
+				},
+				"size":
+				{
+					"x": 12273.658203125,
+					"y": 16141.03271484375,
+					"z": 20880.20809349278
+				},
+				"slotComponents": [
+					{
+						"componentName": "InteractionSlot_Occupying_R",
+						"slotName": "Chair04",
+						"location":
+						{
+							"x": 58,
+							"y": -3,
+							"z": 0
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 90.000000000000014,
+							"roll": -0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Interaction",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "Chair04",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [
+									"Computer",
+									"MovingChair_Sit",
+									"ChessTable"
+								],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "None",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "InteractionSlot_Normal",
+						"slotName": "Chair04",
+						"location":
+						{
+							"x": 0,
+							"y": 52,
+							"z": 0
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 0,
+							"roll": -0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Interaction",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "Chair04",
+								"bodyAge": "Default",
+								"requireSpace": true,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [
+									"Sit"
+								],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "None",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "ExtraRequireSlot",
+						"slotName": "ExtraRequireSlot",
+						"location":
+						{
+							"x": 0,
+							"y": -53,
+							"z": 0
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 0,
+							"roll": -0
+						},
+						"slotComponentData":
+						{
+							"slotType": "ExtraRequireSpace",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": true
+							},
+							"objectSlotId": "None",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "InteractionSlot_Occupying_L",
+						"slotName": "Chair04",
+						"location":
+						{
+							"x": -58,
+							"y": -3,
+							"z": 0
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": -90.000000000000028,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Interaction",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "Chair04",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [
+									"Computer",
+									"MovingChair_Sit",
+									"ChessTable"
+								],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "None",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "InteractionSlot_Occupying_R_B",
+						"slotName": "Chair04",
+						"location":
+						{
+							"x": 35,
+							"y": -46.000000000000007,
+							"z": 0
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": -2.544443745170814e-14,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Interaction",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "Chair04",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [
+									"Computer",
+									"MovingChair_Sit",
+									"ChessTable"
+								],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "None",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "InteractionSlot_Occupying_L_B",
+						"slotName": "Chair04",
+						"location":
+						{
+							"x": -35.000000000000021,
+							"y": -46.000000000000014,
+							"z": 0
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": -2.544443745170814e-14,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Interaction",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "Chair04",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [
+									"Computer",
+									"MovingChair_Sit",
+									"ChessTable"
+								],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "None",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					}
+				],
+				"componentDatas": [
+					{
+						"componentName": "MeshRootComponent",
+						"componentClassName": "SceneComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=0.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "LookAtComponent",
+						"componentClassName": "LookAtComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-0.000000,Y=-0.000001,Z=81.337711)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)",
+							"radius": "300.000000",
+							"angle": "180.000000"
+						}
+					},
+					{
+						"componentName": "ObjectAreaBoxComponent",
+						"componentClassName": "ObjectAreaBoxComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=0.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)",
+							"boxExtent": "(X=0.000000,Y=0.000000,Z=0.000000)",
+							"bUseMeshBoundsForAreaBox": "True",
+							"bUseMeshCollisionBox": "False",
+							"bIsCeil": "False",
+							"areaBoxSize": "(X=4,Y=3,Z=6)"
+						}
+					},
+					{
+						"componentName": "SkeletalMesh",
+						"componentClassName": "SkeletalMeshComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=-3.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "StaticMesh",
+						"componentClassName": "StaticMeshComponent",
+						"attachParentName": "SkeletalMesh",
+						"attachSocketName": "body",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=0.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)",
+							"staticMesh": "/ZeroTrace_B5204066/Mesh/SM_ZT_Battlestation_Chair.SM_ZT_Battlestation_Chair",
+							"overrideMaterials": "(\"/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Steel.MI_ZT_Battlestation_Steel\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_AcidGreenLED.MI_ZT_Build_AcidGreenLED\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_TechPolymer.MI_ZT_Build_TechPolymer\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_HydraulicChrome.MI_ZT_Build_HydraulicChrome\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_BrushedTitanium.MI_ZT_Build_BrushedTitanium\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_CyberCyanLED.MI_ZT_Build_CyberCyanLED\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Carbon.MI_ZT_Battlestation_Carbon\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Leather.MI_ZT_Battlestation_Leather\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_LeatherPiping.MI_ZT_Build_LeatherPiping\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Screen.MI_ZT_Battlestation_Screen\")"
+						}
+					},
+					{
+						"componentName": "InteractionSlot_Occupying_R",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "StaticMesh",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"componentTags": "(\"Green\")",
+							"relativeLocation": "(X=58.000000,Y=0.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=90.000000,Roll=-0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "InteractionSlot_Normal",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "StaticMesh",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"componentTags": "(\"Green\")",
+							"relativeLocation": "(X=-0.000000,Y=55.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "ExtraRequireSlot",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "StaticMesh",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=-50.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "Shadow",
+						"componentClassName": "FakeShadowMeshComponent",
+						"attachParentName": "StaticMesh",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"staticMesh": "/Script/Engine.StaticMesh'/Engine/BasicShapes/Plane.Plane'",
+							"overrideMaterials": "(\"/Script/Engine.MaterialInstanceConstant'/Game/BG/Material/MI_FakeShadow_Master.MI_FakeShadow_Master'\")",
+							"relativeLocation": "(X=0.000000,Y=0.000000,Z=0.010000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=0.700000,Y=0.700000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "InteractionSlot_Occupying_L",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "StaticMesh",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"componentTags": "(\"Green\")",
+							"relativeLocation": "(X=-58.000000,Y=0.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=270.000000,Roll=-0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "InteractionSlot_Occupying_R_B",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "InteractionSlot_Occupying_R",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"componentTags": "(\"Green\")",
+							"relativeLocation": "(X=-43.000000,Y=23.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=270.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "InteractionSlot_Occupying_L_B",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "InteractionSlot_Occupying_L",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"componentTags": "(\"Green\")",
+							"relativeLocation": "(X=43.000000,Y=23.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=90.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					}
+				],
+				"areaBoxDatas":
+				{
+				},
+				"objectMetaDatas":
+				{
+				},
+				"detailType": "None",
+				"entranceTransform":
+				{
+					"rotation":
+					{
+						"x": 0,
+						"y": 0,
+						"z": 0,
+						"w": 1
+					},
+					"translation":
+					{
+						"x": 0,
+						"y": 0,
+						"z": 0
+					},
+					"scale3D":
+					{
+						"x": 1,
+						"y": 1,
+						"z": 1
+					}
+				},
+				"exitTransform":
+				{
+					"rotation":
+					{
+						"x": 0,
+						"y": 0,
+						"z": 0,
+						"w": 1
+					},
+					"translation":
+					{
+						"x": 0,
+						"y": 0,
+						"z": 0
+					},
+					"scale3D":
+					{
+						"x": 1,
+						"y": 1,
+						"z": 1
+					}
+				},
+				"id": "BP_ZT_BattlestationChair_333466"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ObjectBP",
+			"Value":
+			{
+				"parentClass": "BP_Chair02_Template",
+				"boxOriginOffset":
+				{
+					"x": 0,
+					"y": -31.50146484375,
+					"z": 6224.48193359375
+				},
+				"size":
+				{
+					"x": 7260,
+					"y": 7223.0029296875,
+					"z": 12448.9638671875
+				},
+				"slotComponents": [
+					{
+						"componentName": "InteractionSlot_Normal",
+						"slotName": "Chair02",
+						"location":
+						{
+							"x": 0,
+							"y": 47,
+							"z": 0
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 0,
+							"roll": -0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Interaction",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "Chair02",
+								"bodyAge": "Default",
+								"requireSpace": true,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [
+									"Sit"
+								],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "None",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "InteractionSlot_Occupying_R",
+						"slotName": "Chair02",
+						"location":
+						{
+							"x": 59,
+							"y": 0,
+							"z": 0
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 90.000000000000014,
+							"roll": -0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Interaction",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "Chair02",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [
+									"Computer",
+									"MovingChair_Sit",
+									"ChessTable"
+								],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "None",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "ExtraRequireSlot",
+						"slotName": "ExtraRequireSlot",
+						"location":
+						{
+							"x": 0,
+							"y": -50,
+							"z": 0
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 0,
+							"roll": -0
+						},
+						"slotComponentData":
+						{
+							"slotType": "ExtraRequireSpace",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": true
+							},
+							"objectSlotId": "None",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "AudioSlot",
+						"slotName": "AudioSlot",
+						"location":
+						{
+							"x": 0,
+							"y": 0,
+							"z": 40
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 0,
+							"roll": -0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Audio",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "None",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "InteractionSlot_Occupying_L",
+						"slotName": "Chair02",
+						"location":
+						{
+							"x": -59,
+							"y": 0,
+							"z": 0
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -90.000000000000014,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Interaction",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "Chair02",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [
+									"Computer",
+									"MovingChair_Sit",
+									"ChessTable"
+								],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "None",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "InteractionSlot_Occupying_L_B",
+						"slotName": "Chair02",
+						"location":
+						{
+							"x": -36,
+							"y": -43.000000000000007,
+							"z": 0
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 0,
+							"roll": -0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Interaction",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "Chair02",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [
+									"Computer",
+									"MovingChair_Sit",
+									"ChessTable"
+								],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "None",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "InteractionSlot_Occupying_R_B",
+						"slotName": "Chair02",
+						"location":
+						{
+							"x": 36,
+							"y": -43.000000000000007,
+							"z": 0
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": -2.544443745170814e-14,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Interaction",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "Chair02",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [
+									"Computer",
+									"MovingChair_Sit",
+									"ChessTable"
+								],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "None",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					}
+				],
+				"componentDatas": [
+					{
+						"componentName": "MeshRootComponent",
+						"componentClassName": "SceneComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=0.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "LookAtComponent",
+						"componentClassName": "LookAtComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=0.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)",
+							"radius": "300.000000",
+							"angle": "180.000000"
+						}
+					},
+					{
+						"componentName": "ObjectAreaBoxComponent",
+						"componentClassName": "ObjectAreaBoxComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=0.000000,Z=49.999000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)",
+							"boxExtent": "(X=37.499000,Y=37.499000,Z=49.999000)",
+							"bUseMeshBoundsForAreaBox": "False",
+							"bUseMeshCollisionBox": "False",
+							"bIsCeil": "False",
+							"areaBoxSize": "(X=3,Y=3,Z=4)"
+						}
+					},
+					{
+						"componentName": "SkeletalMesh",
+						"componentClassName": "SkeletalMeshComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=0.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "StaticMesh",
+						"componentClassName": "StaticMeshComponent",
+						"attachParentName": "SkeletalMesh",
+						"attachSocketName": "body",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=0.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)",
+							"staticMesh": "/ZeroTrace_B5204066/Mesh/SM_ZT_ExecChair.SM_ZT_ExecChair",
+							"overrideMaterials": "(\"/ZeroTrace_B5204066/Materials/MI_ZT_ExecChair_Leather.MI_ZT_ExecChair_Leather\",\"/ZeroTrace_B5204066/Materials/MI_ZT_ExecChair_Walnut.MI_ZT_ExecChair_Walnut\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_MatteBlack.MI_ZT_Build_MatteBlack\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_HydraulicChrome.MI_ZT_Build_HydraulicChrome\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_TechPolymer.MI_ZT_Build_TechPolymer\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_BrushedTitanium.MI_ZT_Build_BrushedTitanium\")"
+						}
+					},
+					{
+						"componentName": "InteractionSlot_Normal",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "StaticMesh",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"componentTags": "(\"Green\")",
+							"relativeLocation": "(X=-0.000000,Y=47.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "InteractionSlot_Occupying_R",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "StaticMesh",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"componentTags": "(\"Green\")",
+							"relativeLocation": "(X=59.000000,Y=0.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=90.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "ExtraRequireSlot",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "StaticMesh",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=-50.000000,Z=-0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "AudioSlot",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=0.000000,Z=40.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "Shadow",
+						"componentClassName": "FakeShadowMeshComponent",
+						"attachParentName": "StaticMesh",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"staticMesh": "/Script/Engine.StaticMesh'/Engine/BasicShapes/Plane.Plane'",
+							"overrideMaterials": "(\"/Script/Engine.MaterialInstanceConstant'/Game/BG/Material/MI_FakeShadow_Master.MI_FakeShadow_Master'\")",
+							"relativeLocation": "(X=0.000000,Y=0.000000,Z=0.010000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=0.700000,Y=0.700000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "InteractionSlot_Occupying_L",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "StaticMesh",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"componentTags": "(\"Green\")",
+							"relativeLocation": "(X=-59.000000,Y=0.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-90.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "InteractionSlot_Occupying_L_B",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "InteractionSlot_Occupying_L",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"componentTags": "(\"Green\")",
+							"relativeLocation": "(X=43.000000,Y=23.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=90.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "InteractionSlot_Occupying_R_B",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "InteractionSlot_Occupying_R",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"componentTags": "(\"Green\")",
+							"relativeLocation": "(X=-43.000000,Y=23.000000,Z=-0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=270.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					}
+				],
+				"areaBoxDatas":
+				{
+				},
+				"objectMetaDatas":
+				{
+				},
+				"detailType": "None",
+				"entranceTransform":
+				{
+					"rotation":
+					{
+						"x": 0,
+						"y": 0,
+						"z": 0,
+						"w": 1
+					},
+					"translation":
+					{
+						"x": 0,
+						"y": 0,
+						"z": 0
+					},
+					"scale3D":
+					{
+						"x": 1,
+						"y": 1,
+						"z": 1
+					}
+				},
+				"exitTransform":
+				{
+					"rotation":
+					{
+						"x": 0,
+						"y": 0,
+						"z": 0,
+						"w": 1
+					},
+					"translation":
+					{
+						"x": 0,
+						"y": 0,
+						"z": 0
+					},
+					"scale3D":
+					{
+						"x": 1,
+						"y": 1,
+						"z": 1
+					}
+				},
+				"id": "BP_ZT_ExecChair_7dc8fb"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ObjectBP",
+			"Value":
+			{
+				"parentClass": "BP_Table02_Template",
+				"boxOriginOffset":
+				{
+					"x": 0,
+					"y": -5.0009765625,
+					"z": 6889.9997996075545
+				},
+				"size":
+				{
+					"x": 19200,
+					"y": 8400,
+					"z": 13780.000400784891
+				},
+				"slotComponents": [
+					{
+						"componentName": "InteractionSlot",
+						"slotName": "InteractionSlot",
+						"location":
+						{
+							"x": -85,
+							"y": 80,
+							"z": 0
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -180,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Interaction",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "None",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "ObjectSlot_ChairSlot",
+						"slotName": "ObjectSlot_ChairSlot",
+						"location":
+						{
+							"x": 0,
+							"y": 73,
+							"z": 1.9999999999999999e-06
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -180,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "ChairSlot",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "ObjectSlot_T1_LS",
+						"slotName": "ObjectSlot_T1_LS",
+						"location":
+						{
+							"x": -1.9999999999999999e-06,
+							"y": -0.87010599999999982,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 9.9999999254298447e-07,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T1_LS",
+							"connectedChairComponenetName": "ObjectSlot_ChairSlot",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "InteractionSlot1",
+						"slotName": "InteractionSlot1",
+						"location":
+						{
+							"x": 85,
+							"y": 80,
+							"z": 0
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -180,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Interaction",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "None",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "ObjectSlot_Formeal",
+						"slotName": "ObjectSlot_Formeal",
+						"location":
+						{
+							"x": 0,
+							"y": 27,
+							"z": 75
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 9.9999999999999974e-07,
+							"roll": -0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "ObjectPutSlot",
+							"connectedChairComponenetName": "ObjectSlot_ChairSlot",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot",
+						"slotName": "B1Slot",
+						"location":
+						{
+							"x": 81.049233000000001,
+							"y": 27.748089,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -9.9999990000000007,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot1",
+						"slotName": "B1Slot1",
+						"location":
+						{
+							"x": 14.472481999999999,
+							"y": 13.756451,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -19.999999000000006,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot2",
+						"slotName": "B1Slot2",
+						"location":
+						{
+							"x": 0.73485500000000004,
+							"y": 26.442679999999999,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 9.9999999254298447e-07,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot3",
+						"slotName": "B1Slot3",
+						"location":
+						{
+							"x": -32.031305000000003,
+							"y": 10.591576999999999,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 9.9999999254298447e-07,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot4",
+						"slotName": "B1Slot4",
+						"location":
+						{
+							"x": -63.892389999999999,
+							"y": -4.4821140000000002,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -9.9999990000000007,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot5",
+						"slotName": "B1Slot5",
+						"location":
+						{
+							"x": -10.570663,
+							"y": -16.184778000000001,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 9.9999999254298447e-07,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot6",
+						"slotName": "B1Slot6",
+						"location":
+						{
+							"x": 50.769021000000002,
+							"y": -16.401723,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 9.9999999254298447e-07,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot7",
+						"slotName": "B1Slot7",
+						"location":
+						{
+							"x": -56.692214,
+							"y": -17.892205000000001,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -9.9999990000000007,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot8",
+						"slotName": "B1Slot8",
+						"location":
+						{
+							"x": 44.334955999999998,
+							"y": -32.098191999999997,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 20.000001000000022,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot9",
+						"slotName": "B1Slot9",
+						"location":
+						{
+							"x": 0.53742800000000002,
+							"y": -33.221809,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 9.9999999254298447e-07,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot10",
+						"slotName": "B1Slot10",
+						"location":
+						{
+							"x": 22.244282999999999,
+							"y": -33.101076999999997,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -9.9999990000000007,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot11",
+						"slotName": "B1Slot11",
+						"location":
+						{
+							"x": -21.402822,
+							"y": -33.38729,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 9.9999999254298447e-07,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot12",
+						"slotName": "B1Slot12",
+						"location":
+						{
+							"x": -45.278041999999999,
+							"y": -33.791718000000003,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 20.000001000000022,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot13",
+						"slotName": "B1Slot13",
+						"location":
+						{
+							"x": -79.655174000000002,
+							"y": -18.635686,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 10.00000099999998,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot14",
+						"slotName": "B1Slot14",
+						"location":
+						{
+							"x": 69.043824000000001,
+							"y": -17.278205,
+							"z": 75.683902000000003
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -19.999999000000006,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot15",
+						"slotName": "B1Slot15",
+						"location":
+						{
+							"x": -34.667422999999999,
+							"y": -16.216888999999998,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 20.000001000000022,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot16",
+						"slotName": "B1Slot16",
+						"location":
+						{
+							"x": 31.282681,
+							"y": -16.199849,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 10.00000099999998,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot17",
+						"slotName": "B1Slot17",
+						"location":
+						{
+							"x": 63.449486999999998,
+							"y": -32.653632999999999,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -9.9999990000000007,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot18",
+						"slotName": "B1Slot18",
+						"location":
+						{
+							"x": -68.320369999999997,
+							"y": -34.540519000000003,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 9.9999999254298447e-07,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot19",
+						"slotName": "B1Slot19",
+						"location":
+						{
+							"x": -12.199954,
+							"y": 12.117787,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 10.00000099999998,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot20",
+						"slotName": "B1Slot20",
+						"location":
+						{
+							"x": 37.895375000000001,
+							"y": 28.160609999999998,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 10.00000099999998,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot21",
+						"slotName": "B1Slot21",
+						"location":
+						{
+							"x": 10.350045,
+							"y": -14.853135999999999,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -9.9999990000000007,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot22",
+						"slotName": "B1Slot22",
+						"location":
+						{
+							"x": -72.394891999999999,
+							"y": 8.4569749999999999,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 10.00000099999998,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot23",
+						"slotName": "B1Slot23",
+						"location":
+						{
+							"x": -82.034493999999995,
+							"y": 27.831543,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 9.9999999254298447e-07,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot24",
+						"slotName": "B1Slot24",
+						"location":
+						{
+							"x": -60.827061,
+							"y": 28.447854,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 10.00000099999998,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot25",
+						"slotName": "B1Slot25",
+						"location":
+						{
+							"x": -39.620933000000001,
+							"y": 25.763126,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -9.9999990000000007,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot26",
+						"slotName": "B1Slot26",
+						"location":
+						{
+							"x": 79.557193999999996,
+							"y": -33.277585999999999,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 9.9999999254298447e-07,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot27",
+						"slotName": "B1Slot27",
+						"location":
+						{
+							"x": 20.942063000000001,
+							"y": 27.744092999999999,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -9.9999990000000007,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot28",
+						"slotName": "B1Slot28",
+						"location":
+						{
+							"x": 71.468036999999995,
+							"y": 12.294701999999999,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 9.9999999254298447e-07,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot29",
+						"slotName": "B1Slot29",
+						"location":
+						{
+							"x": -52.86206,
+							"y": 8.792999,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 9.9999999254298447e-07,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot30",
+						"slotName": "B1Slot30",
+						"location":
+						{
+							"x": 62.408447000000002,
+							"y": 28.310455000000001,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -9.9999990000000007,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot31",
+						"slotName": "B1Slot31",
+						"location":
+						{
+							"x": -21.590447000000001,
+							"y": 27.355782999999999,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 9.9999999254298447e-07,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot32",
+						"slotName": "B1Slot32",
+						"location":
+						{
+							"x": 52.363453,
+							"y": 14.941962999999999,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -9.9999990000000007,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot33",
+						"slotName": "B1Slot33",
+						"location":
+						{
+							"x": 41.419801999999997,
+							"y": -2.0190830000000002,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -9.9999990000000007,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot34",
+						"slotName": "B1Slot34",
+						"location":
+						{
+							"x": 80.934747999999999,
+							"y": 2.2828490000000001,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -9.9999990000000007,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot35",
+						"slotName": "B1Slot35",
+						"location":
+						{
+							"x": 21.161066000000002,
+							"y": -1.1611389999999999,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 9.9999999254298447e-07,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot36",
+						"slotName": "B1Slot36",
+						"location":
+						{
+							"x": -86.006280000000004,
+							"y": -34.970481999999997,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -9.9999990000000007,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot37",
+						"slotName": "B1Slot37",
+						"location":
+						{
+							"x": 60.307659999999998,
+							"y": -3.0965020000000001,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 9.9999999254298447e-07,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot38",
+						"slotName": "B1Slot38",
+						"location":
+						{
+							"x": 85.739472000000006,
+							"y": -15.083467000000001,
+							"z": 75.683902000000003
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 9.9999999254298447e-07,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot39",
+						"slotName": "B1Slot39",
+						"location":
+						{
+							"x": 32.141756999999998,
+							"y": 15.875608,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 9.9999999254298447e-07,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot40",
+						"slotName": "B1Slot40",
+						"location":
+						{
+							"x": -84.843378000000001,
+							"y": -0.76447200000000004,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 10.00000099999998,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot41",
+						"slotName": "B1Slot41",
+						"location":
+						{
+							"x": -42.968446999999998,
+							"y": 0.24232100000000001,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 9.9999999254298447e-07,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "B1Slot42",
+						"slotName": "B1Slot42",
+						"location":
+						{
+							"x": -21.564810000000001,
+							"y": -5.1121239999999997,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 10.00000099999998,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T3_MS",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "ObjectSlot_T2_MS",
+						"slotName": "ObjectSlot_T2_MS",
+						"location":
+						{
+							"x": 22.417307999999998,
+							"y": 11.824005,
+							"z": 74.922256000000004
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 9.9999999254298447e-07,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "T2_MS",
+							"connectedChairComponenetName": "ObjectSlot_ChairSlot",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "Coop_Main",
+						"slotName": "Coop_Main",
+						"location":
+						{
+							"x": -195.646727,
+							"y": -5,
+							"z": -9.9999999999999995e-07
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -90.000000000000014,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Interaction",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [
+									"Coop_Main"
+								],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "None",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "Coop_Sub1",
+						"slotName": "Coop_Sub1",
+						"location":
+						{
+							"x": 0,
+							"y": 95,
+							"z": 0
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 180,
+							"roll": -0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Interaction",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [
+									"Coop_Sub1"
+								],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "None",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "Coop_Sub2",
+						"slotName": "Coop_Sub2",
+						"location":
+						{
+							"x": 0,
+							"y": -105,
+							"z": 0
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 0,
+							"roll": -0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Interaction",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [
+									"Coop_Sub2"
+								],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "None",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "InteractionSlot_Reform",
+						"slotName": "InteractionSlot_Reform",
+						"location":
+						{
+							"x": -85,
+							"y": 85,
+							"z": 0
+						},
+						"rotation":
+						{
+							"pitch": 0,
+							"yaw": 180,
+							"roll": -0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Interaction",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [
+									"Reform"
+								],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "None",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					},
+					{
+						"componentName": "HandcraftSlot",
+						"slotName": "HandcraftSlot",
+						"location":
+						{
+							"x": 0,
+							"y": 20,
+							"z": 75
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -119.99999999999997,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Object",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": false,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "HandCraftSlot",
+							"connectedChairComponenetName": "ObjectSlot_ChairSlot",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					}
+				],
+				"componentDatas": [
+					{
+						"componentName": "MeshRootComponent",
+						"componentClassName": "SceneComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=0.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "LookAtComponent",
+						"componentClassName": "LookAtComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=31.437132,Z=93.146843)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)",
+							"radius": "300.000000",
+							"angle": "180.000000"
+						}
+					},
+					{
+						"componentName": "ObjectAreaBoxComponent",
+						"componentClassName": "ObjectAreaBoxComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=0.000000,Z=37.499001)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)",
+							"boxExtent": "(X=99.999000,Y=49.999000,Z=37.499000)",
+							"bUseMeshBoundsForAreaBox": "False",
+							"bUseMeshCollisionBox": "False",
+							"bIsCeil": "False",
+							"areaBoxSize": "(X=8,Y=4,Z=3)"
+						}
+					},
+					{
+						"componentName": "InteractionSlot",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-85.000000,Y=80.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-180.000000,Roll=-0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "StaticMesh",
+						"componentClassName": "StaticMeshComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=-5.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)",
+							"staticMesh": "/ZeroTrace_B5204066/Mesh/SM_ZT_ProWorkstation_Desk.SM_ZT_ProWorkstation_Desk",
+							"overrideMaterials": "(\"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_SilverAlum.MI_ZT_Desk_SilverAlum\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_SilverAlum.MI_ZT_Desk_SilverAlum\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_HydraulicChrome.MI_ZT_Build_HydraulicChrome\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_MatrixScreen.MI_ZT_Desk_MatrixScreen\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_SilverAlum.MI_ZT_Desk_SilverAlum\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_DarkGlass.MI_ZT_Build_DarkGlass\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_DisplayRear.MI_ZT_Desk_DisplayRear\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_LatticeGrille.MI_ZT_Desk_LatticeGrille\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_TowerSide.MI_ZT_Desk_TowerSide\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_AcidGreenLED.MI_ZT_Build_AcidGreenLED\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_MatteBlack.MI_ZT_Build_MatteBlack\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_BrassAccent.MI_ZT_Build_BrassAccent\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_CyberCyanLED.MI_ZT_Build_CyberCyanLED\")"
+						}
+					},
+					{
+						"componentName": "ObjectSlot_ChairSlot",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "StaticMesh",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=78.000000,Z=0.000002)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-180.000000,Roll=-0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "ObjectSlot_T1_LS",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "StaticMesh",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-0.000002,Y=4.129894,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-359.999999,Roll=-0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "InteractionSlot1",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=85.000000,Y=80.000000,Z=-0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-180.000000,Roll=-0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "ObjectSlot_Formeal",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "StaticMesh",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=32.000000,Z=75.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000001,Roll=-0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=81.049233,Y=27.748089,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-369.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot1",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=14.472482,Y=13.756451,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-379.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot2",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.734855,Y=26.442680,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-359.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot3",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-32.031305,Y=10.591577,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-359.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot4",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-63.892390,Y=-4.482114,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-369.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot5",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-10.570663,Y=-16.184778,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-359.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot6",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=50.769021,Y=-16.401723,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-359.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot7",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-56.692214,Y=-17.892205,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-369.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot8",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=44.334956,Y=-32.098192,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-339.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot9",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.537428,Y=-33.221809,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-359.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot10",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=22.244283,Y=-33.101077,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-369.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot11",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-21.402822,Y=-33.387290,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-359.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot12",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-45.278042,Y=-33.791718,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-339.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot13",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-79.655174,Y=-18.635686,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-349.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot14",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=69.043824,Y=-17.278205,Z=75.683902)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-379.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot15",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-34.667423,Y=-16.216889,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-339.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot16",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=31.282681,Y=-16.199849,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-349.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot17",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=63.449487,Y=-32.653633,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-369.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot18",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-68.320370,Y=-34.540519,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-359.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot19",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-12.199954,Y=12.117787,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-349.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot20",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=37.895375,Y=28.160610,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-349.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot21",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=10.350045,Y=-14.853136,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-369.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot22",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-72.394892,Y=8.456975,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-349.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot23",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-82.034494,Y=27.831543,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-359.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot24",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-60.827061,Y=28.447854,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-349.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot25",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-39.620933,Y=25.763126,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-369.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot26",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=79.557194,Y=-33.277586,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-359.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot27",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=20.942063,Y=27.744093,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-369.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot28",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=71.468037,Y=12.294702,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-359.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot29",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-52.862060,Y=8.792999,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-359.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot30",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=62.408447,Y=28.310455,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-369.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot31",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-21.590447,Y=27.355783,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-359.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot32",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=52.363453,Y=14.941963,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-369.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot33",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=41.419802,Y=-2.019083,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-369.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot34",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=80.934748,Y=2.282849,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-369.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot35",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=21.161066,Y=-1.161139,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-359.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot36",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-86.006280,Y=-34.970482,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-369.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot37",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=60.307660,Y=-3.096502,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-359.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot38",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=85.739472,Y=-15.083467,Z=75.683902)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-359.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot39",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=32.141757,Y=15.875608,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-359.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot40",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-84.843378,Y=-0.764472,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-349.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot41",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-42.968447,Y=0.242321,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-359.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "B1Slot42",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-21.564810,Y=-5.112124,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-349.999999,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "ObjectSlot_T2_MS",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "StaticMesh",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=22.417308,Y=16.824005,Z=74.922256)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-359.999999,Roll=-0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "Coop_Main",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "StaticMesh",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=-195.646727,Y=0.000000,Z=-0.000001)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-90.000000,Roll=-0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "Coop_Sub1",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "StaticMesh",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=100.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=180.000000,Roll=-0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "Coop_Sub2",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "StaticMesh",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=-100.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=-0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "InteractionSlot_Reform",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"componentTags": "(\"Green\")",
+							"relativeLocation": "(X=-85.000000,Y=85.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=180.000000,Roll=-0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "Shadow",
+						"componentClassName": "FakeShadowMeshComponent",
+						"attachParentName": "StaticMesh",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"staticMesh": "/Script/Engine.StaticMesh'/Engine/BasicShapes/Plane.Plane'",
+							"overrideMaterials": "(\"/Script/Engine.MaterialInstanceConstant'/Game/BG/Material/MI_FakeShadow_Master.MI_FakeShadow_Master'\")",
+							"relativeLocation": "(X=0.000000,Y=0.000000,Z=0.010000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.990000,Y=0.990000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "HandcraftSlot",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "StaticMesh",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=25.000000,Z=75.000000)",
+							"relativeRotation": "(Pitch=-0.000000,Yaw=-120.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					}
+				],
+				"areaBoxDatas":
+				{
+				},
+				"objectMetaDatas":
+				{
+				},
+				"detailType": "None",
+				"entranceTransform":
+				{
+					"rotation":
+					{
+						"x": 0,
+						"y": 0,
+						"z": 0,
+						"w": 1
+					},
+					"translation":
+					{
+						"x": 0,
+						"y": 0,
+						"z": 0
+					},
+					"scale3D":
+					{
+						"x": 1,
+						"y": 1,
+						"z": 1
+					}
+				},
+				"exitTransform":
+				{
+					"rotation":
+					{
+						"x": 0,
+						"y": 0,
+						"z": 0,
+						"w": 1
+					},
+					"translation":
+					{
+						"x": 0,
+						"y": 0,
+						"z": 0
+					},
+					"scale3D":
+					{
+						"x": 1,
+						"y": 1,
+						"z": 1
+					}
+				},
+				"id": "BP_ZT_ProWorkstationDesk_0eb21d"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "ObjectBP",
+			"Value":
+			{
+				"parentClass": "BP_Phone01_Template",
+				"boxOriginOffset":
+				{
+					"x": 0,
+					"y": 286.99971961975098,
+					"z": 1305.4998763278973
+				},
+				"size":
+				{
+					"x": 2571.039794921875,
+					"y": 677.71796798706055,
+					"z": 2610.9997590629555
+				},
+				"slotComponents": [
+					{
+						"componentName": "InteractionSlot",
+						"slotName": "InteractionSlot",
+						"location":
+						{
+							"x": 0,
+							"y": 70,
+							"z": 0
+						},
+						"rotation":
+						{
+							"pitch": -0,
+							"yaw": -180,
+							"roll": 0
+						},
+						"slotComponentData":
+						{
+							"slotType": "Interaction",
+							"linkedSlotMap":
+							{
+							},
+							"interactionSlot":
+							{
+								"slotGroupId": "None",
+								"bodyAge": "Default",
+								"requireSpace": false,
+								"showRequireSpace": "Default",
+								"showDisabledSlot": true,
+								"enableOnlyInteractionTags": [],
+								"slotOwnershipTag": "None"
+							},
+							"fxSlot":
+							{
+								"fXType": "Niagara",
+								"niagaraFXObject": "None",
+								"niagaraSystem": "None",
+								"particleSystem": "None",
+								"cullDistance": 3000
+							},
+							"extraRequireSpaceSlot":
+							{
+								"requireSpace": false
+							},
+							"objectSlotId": "None",
+							"connectedChairComponenetName": "None",
+							"objectSlot":
+							{
+								"hideParentMesh": false,
+								"useMaskedParentMesh": false,
+								"maskParameterName": "Opacity",
+								"basicTexture": "None"
+							},
+							"vehiclePostureAnimId": "None",
+							"characterAttachPostureId": "None"
+						}
+					}
+				],
+				"componentDatas": [
+					{
+						"componentName": "MeshRootComponent",
+						"componentClassName": "SceneComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=0.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					},
+					{
+						"componentName": "LookAtComponent",
+						"componentClassName": "LookAtComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=0.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)",
+							"radius": "300.000000",
+							"angle": "180.000000"
+						}
+					},
+					{
+						"componentName": "ObjectAreaBoxComponent",
+						"componentClassName": "ObjectAreaBoxComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=0.000000,Z=12.499000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)",
+							"boxExtent": "(X=12.499000,Y=12.499000,Z=12.499000)",
+							"bUseMeshBoundsForAreaBox": "False",
+							"bUseMeshCollisionBox": "False",
+							"bIsCeil": "False",
+							"areaBoxSize": "(X=1,Y=1,Z=1)"
+						}
+					},
+					{
+						"componentName": "StaticMesh",
+						"componentClassName": "StaticMeshComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=0.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)",
+							"staticMesh": "/ZeroTrace_B5204066/Mesh/SM_ZT_HoloPhone_Duo.SM_ZT_HoloPhone_Duo",
+							"overrideMaterials": "(\"/ZeroTrace_B5204066/Materials/MI_ZT_Duo_Titanium.MI_ZT_Duo_Titanium\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_HydraulicChrome.MI_ZT_Build_HydraulicChrome\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_CyberCyanLED.MI_ZT_Build_CyberCyanLED\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Duo_BackGlass.MI_ZT_Duo_BackGlass\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_DarkGlass.MI_ZT_Build_DarkGlass\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Duo_ScreenL.MI_ZT_Duo_ScreenL\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_CrimsonLED.MI_ZT_Build_CrimsonLED\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_DarkGlass.MI_ZT_Build_DarkGlass\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_CyberCyanLED.MI_ZT_Build_CyberCyanLED\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Duo_RearLogo.MI_ZT_Duo_RearLogo\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Duo_ScreenR.MI_ZT_Duo_ScreenR\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Duo_HoloBeam.MI_ZT_Duo_HoloBeam\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Duo_HoloMain.MI_ZT_Duo_HoloMain\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Duo_HoloLeft.MI_ZT_Duo_HoloLeft\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Duo_HoloRight.MI_ZT_Duo_HoloRight\")"
+						}
+					},
+					{
+						"componentName": "InteractionSlot",
+						"componentClassName": "SlotComponent",
+						"attachParentName": "DefaultSceneRoot",
+						"attachSocketName": "None",
+						"propertyMetaDatas":
+						{
+							"relativeLocation": "(X=0.000000,Y=70.000000,Z=0.000000)",
+							"relativeRotation": "(Pitch=0.000000,Yaw=-180.000000,Roll=0.000000)",
+							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)"
+						}
+					}
+				],
+				"areaBoxDatas":
+				{
+				},
+				"objectMetaDatas":
+				{
+				},
+				"detailType": "None",
+				"entranceTransform":
+				{
+					"rotation":
+					{
+						"x": 0,
+						"y": 0,
+						"z": 0,
+						"w": 1
+					},
+					"translation":
+					{
+						"x": 0,
+						"y": 0,
+						"z": 0
+					},
+					"scale3D":
+					{
+						"x": 1,
+						"y": 1,
+						"z": 1
+					}
+				},
+				"exitTransform":
+				{
+					"rotation":
+					{
+						"x": 0,
+						"y": 0,
+						"z": 0,
+						"w": 1
+					},
+					"translation":
+					{
+						"x": 0,
+						"y": 0,
+						"z": 0
+					},
+					"scale3D":
+					{
+						"x": 1,
+						"y": 1,
+						"z": 1
+					}
+				},
+				"id": "BP_ZT_HoloPhoneDuo_6140c2"
+			},
+			"Enabled": true
+		}
+	]
+}

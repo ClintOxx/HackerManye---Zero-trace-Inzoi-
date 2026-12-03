@@ -1,0 +1,187 @@
+{
+	"Struct": "GarmentJacket",
+	"BaseVersion": "20261126.17532.W.MODKIT.EGS",
+	"SaveVersion": "20261126.17532.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "GarmentJacket",
+			"Value":
+			{
+				"Id": "ZT_GearE_EdgerunnerJacket_0c5818",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_GearE_EdgerunnerJacket_UI.T_ZT_GearE_EdgerunnerJacket_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"PaddedCoat"
+				],
+				"IsLockedItem": false,
+				"Price": 0,
+				"PartsId": "Garment_33",
+				"bCustomizable": false,
+				"NumColorChannels": 3,
+				"AITextureChannels": 3,
+				"Variants": [
+					"ZT_GearE_EdgerunnerJacket_0c5818"
+				],
+				"HiddenFromUI": false,
+				"VariantGroups": [],
+				"PartsGroup": [],
+				"OutfitCategoryTags": [
+					"Everyday",
+					"Winter"
+				],
+				"Tags": [],
+				"OutfitBuffList": [],
+				"BlockGloveMask": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentJacket",
+			"Value":
+			{
+				"Id": "ZT_OutfitA_TrenchCoat_9fa73f",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitA_TrenchCoat_UI.T_ZT_OutfitA_TrenchCoat_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"Coat"
+				],
+				"IsLockedItem": false,
+				"Price": 0,
+				"PartsId": "Garment_33",
+				"bCustomizable": false,
+				"NumColorChannels": 3,
+				"AITextureChannels": 3,
+				"Variants": [
+					"ZT_OutfitA_TrenchCoat_9fa73f"
+				],
+				"HiddenFromUI": false,
+				"VariantGroups": [],
+				"PartsGroup": [],
+				"OutfitCategoryTags": [
+					"Formal",
+					"Party"
+				],
+				"Tags": [],
+				"OutfitBuffList": [],
+				"BlockGloveMask": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentJacket",
+			"Value":
+			{
+				"Id": "ZT_OutfitB_StealthHoodie_e115c2",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitB_StealthHoodie_UI.T_ZT_OutfitB_StealthHoodie_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"PaddedCoat"
+				],
+				"IsLockedItem": false,
+				"Price": 0,
+				"PartsId": "Garment_33",
+				"bCustomizable": false,
+				"NumColorChannels": 3,
+				"AITextureChannels": 3,
+				"Variants": [
+					"ZT_OutfitB_StealthHoodie_e115c2"
+				],
+				"HiddenFromUI": false,
+				"VariantGroups": [],
+				"PartsGroup": [],
+				"OutfitCategoryTags": [
+					"Everyday",
+					"Winter"
+				],
+				"Tags": [],
+				"OutfitBuffList": [],
+				"BlockGloveMask": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentJacket",
+			"Value":
+			{
+				"Id": "ZT_OutfitC_SilverWindbreaker_6176c3",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitC_SilverWindbreaker_UI.T_ZT_OutfitC_SilverWindbreaker_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"PaddedCoat"
+				],
+				"IsLockedItem": false,
+				"Price": 0,
+				"PartsId": "Garment_33",
+				"bCustomizable": false,
+				"NumColorChannels": 3,
+				"AITextureChannels": 3,
+				"Variants": [
+					"ZT_OutfitC_SilverWindbreaker_6176c3"
+				],
+				"HiddenFromUI": false,
+				"VariantGroups": [],
+				"PartsGroup": [],
+				"OutfitCategoryTags": [
+					"Everyday",
+					"Winter"
+				],
+				"Tags": [],
+				"OutfitBuffList": [],
+				"BlockGloveMask": "None"
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentJacket",
+			"Value":
+			{
+				"Id": "ZT_OutfitD_UtilityCoat_4f4e9e",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitD_UtilityCoat_UI.T_ZT_OutfitD_UtilityCoat_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"Coat"
+				],
+				"IsLockedItem": false,
+				"Price": 0,
+				"PartsId": "Garment_33",
+				"bCustomizable": false,
+				"NumColorChannels": 3,
+				"AITextureChannels": 3,
+				"Variants": [
+					"ZT_OutfitD_UtilityCoat_4f4e9e"
+				],
+				"HiddenFromUI": false,
+				"VariantGroups": [],
+				"PartsGroup": [],
+				"OutfitCategoryTags": [
+					"Formal",
+					"Party"
+				],
+				"Tags": [],
+				"OutfitBuffList": [],
+				"BlockGloveMask": "None"
+			},
+			"Enabled": true
+		}
+	]
+}

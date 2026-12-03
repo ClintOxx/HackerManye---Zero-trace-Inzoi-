@@ -1,0 +1,163 @@
+{
+	"Struct": "GarmentShoes",
+	"BaseVersion": "20261126.17532.W.MODKIT.EGS",
+	"SaveVersion": "20261126.17532.W.MODKIT.EGS",
+	"PatchList": [
+		{
+			"Method": "Append",
+			"Query": "GarmentShoes",
+			"Value":
+			{
+				"Id": "ZT_OutfitA_CombatBoots_7a0af4",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitA_CombatBoots_UI.T_ZT_OutfitA_CombatBoots_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"Boots"
+				],
+				"IsLockedItem": false,
+				"Price": 0,
+				"PartsId": "Garment_22",
+				"bCustomizable": false,
+				"NumColorChannels": 2,
+				"AITextureChannels": 2,
+				"Variants": [
+					"ZT_OutfitA_CombatBoots_7a0af4"
+				],
+				"HiddenFromUI": false,
+				"VariantGroups": [],
+				"PartsGroup": [],
+				"OutfitCategoryTags": [
+					"Everyday"
+				],
+				"Tags": [],
+				"OutfitBuffList": [],
+				"ShoesType": "DressShoes",
+				"BootsType": "Medium",
+				"OutsoleType": "PlatformSole",
+				"bCanWearSocks": true
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentShoes",
+			"Value":
+			{
+				"Id": "ZT_OutfitB_CanvasSneakers_9fbf3f",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitB_CanvasSneakers_UI.T_ZT_OutfitB_CanvasSneakers_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"Sneakers"
+				],
+				"IsLockedItem": false,
+				"Price": 0,
+				"PartsId": "Garment_33",
+				"bCustomizable": false,
+				"NumColorChannels": 3,
+				"AITextureChannels": 3,
+				"Variants": [
+					"ZT_OutfitB_CanvasSneakers_9fbf3f"
+				],
+				"HiddenFromUI": false,
+				"VariantGroups": [],
+				"PartsGroup": [],
+				"OutfitCategoryTags": [
+					"Sports"
+				],
+				"Tags": [
+					"Academy"
+				],
+				"OutfitBuffList": [],
+				"ShoesType": "Sneakers",
+				"BootsType": "None",
+				"OutsoleType": "HardSole",
+				"bCanWearSocks": false
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentShoes",
+			"Value":
+			{
+				"Id": "ZT_OutfitC_PlatformSneakers_424e84",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitC_PlatformSneakers_UI.T_ZT_OutfitC_PlatformSneakers_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"Sneakers"
+				],
+				"IsLockedItem": false,
+				"Price": 0,
+				"PartsId": "Garment_33",
+				"bCustomizable": false,
+				"NumColorChannels": 3,
+				"AITextureChannels": 3,
+				"Variants": [
+					"ZT_OutfitC_PlatformSneakers_424e84"
+				],
+				"HiddenFromUI": false,
+				"VariantGroups": [],
+				"PartsGroup": [],
+				"OutfitCategoryTags": [
+					"Sports"
+				],
+				"Tags": [
+					"Academy"
+				],
+				"OutfitBuffList": [],
+				"ShoesType": "Sneakers",
+				"BootsType": "None",
+				"OutsoleType": "HardSole",
+				"bCanWearSocks": false
+			},
+			"Enabled": true
+		},
+		{
+			"Method": "Append",
+			"Query": "GarmentShoes",
+			"Value":
+			{
+				"Id": "ZT_OutfitD_RuggedBoots_1ea23d",
+				"Comment": "",
+				"Thumbnail": "/ZeroTrace_B5204066/Textures/T_ZT_OutfitD_RuggedBoots_UI.T_ZT_OutfitD_RuggedBoots_UI",
+				"DescTextId": "",
+				"GenderType": "Male",
+				"BodyAgeType": "Adult",
+				"SubCategories": [
+					"Boots"
+				],
+				"IsLockedItem": false,
+				"Price": 0,
+				"PartsId": "Garment_22",
+				"bCustomizable": false,
+				"NumColorChannels": 2,
+				"AITextureChannels": 2,
+				"Variants": [
+					"ZT_OutfitD_RuggedBoots_1ea23d"
+				],
+				"HiddenFromUI": false,
+				"VariantGroups": [],
+				"PartsGroup": [],
+				"OutfitCategoryTags": [
+					"Everyday"
+				],
+				"Tags": [],
+				"OutfitBuffList": [],
+				"ShoesType": "DressShoes",
+				"BootsType": "Medium",
+				"OutsoleType": "PlatformSole",
+				"bCanWearSocks": true
+			},
+			"Enabled": true
+		}
+	]
+}
