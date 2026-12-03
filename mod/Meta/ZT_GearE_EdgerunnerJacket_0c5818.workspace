@@ -7,15 +7,17 @@
 	"layerPriority": 100,
 	"drawingRegions": [],
 	"coveringRegions": [
-		"ArmsAll",
-		"UpperBodyShort",
+		"ArmsAllShort",
+		"BackBody",
+		"LeftSide",
+		"RightSide",
 		"Gloves"
 	],
 	"bDeformingTop": true,
 	"bDeformingBottom": true,
 	"bDeformingGloves": true,
 	"bodyRegions": [
-		"ArmsAll",
+		"ArmsAllShort",
 		"UpperBody"
 	],
 	"tags": []

@@ -8,17 +8,17 @@
 	"drawingRegions": [],
 	"coveringRegions": [
 		"ArmsAll",
-		"UpperBodyClosed",
-		"Gloves",
-		"BottomMid"
+		"BackBody",
+		"LeftSide",
+		"RightSide",
+		"Gloves"
 	],
 	"bDeformingTop": true,
 	"bDeformingBottom": true,
 	"bDeformingGloves": true,
 	"bodyRegions": [
 		"ArmsAll",
-		"UpperBody",
-		"LowerWaist"
+		"UpperBody"
 	],
 	"tags": []
 }

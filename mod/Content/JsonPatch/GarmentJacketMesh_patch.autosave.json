@@ -24,12 +24,14 @@
 				"LayerPriority": 100,
 				"DrawingRegions": [],
 				"CoveringRegions": [
-					"ArmsAll",
-					"UpperBodyShort",
+					"ArmsAllShort",
+					"BackBody",
+					"LeftSide",
+					"RightSide",
 					"Gloves"
 				],
 				"BodyRegions": [
-					"ArmsAll",
+					"ArmsAllShort",
 					"UpperBody"
 				],
 				"Tags": [],
@@ -118,14 +120,14 @@
 				"DrawingRegions": [],
 				"CoveringRegions": [
 					"ArmsAll",
-					"UpperBodyClosed",
-					"Gloves",
-					"BottomMid"
+					"BackBody",
+					"LeftSide",
+					"RightSide",
+					"Gloves"
 				],
 				"BodyRegions": [
 					"ArmsAll",
-					"UpperBody",
-					"LowerWaist"
+					"UpperBody"
 				],
 				"Tags": [],
 				"HairCutHeight": 158,
@@ -166,14 +168,14 @@
 				"DrawingRegions": [],
 				"CoveringRegions": [
 					"ArmsAll",
-					"UpperBodyClosed",
-					"Gloves",
-					"BottomMid"
+					"BackBody",
+					"LeftSide",
+					"RightSide",
+					"Gloves"
 				],
 				"BodyRegions": [
 					"ArmsAll",
-					"UpperBody",
-					"LowerWaist"
+					"UpperBody"
 				],
 				"Tags": [],
 				"HairCutHeight": 158,
