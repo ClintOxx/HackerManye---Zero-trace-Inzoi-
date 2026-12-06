@@ -134,6 +134,80 @@ These are the exact traps we hit and solved during bulk importing:
 2. **Create ModKit project** (PascalCase, NO spaces) → `modkit_create_project`.
 3. **Open Workspace #1 (`open=True`)** → import **ALL** project textures & create/wire **ALL** materials → finish Workspace #1 → `modkit_save`.
 4. **Open Workspace #2 (`open=True`)** → click **OK once** on Texture Format Migration → import/wire/validate/save all remaining workspaces hands-free!
-5. **For colorable CAZ mods:** open recolorable `MI_*` materials in ModKit → set `Custom Color Intensity = 1.0` (and `Enable Emissive` / `Emissive Power` where desired) → **Ctrl+S**.
-6. **Close inZOI game** → run `modkit_package` → verify `BUILD SUCCESSFUL` & `.pak`/`.ucas`/`.utoc` in `H:\Documents\inZOI\Mods\Local\<PluginName>`.
-7. **Sync & backup:** run `pwsh ZeroTrace/tools/sync-mod.ps1` (for ZeroTrace), update `HANDOFF.md`, commit repo changes, and push raw 3D sources to private `ZeroTrace-Assets`.
+5. **Verify `ObjectBP_patch.autosave.json` `size` (BUILD items):** Confirm exact real-world cm (`192 × 84 × 75`, NOT `19200 × 8400 × 7500`!). If re-importing a rescaled static mesh, use a fresh filename (`*_1to1.fbx`) so UE5 recomputes `ObjectBP.size`.
+6. **For colorable CAZ mods:** open recolorable `MI_*` materials in ModKit → set `Custom Color Intensity = 1.0` (and `Enable Emissive` / `Emissive Power` where desired) → **Ctrl+S**. Confirm `BodyRegions` / `CoveringRegions` match sleeve & waist length.
+7. **Close inZOI game** → run `modkit_package` → verify `BUILD SUCCESSFUL` & `.pak`/`.ucas`/`.utoc` in `H:\Documents\inZOI\Mods\Local\<PluginName>`, and `"bEnableOnLobby": true` in `modstate.json`.
+8. **Run the packaging verification in §7** (three timestamps, timestamp newer than assets, workspace mesh == packaged mesh). Do not skip this — a "successful-looking" editor with a stale pak is the #1 false alarm.
+9. **Sync & backup:** run `pwsh ZeroTrace/tools/sync-mod.ps1` (for ZeroTrace), update `HANDOFF.md`, commit repo changes, and push raw 3D sources to private `ZeroTrace-Assets`.
+
+---
+
+## 7. Packaging Verification — the Stale-Pak Failure Mode
+
+### 7.1 What actually goes wrong (learned the hard way, Industrial Modern Desk)
+
+**Symptom:** ModKit's viewport shows the asset perfectly, the item appears in Build Mode's catalog, but in-game it is an empty cyan footprint, a black slab, or the *old* version of the mesh.
+
+**Cause:** `modkit_package` **cannot replace `Content/Paks/Windows/<Mod>inZOIModKit-Windows.ucas` while inZOI has the mod mounted.** UAT gets as far as writing the new `.pak`, then dies on the replace step:
+
+```
+Delete error: The process cannot access the file '...-Windows.ucas'
+  because it is being used by another process.
+AutomationTool exiting with ExitCode=1 (Error_Unknown)
+LogModAutomation: Error: Packaging failed: <PluginName>
+```
+
+Because the `.pak` was already rewritten, the mod is left in a **mixed state**: new `.pak` + old `.ucas`/`.utoc`. The editor's notification is easy to miss, so you keep testing the old content forever. In the desk case the workspace had moved to `SM_IndustrialModern_Desk_1to1`, but the installed pak still contained only `SM_IndustrialModern_Desk` — the mesh the game was told to load did not exist in the pak at all.
+
+**Rule: close inZOI (process gone, not minimised) → package → verify → then launch.**
+
+### 7.2 Verification after every package
+
+Run all four checks. Any one failing means "do not test in game yet".
+
+```powershell
+$p = "H:\Documents\inZOI\Mods\Local\<PluginName>"
+
+# 1. Build really succeeded (look for BUILD SUCCESSFUL, not "Packaging failed")
+Select-String "C:\Users\$env:USERNAME\AppData\Local\inZOIModKit\Saved\Logs\inZOIModKit.log" `
+  -Pattern 'BUILD SUCCESSFUL|Packaging failed|Delete error' | Select-Object -Last 3
+
+# 2. All three pak files share ONE timestamp (a split timestamp = mixed state)
+Get-ChildItem "$p\Content\Paks\Windows" | Select-Object Name,LastWriteTime
+
+# 3. That timestamp is newer than every asset in the ModKit project
+Get-ChildItem "C:\Games\inZOIModKit\inZOIModKit\Mods\<PluginName>\Content" -Recurse -File |
+  Sort-Object LastWriteTime -Descending | Select-Object -First 5 Name,LastWriteTime
+
+# 4. The pak really contains the meshes + materials the datatables point at
+$t = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes("$p\Content\Paks\Windows\<PluginName>inZOIModKit-Windows.utoc"))
+[regex]::Matches($t,'(SM|SK)_[A-Za-z0-9_]+') | ForEach-Object { $_.Value } | Sort-Object -Unique
+```
+
+### 7.3 Data ↔ package consistency (catches "I re-meshed but shipped the old mesh")
+
+The workspace and the packaged row are two different sources of truth. Compare them explicitly:
+
+| Where | How to read it |
+|---|---|
+| Live workspace | `modkit_list_meshes(plugin, item)` → `mesh_path` |
+| Packaged rows | `<mod>\non_ufs\JsonPatch\ObjectBP_patch.autosave.json` → `PatchList[*].Value.ComponentDatas[componentName=StaticMesh].propertyMetaDatas.staticMesh` |
+
+They must match **exactly**, including the `_1to1` suffix. Also confirm the `mod_manifest.json` `Assets[]` list contains that mesh — a mesh missing from the manifest is never packaged.
+
+### 7.4 Confirm in-game through the `inzoi-game` MCP (no guesswork)
+
+```
+building.place_object(object_table_id="<ItemId>", x=900, y=1000, z=15, snap=false)
+entity.get_object_info(entity_id)      # mesh_components[0].mesh must be the expected path
+screenshot.capture(show_ui=false)      # then look at it
+```
+
+`z` is centimetres above the site origin; indoor floors sit at `z = 15`. Placing at `z = 0` sinks items into the slab and they look "missing" — that is a false negative, not a bug.
+
+### 7.5 Things that are NOT bugs
+
+- `objectCategory: "None"` on a BUILD row — vanilla `Table02_v01` has it too; the catalog grouping comes from `filterCategory`.
+- The invisible `SkeletalMesh` component on `Chair02`/`Chair04` bases — it drives the sit/pull-out animation; leave it empty.
+- A `Shadow` component pointing at `/Engine/BasicShapes/Plane` — normal fake-shadow plane.
+- Black catalog thumbnail + invisible mesh together ⇒ suspect the pak (stale/mixed/missing asset), not the materials.
