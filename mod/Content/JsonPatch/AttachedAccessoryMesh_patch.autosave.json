@@ -26,7 +26,7 @@
 				"OverrideMaterial": [],
 				"SocketByMesh":
 				{
-					"SOC_M_Glasses": "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_CyberHUDVisor_Ultra.SM_ZT_Acc_CyberHUDVisor_Ultra"
+					"SOC_M_Glasses": "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_CyberHUDVisor_Ultra_1to1.SM_ZT_Acc_CyberHUDVisor_Ultra_1to1"
 				},
 				"MatchingGenderId":
 				{
@@ -63,7 +63,7 @@
 				"OverrideMaterial": [],
 				"SocketByMesh":
 				{
-					"SOC_M_Glasses": "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_MicroShades_Ultra.SM_ZT_Acc_MicroShades_Ultra"
+					"SOC_M_Glasses": "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_MicroShades_Ultra_1to1.SM_ZT_Acc_MicroShades_Ultra_1to1"
 				},
 				"MatchingGenderId":
 				{
@@ -100,7 +100,7 @@
 				"OverrideMaterial": [],
 				"SocketByMesh":
 				{
-					"SOC_M_Glasses": "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_WrapVisor90s_Ultra.SM_ZT_Acc_WrapVisor90s_Ultra"
+					"SOC_M_Glasses": "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_WrapVisor90s_Ultra_1to1.SM_ZT_Acc_WrapVisor90s_Ultra_1to1"
 				},
 				"MatchingGenderId":
 				{
@@ -137,7 +137,7 @@
 				"OverrideMaterial": [],
 				"SocketByMesh":
 				{
-					"SOC_head_top": "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_BlackCap_Ultra.SM_ZT_Acc_BlackCap_Ultra"
+					"SOC_head_top": "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_BlackCap_Ultra_1to1.SM_ZT_Acc_BlackCap_Ultra_1to1"
 				},
 				"MatchingGenderId":
 				{

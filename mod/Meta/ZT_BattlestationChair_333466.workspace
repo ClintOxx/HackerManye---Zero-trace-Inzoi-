@@ -28,7 +28,7 @@
 		{
 			"componentName": "StaticMesh",
 			"meshType": "StaticMesh",
-			"staticMesh": "/ZeroTrace_B5204066/Mesh/SM_ZT_Battlestation_Chair.SM_ZT_Battlestation_Chair",
+			"staticMesh": "/ZeroTrace_B5204066/Mesh/SM_ZT_Battlestation_Chair_V2.SM_ZT_Battlestation_Chair_V2",
 			"skeletalMesh": "None",
 			"relativeLocation":
 			{
@@ -733,15 +733,15 @@
 		"ignoreComponentNames": [],
 		"size":
 		{
-			"x": 12273.658203125,
-			"y": 16141.03271484375,
-			"z": 20880.20809349278
+			"x": 122.73657989501953,
+			"y": 161.73056793212891,
+			"z": 208.80208886949822
 		},
 		"boxOriginOffset":
 		{
-			"x": -0.00048828125,
-			"y": 580.057861328125,
-			"z": 10440.10298450361
+			"x": -3.814697265625e-06,
+			"y": 5.9606971740722656,
+			"z": 104.4010338123212
 		},
 		"entranceTransform":
 		{

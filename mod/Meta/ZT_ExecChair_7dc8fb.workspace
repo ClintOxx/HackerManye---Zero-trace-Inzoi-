@@ -28,7 +28,7 @@
 		{
 			"componentName": "StaticMesh",
 			"meshType": "StaticMesh",
-			"staticMesh": "/ZeroTrace_B5204066/Mesh/SM_ZT_ExecChair.SM_ZT_ExecChair",
+			"staticMesh": "/ZeroTrace_B5204066/Mesh/SM_ZT_ExecChair_AAA.SM_ZT_ExecChair_AAA",
 			"skeletalMesh": "None",
 			"relativeLocation":
 			{
@@ -801,15 +801,15 @@
 		"ignoreComponentNames": [],
 		"size":
 		{
-			"x": 7260,
-			"y": 7223.0029296875,
-			"z": 12448.9638671875
+			"x": 70.319816589355469,
+			"y": 73.086166381835938,
+			"z": 121.94588470458984
 		},
 		"boxOriginOffset":
 		{
 			"x": 0,
-			"y": -31.50146484375,
-			"z": 6224.48193359375
+			"y": -1.2430839538574219,
+			"z": 60.972942352294922
 		},
 		"entranceTransform":
 		{
@@ -935,9 +935,9 @@
 		],
 		"changeActorId": "None"
 	},
-	"icon": "None",
+	"icon": "/ZeroTrace_B5204066/Textures/T_ZTChair_UI.T_ZTChair_UI",
 	"rightUpperIcon": "None",
-	"price": 158,
+	"price": 1180,
 	"objectCategory": "MovingChair",
 	"filterCategory": "DeskChair",
 	"objectFilterTags": [],

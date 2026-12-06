@@ -30,9 +30,10 @@ All scripts share `ZeroTrace/assets/scripts/inzoi_blender_utils.py` and run head
 ### Scale, Orientation & FBX Export
 - **Scene units:** Metric with `scale_length = 0.01` (**1 Blender unit = 1 cm**), **Z-up**, front facing **-Y**.
 - **Transforms:** Always run `Apply Rotation & Scale` (`iz.apply_transforms()`) before export. Floor-standing props/furniture pivot at world origin `(0, 0, 0)` with base resting on `Z = 0`.
-- **FBX flags (matching KRAFTON's `Blender_intoZOI.py`):**
-  - `apply_unit_scale=False`, `global_scale=1.0`, `axis_forward='-Z'`, `axis_up='Y'`, `mesh_smooth_type='FACE'`, `add_leaf_bones=False`.
-  - For CAZ skeletal meshes: `object_types={'ARMATURE', 'MESH'}`, `armature_nodetype='ROOT'`, `use_armature_deform_only=True`.
+- **FBX flags (CRITICAL — Static vs Skeletal differ!):**
+  - **Static Meshes (BUILD furniture, props, static `AttachedAccessory`):** `apply_unit_scale=True`, `apply_scale_options='FBX_SCALE_ALL'`, `global_scale=1.0`, `axis_forward='-Z'`, `axis_up='Y'`, `mesh_smooth_type='FACE'`, `add_leaf_bones=False`. *(Using `apply_unit_scale=False` on a `0.01`-scaled static scene exports meshes at **100× scale** — e.g., a 192-meter-wide desk that disappears into the clouds when placed in-game!)*
+  - **Skeletal Meshes (CAZ garments bound to `SK_Base`, matching KRAFTON's `Blender_intoZOI.py`):** `apply_unit_scale=False`, `global_scale=1.0`, `axis_forward='-Z'`, `axis_up='Y'`, `object_types={'ARMATURE', 'MESH'}`, `armature_nodetype='ROOT'`, `use_armature_deform_only=True`.
+  - **Re-importing a fixed-scale Static Mesh into ModKit:** Calling `modkit_set_mesh` with the *same* asset path does NOT recompute `ObjectBP.size`. Import the corrected FBX under a fresh filename (e.g., `*_1to1.fbx`) and assign it with `modkit_set_mesh`, then verify `ObjectBP_patch.autosave.json` shows exact cm bounds (e.g., `192 × 84 × 75`).
 
 ### Exact Furniture Interaction Heights (Prevent Animation Clipping)
 - **Desks & dining tables:** `75.0 cm` exact top surface
@@ -49,8 +50,20 @@ All scripts share `ZeroTrace/assets/scripts/inzoi_blender_utils.py` and run head
   2. **Subtle 2D albedo darkening (`<= 0.08`)** — cranking 2D wrinkle darkening too high (e.g., `0.28`) causes blotchy muddiness; let 3D geometry, DirectX normal maps, ARM Red-channel AO, and geometric Contact AO carry depth!
   3. **Calm folds under attached trims/pockets** (`pocket_calm` mask) — deep torso folds beneath patch pockets or ribbed hem strips cause raycast misses or fabric poking through straps. Always calm underlying folds in pocket/hem bands and raise trim `lift` (`0.30–0.36 cm`).
   4. **Neckline & shoulder raycasts:** Keep neckline cuts above `Z ≈ 154 cm` (`NECK_CO`) and place top-down shoulder raycast probes at `|X| >= 13 cm` so rays don't fall through the neck opening.
-  5. **Photorealistic wood grain (for furniture):** Stretch procedural FBM grain **12×–16× anisotropically along the plank length (X)** with crisp subtle plank seams and a refined satin normal strength (`0.65–0.85`), never isotropic bumpy noise.
-- **Visual QA rule:** Always render preview PNGs (`renders/`) and visually inspect proportions, folds, UVs, and clipping **before** importing into ModKit.
+  5. **Photorealistic furniture geometry, UVs & materials (avoid the "PS3" look!):**
+     - **Never run `smart_uv_unwrap()` after building furniture** — it rotates/stretches wood grain and leather randomly. Bake **explicit planar horizontal UVs** (`U = length`, `V = height`) on wood panels and **world-scale triplanar UVs** (`24–28 cm` tile) on leather directly in `bmesh`.
+     - **Wood grain:** Stretch procedural FBM grain **14×–16× anisotropically** along the panel length. For luxury lacquered walnut/rosewood wings, sculpt **3D prism-faceted bevels** (`smooth_angle ≈ 28°`) with low satin-gloss roughness (`0.15–0.24`) so upper and lower facets split specular light dramatically.
+     - **Mirror chrome:** Always use a **pure flat normal `(128, 128, 255)`** and uniform low roughness (`0.07–0.10`, metallic `0.99`) — any noisy normal/roughness map turns UE5 chrome into blotchy tin foil!
+     - **Cushion piping:** Always match the cushion's exact inflated equator radius (`> belly`, e.g., `1.088` vs `1.075` at `Z = 0`) so welt piping hugs cleanly outside bolsters without clipping in and out.
+  6. **Preventing CAZ dark lining slits, ribbon kinks & socket drift:**
+     - Set `thickness_clamp = 0.85` on `SOLIDIFY` modifiers and keep shell thickness `<= 0.22 cm` so tight concave folds never invert.
+     - Only assign dark `lining` to the torso interior and lower cuff rim (`< 4.5 cm` from cuff) — match upper sleeve/armpit inner walls to the outer shell material so extreme in-game arm animations can never expose dark slits on bright sleeves.
+     - On curved 4-ribbed surface bands, keep bend radii `> band_width * 0.6`, smooth spine normals, and reject `bvh.find_nearest()` hits whose normal disagrees with the spine (`dot < 0.55`) so armpit bends never snap onto opposite-facing sleeves.
+     - **`AttachedAccessory` `Head` socket:** inZOI's `Head` socket sits at the **top of the skull** (`head_center.z + 10.5 cm ≈ 182.5 cm`), NOT `head_center` (`172 cm`). For cap brims, multiply both forward extension and downward drop by `cos(u * π/2)` so temples taper cleanly to zero with no side flaps.
+  7. **CAZ `BodyRegions` & `CoveringRegions` bitmasks (no floating hands or missing knees!):**
+     - **3/4 sleeve open jackets:** `BodyRegions: ["ArmsAllShort", "UpperBody"]`, `CoveringRegions: ["ArmsAllShort", "BackBody", "LeftSide", "RightSide", "Gloves"]` (keeps forearms visible while hiding shirt back/sides underneath).
+     - **Full-sleeve waist-length jackets:** `BodyRegions: ["ArmsAll", "UpperBody"]`, `CoveringRegions: ["ArmsAll", "BackBody", "LeftSide", "RightSide", "Gloves"]` — **never** leave inherited `BottomMid` / `LowerWaist` from `M_Jacket030_001_Closed`, which cuts out jeans at the waist/knees!
+- **Visual QA & Catalog Icons:** Always visually inspect proportions, folds, UVs, and clipping **before** importing into ModKit. For in-game **catalog icons**, prefer bright ModKit UE5 viewport screenshots (or bright neutral architectural lighting) over dark studio backgrounds so dark wood and black metal assets stay clearly legible in Build Mode's small grid!
 
 ---
 
@@ -122,15 +135,18 @@ These are the exact traps we hit and solved during bulk importing:
    - `SkinnedAccessory` is categorized as `CazSkin` for `modkit_create_material`, so create all `MI_Char_Standard` materials while inside a regular Garment workspace first, then reuse and `modkit_assign_material` them onto your `SkinnedAccessory` and `AttachedAccessory` slots!
 8. **Large High-Poly FBX Import Timeouts:**
    - A 9 MB `_Ultra` skeletal jacket (~168k tris) takes ~3.5–4.5 minutes to import in UE5 (longer than the default 3-minute MCP timeout). Use a 600s HTTP timeout in batch scripts, and **never** call `modkit_import_mesh` twice for the same file even after a timeout — check `Content/Mesh/<Name>.uasset` on disk first!
-9. **Packaging (`modkit_package`):**
+9. **Packaging (`modkit_package`) & Live Testing Gotchas:**
    - **Always close inZOI (`inZOI*`) before packaging**, or packaging fails or drops `lua/B1/Zoi` and `lua/B2/Zoi`.
    - Always check `C:\Users\<user>\AppData\Local\inZOIModKit\Saved\Logs\inZOIModKit.log` if a call hangs — any modal dialog freezes Unreal's GameThread and blocks all MCP `tools/call` requests until answered.
+   - **Lobby Character Studio visibility:** Set `"bEnableOnLobby": true` in `H:\Documents\inZOI\Mods\.modding\modstate.json` and ensure no stale duplicate mod folders exist outside `Mods\Local\`.
+   - **ModKit `PreviewSkeletal` viewport quirk:** Re-importing a `SkeletalMesh` in-place while a CAZ workspace is already open can leave ModKit's `PreviewSkeletal` viewport actor stuck/hidden even though the mesh built cleanly on `SK_Base` and works in-game. Inspect the asset directly in UE5's Skeletal Mesh editor (double-click in `Mesh/`) or restart ModKit.
+   - **Exact MCP parameter/field names:** `modkit_open_workspace` expects `workspace_id` (not `item`), and `modkit_list_meshes` returns `material_slots` (with `slot` + `material` keys).
 
 ---
 
 ## 6. Quick Reference Checklist for Any New Mod
 
-1. **Create textures & Blender asset** → visually inspect QA render PNGs (`renders/`).
+1. **Create textures & Blender asset** (static FBX: `apply_unit_scale=True, apply_scale_options='FBX_SCALE_ALL'`; skeletal CAZ FBX: `apply_unit_scale=False`) → visually inspect QA render PNGs (`renders/`).
 2. **Create ModKit project** (PascalCase, NO spaces) → `modkit_create_project`.
 3. **Open Workspace #1 (`open=True`)** → import **ALL** project textures & create/wire **ALL** materials → finish Workspace #1 → `modkit_save`.
 4. **Open Workspace #2 (`open=True`)** → click **OK once** on Texture Format Migration → import/wire/validate/save all remaining workspaces hands-free!

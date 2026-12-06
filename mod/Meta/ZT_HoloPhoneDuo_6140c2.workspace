@@ -3,7 +3,7 @@
 		{
 			"componentName": "StaticMesh",
 			"meshType": "StaticMesh",
-			"staticMesh": "/ZeroTrace_B5204066/Mesh/SM_ZT_HoloPhone_Duo.SM_ZT_HoloPhone_Duo",
+			"staticMesh": "/ZeroTrace_B5204066/Mesh/SM_ZT_HoloPhone_Duo_1to1.SM_ZT_HoloPhone_Duo_1to1",
 			"skeletalMesh": "None",
 			"relativeLocation":
 			{
@@ -261,15 +261,15 @@
 		"ignoreComponentNames": [],
 		"size":
 		{
-			"x": 2571.039794921875,
-			"y": 677.71796798706055,
-			"z": 2610.9997590629555
+			"x": 25.710397720336914,
+			"y": 6.777180016040802,
+			"z": 26.1099968276901
 		},
 		"boxOriginOffset":
 		{
 			"x": 0,
-			"y": 286.99971961975098,
-			"z": 1305.4998763278973
+			"y": 2.8699973523616791,
+			"z": 13.054998381809247
 		},
 		"entranceTransform":
 		{
@@ -379,9 +379,9 @@
 		],
 		"changeActorId": "None"
 	},
-	"icon": "None",
+	"icon": "/ZeroTrace_B5204066/Textures/T_ZTDuo_UI.T_ZTDuo_UI",
 	"rightUpperIcon": "None",
-	"price": 28,
+	"price": 1650,
 	"objectCategory": "T3_SS",
 	"filterCategory": "HomeOffice_Electronic",
 	"objectFilterTags": [],

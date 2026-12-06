@@ -3,7 +3,7 @@
 		{
 			"componentName": "StaticMesh",
 			"meshType": "StaticMesh",
-			"staticMesh": "/ZeroTrace_B5204066/Mesh/SM_ZT_ProWorkstation_Desk.SM_ZT_ProWorkstation_Desk",
+			"staticMesh": "/ZeroTrace_B5204066/Mesh/SM_ZT_ProWorkstation_Desk_1to1.SM_ZT_ProWorkstation_Desk_1to1",
 			"skeletalMesh": "None",
 			"relativeLocation":
 			{
@@ -4117,15 +4117,15 @@
 		"ignoreComponentNames": [],
 		"size":
 		{
-			"x": 19200,
-			"y": 8400,
-			"z": 13780.000400784891
+			"x": 192,
+			"y": 84,
+			"z": 137.80000705960674
 		},
 		"boxOriginOffset":
 		{
 			"x": 0,
-			"y": -5.0009765625,
-			"z": 6889.9997996075545
+			"y": -5.0000114440917969,
+			"z": 68.899999521954442
 		},
 		"entranceTransform":
 		{
