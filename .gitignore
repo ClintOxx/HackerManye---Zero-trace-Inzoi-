@@ -21,3 +21,6 @@ assets/
 mod/Content/Mesh/
 mod/Content/Textures/
 mod/Content/Materials/
+
+# Third-party reference art (tracked in private ClintOxx/ZeroTrace-Assets under refs/)
+refs/gear_e/
