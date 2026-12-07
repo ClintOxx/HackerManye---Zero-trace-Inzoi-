@@ -1,0 +1,57 @@
+[
+  {
+    "file": "IndustrialModern_Desk.blend",
+    "bounds_blender_units": [
+      192.0,
+      84.0,
+      75.0
+    ],
+    "mesh_count": 1,
+    "missing_uv": [],
+    "lamp_parts": []
+  },
+  {
+    "file": "ZT_Battlestation_Chair.blend",
+    "bounds_blender_units": [
+      122.737,
+      161.731,
+      208.802
+    ],
+    "mesh_count": 1,
+    "missing_uv": [],
+    "lamp_parts": []
+  },
+  {
+    "file": "ZT_ExecChair.blend",
+    "bounds_blender_units": [
+      70.32,
+      73.086,
+      121.945
+    ],
+    "mesh_count": 1,
+    "missing_uv": [],
+    "lamp_parts": []
+  },
+  {
+    "file": "ZT_HoloPhone_Duo.blend",
+    "bounds_blender_units": [
+      25.71,
+      6.777,
+      26.11
+    ],
+    "mesh_count": 1,
+    "missing_uv": [],
+    "lamp_parts": []
+  },
+  {
+    "file": "ZT_ProWorkstation_Desk.blend",
+    "bounds_blender_units": [
+      192.0,
+      84.0,
+      137.8
+    ],
+    "mesh_count": 1,
+    "missing_uv": [],
+    "lamp_parts": []
+  }
+]

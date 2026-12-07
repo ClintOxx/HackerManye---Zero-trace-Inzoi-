@@ -411,14 +411,14 @@
 						"attachSocketName": "None",
 						"propertyMetaDatas":
 						{
-							"relativeLocation": "(X=0.000000,Y=0.000000,Z=0.000000)",
+							"relativeLocation": "(X=0.000000,Y=0.000000,Z=112.499000)",
 							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
 							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)",
-							"boxExtent": "(X=0.000000,Y=0.000000,Z=0.000000)",
-							"bUseMeshBoundsForAreaBox": "True",
+							"boxExtent": "(X=62.499000,Y=87.499000,Z=112.499000)",
+							"bUseMeshBoundsForAreaBox": "False",
 							"bUseMeshCollisionBox": "False",
 							"bIsCeil": "False",
-							"areaBoxSize": "(X=4,Y=3,Z=6)"
+							"areaBoxSize": "(X=5,Y=7,Z=9)"
 						}
 					},
 					{

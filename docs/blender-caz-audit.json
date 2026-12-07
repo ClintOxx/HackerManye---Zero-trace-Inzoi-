@@ -1,0 +1,446 @@
+[
+  {
+    "file": "ZT_GearE_ChromaticEdgerunner_Ultra.blend",
+    "meshes": [
+      {
+        "object": "SM_ZT_Acc_CyberHUDVisor_Ultra",
+        "vertices": 1514,
+        "uv_layers": 1,
+        "bounds": [
+          23.386,
+          19.924,
+          6.147
+        ],
+        "armature": null,
+        "unweighted_vertices": null,
+        "materials": [
+          "M_ZTEdgeU_VisorHUD",
+          "M_ZTEdgeU_VisorTitanium",
+          "M_ZTEdgeU_VisorOptic",
+          "M_ZTEdgeU_VisorLED"
+        ]
+      },
+      {
+        "object": "SK_ZT_GearE_TechUndershirt_Ultra",
+        "vertices": 8684,
+        "uv_layers": 1,
+        "bounds": [
+          59.045,
+          26.187,
+          58.365
+        ],
+        "armature": "Armature",
+        "unweighted_vertices": 0,
+        "materials": [
+          "M_ZTEdgeU_TechTee",
+          "M_ZTEdgeU_Lining"
+        ]
+      },
+      {
+        "object": "SK_ZT_GearE_EdgerunnerJacket_Ultra",
+        "vertices": 84828,
+        "uv_layers": 1,
+        "bounds": [
+          97.115,
+          31.21,
+          80.849
+        ],
+        "armature": "Armature",
+        "unweighted_vertices": 0,
+        "materials": [
+          "M_ZTEdgeU_YellowShell",
+          "M_ZTEdgeU_ReflectiveQuilt",
+          "M_ZTEdgeU_Lining",
+          "M_ZTEdgeU_SilverFacing",
+          "M_ZTEdgeU_CollarRim",
+          "M_ZTEdgeU_BlackRubber",
+          "M_ZTEdgeU_GunmetalClip",
+          "M_ZTEdgeU_CollarBack",
+          "M_ZTEdgeU_CollarPad",
+          "M_ZTEdgeU_Seam",
+          "M_ZTEdgeU_CollarHolo",
+          "M_ZTEdgeU_WhiteRib",
+          "M_ZTEdgeU_SpecLabel",
+          "M_ZTEdgeU_Emblem",
+          "M_ZTEdgeU_LimeWebbing"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ZT_OutfitA_MainframePhantom_Ultra.blend",
+    "meshes": [
+      {
+        "object": "SM_ZT_Acc_MicroShades_Ultra",
+        "vertices": 720,
+        "uv_layers": 1,
+        "bounds": [
+          17.43,
+          14.952,
+          3.251
+        ],
+        "armature": null,
+        "unweighted_vertices": null,
+        "materials": [
+          "M_ZTPhantU_ShadeLens",
+          "M_ZTPhantU_Chrome"
+        ]
+      },
+      {
+        "object": "SK_ZT_OutfitA_Trousers_Ultra",
+        "vertices": 43212,
+        "uv_layers": 1,
+        "bounds": [
+          42.539,
+          28.342,
+          87.0
+        ],
+        "armature": "Armature",
+        "unweighted_vertices": 0,
+        "materials": [
+          "M_ZTPhantU_Trouser",
+          "M_ZTPhantU_Leather",
+          "M_ZTPhantU_Chrome"
+        ]
+      },
+      {
+        "object": "SK_ZT_OutfitA_TrenchCoat_Ultra",
+        "vertices": 73826,
+        "uv_layers": 1,
+        "bounds": [
+          104.17,
+          42.539,
+          143.954
+        ],
+        "armature": "Armature",
+        "unweighted_vertices": 0,
+        "materials": [
+          "M_ZTPhantU_MatteWool",
+          "M_ZTPhantU_Leather",
+          "M_ZTPhantU_Gunmetal"
+        ]
+      },
+      {
+        "object": "SK_ZT_OutfitA_MockNeck_Ultra",
+        "vertices": 9458,
+        "uv_layers": 1,
+        "bounds": [
+          58.487,
+          26.145,
+          60.01
+        ],
+        "armature": "Armature",
+        "unweighted_vertices": 0,
+        "materials": [
+          "M_ZTPhantU_MockNeck"
+        ]
+      },
+      {
+        "object": "SK_ZT_OutfitA_CombatBoots_Ultra",
+        "vertices": 5342,
+        "uv_layers": 2,
+        "bounds": [
+          45.429,
+          30.809,
+          26.942
+        ],
+        "armature": "Armature",
+        "unweighted_vertices": 0,
+        "materials": [
+          "M_ZTPhantU_Leather",
+          "M_ZTPhantU_BootSole",
+          "M_ZTPhantU_Chrome"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ZT_OutfitB_GhostProtocol_Ultra.blend",
+    "meshes": [
+      {
+        "object": "SK_ZT_OutfitB_TechBackpack_Ultra",
+        "vertices": 914,
+        "uv_layers": 1,
+        "bounds": [
+          40.889,
+          49.265,
+          51.391
+        ],
+        "armature": "Armature",
+        "unweighted_vertices": 0,
+        "materials": [
+          "M_ZTGhostU_BallisticNylon",
+          "M_ZTGhostU_Hardware"
+        ]
+      },
+      {
+        "object": "SK_ZT_OutfitB_StealthHoodie_Ultra",
+        "vertices": 72464,
+        "uv_layers": 1,
+        "bounds": [
+          103.562,
+          33.017,
+          93.244
+        ],
+        "armature": "Armature",
+        "unweighted_vertices": 0,
+        "materials": [
+          "M_ZTGhostU_Fleece",
+          "M_ZTGhostU_FleeceRib",
+          "M_ZTGhostU_Hardware"
+        ]
+      },
+      {
+        "object": "SK_ZT_OutfitB_SlimJeans_Ultra",
+        "vertices": 46052,
+        "uv_layers": 1,
+        "bounds": [
+          41.779,
+          27.791,
+          91.114
+        ],
+        "armature": "Armature",
+        "unweighted_vertices": 0,
+        "materials": [
+          "M_ZTGhostU_Denim",
+          "M_ZTGhostU_BallisticNylon"
+        ]
+      },
+      {
+        "object": "SK_ZT_OutfitB_CrewTee_Ultra",
+        "vertices": 8084,
+        "uv_layers": 1,
+        "bounds": [
+          58.107,
+          26.187,
+          57.873
+        ],
+        "armature": "Armature",
+        "unweighted_vertices": 0,
+        "materials": [
+          "M_ZTGhostU_CrewTee"
+        ]
+      },
+      {
+        "object": "SK_ZT_OutfitB_CanvasSneakers_Ultra",
+        "vertices": 4136,
+        "uv_layers": 2,
+        "bounds": [
+          44.938,
+          30.117,
+          13.717
+        ],
+        "armature": "Armature",
+        "unweighted_vertices": 0,
+        "materials": [
+          "M_ZTGhostU_Canvas",
+          "M_ZTGhostU_WhiteRubber"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ZT_OutfitC_AcidBurnout_Ultra.blend",
+    "meshes": [
+      {
+        "object": "SM_ZT_Acc_WrapVisor90s_Ultra",
+        "vertices": 1302,
+        "uv_layers": 1,
+        "bounds": [
+          21.072,
+          19.158,
+          5.727
+        ],
+        "armature": null,
+        "unweighted_vertices": null,
+        "materials": [
+          "M_ZTAcidU_VisorIridescent",
+          "M_ZTAcidU_VisorPolymer"
+        ]
+      },
+      {
+        "object": "SK_ZT_OutfitC_SilverWindbreaker_Ultra",
+        "vertices": 74654,
+        "uv_layers": 1,
+        "bounds": [
+          103.125,
+          31.232,
+          58.466
+        ],
+        "armature": "Armature",
+        "unweighted_vertices": 0,
+        "materials": [
+          "M_ZTAcidU_SilverNylon",
+          "M_ZTAcidU_BlackRib",
+          "M_ZTAcidU_Hardware",
+          "M_ZTAcidU_NeonPipe"
+        ]
+      },
+      {
+        "object": "SK_ZT_OutfitC_PlatformSneakers_Ultra",
+        "vertices": 3864,
+        "uv_layers": 1,
+        "bounds": [
+          45.502,
+          30.499,
+          15.136
+        ],
+        "armature": "Armature",
+        "unweighted_vertices": 0,
+        "materials": [
+          "M_ZTAcidU_BlackRib",
+          "M_ZTAcidU_PlatformSole",
+          "M_ZTAcidU_NeonPipe"
+        ]
+      },
+      {
+        "object": "SK_ZT_OutfitC_NeonMeshTop_Ultra",
+        "vertices": 8282,
+        "uv_layers": 1,
+        "bounds": [
+          57.78,
+          26.247,
+          55.969
+        ],
+        "armature": "Armature",
+        "unweighted_vertices": 0,
+        "materials": [
+          "M_ZTAcidU_NeonMesh",
+          "M_ZTAcidU_BlackRib"
+        ]
+      },
+      {
+        "object": "SK_ZT_OutfitC_FingerlessGloves_Ultra",
+        "vertices": 2464,
+        "uv_layers": 1,
+        "bounds": [
+          111.238,
+          12.796,
+          14.722
+        ],
+        "armature": "Armature",
+        "unweighted_vertices": 0,
+        "materials": [
+          "M_ZTAcidU_GloveLeather"
+        ]
+      },
+      {
+        "object": "SK_ZT_OutfitC_CargoPants_Ultra",
+        "vertices": 46344,
+        "uv_layers": 1,
+        "bounds": [
+          50.171,
+          30.904,
+          91.347
+        ],
+        "armature": "Armature",
+        "unweighted_vertices": 0,
+        "materials": [
+          "M_ZTAcidU_CargoTwill",
+          "M_ZTAcidU_BlackRib",
+          "M_ZTAcidU_Hardware",
+          "M_ZTAcidU_NeonPipe",
+          "M_ZTAcidU_NeonStrap"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ZT_OutfitD_DeadDropOperative_Ultra.blend",
+    "meshes": [
+      {
+        "object": "SM_ZT_Acc_BlackCap_Ultra",
+        "vertices": 1422,
+        "uv_layers": 1,
+        "bounds": [
+          20.299,
+          30.156,
+          12.201
+        ],
+        "armature": null,
+        "unweighted_vertices": null,
+        "materials": [
+          "M_ZTOpU_BlackCap"
+        ]
+      },
+      {
+        "object": "SK_ZT_OutfitD_UtilityCoat_Ultra",
+        "vertices": 73588,
+        "uv_layers": 1,
+        "bounds": [
+          104.306,
+          38.447,
+          115.209
+        ],
+        "armature": "Armature",
+        "unweighted_vertices": 0,
+        "materials": [
+          "M_ZTOpU_SlateCanvas",
+          "M_ZTOpU_DarkLeather",
+          "M_ZTOpU_Gunmetal"
+        ]
+      },
+      {
+        "object": "SK_ZT_OutfitD_SlimCargos_Ultra",
+        "vertices": 43050,
+        "uv_layers": 1,
+        "bounds": [
+          42.602,
+          26.668,
+          87.513
+        ],
+        "armature": "Armature",
+        "unweighted_vertices": 0,
+        "materials": [
+          "M_ZTOpU_SlimCargo"
+        ]
+      },
+      {
+        "object": "SK_ZT_OutfitD_SkullGaiter_Ultra",
+        "vertices": 6266,
+        "uv_layers": 1,
+        "bounds": [
+          32.479,
+          21.618,
+          18.712
+        ],
+        "armature": "Armature",
+        "unweighted_vertices": 0,
+        "materials": [
+          "M_ZTOpU_SkullGaiter"
+        ]
+      },
+      {
+        "object": "SK_ZT_OutfitD_RuggedBoots_Ultra",
+        "vertices": 4596,
+        "uv_layers": 2,
+        "bounds": [
+          45.292,
+          30.61,
+          23.333
+        ],
+        "armature": "Armature",
+        "unweighted_vertices": 0,
+        "materials": [
+          "M_ZTOpU_DarkLeather",
+          "M_ZTOpU_BootSole"
+        ]
+      },
+      {
+        "object": "SK_ZT_OutfitD_InnerTop_Ultra",
+        "vertices": 8084,
+        "uv_layers": 1,
+        "bounds": [
+          58.107,
+          26.187,
+          57.873
+        ],
+        "armature": "Armature",
+        "unweighted_vertices": 0,
+        "materials": [
+          "M_ZTOpU_InnerTop"
+        ]
+      }
+    ]
+  }
+]

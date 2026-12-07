@@ -1,0 +1,1944 @@
+{
+  "checked_at": "2026-12-06T21:27:04.247980",
+  "scope": "Static consistency, not visual/game certification",
+  "workspaces": [
+    {
+      "id": "ZT_BattlestationChair_333466",
+      "class": "BUILD",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Carbon.MI_ZT_Battlestation_Carbon",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Leather.MI_ZT_Battlestation_Leather",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Screen.MI_ZT_Battlestation_Screen",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Steel.MI_ZT_Battlestation_Steel",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Build_AcidGreenLED.MI_ZT_Build_AcidGreenLED",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Build_BrushedTitanium.MI_ZT_Build_BrushedTitanium",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Build_CyberCyanLED.MI_ZT_Build_CyberCyanLED",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Build_HydraulicChrome.MI_ZT_Build_HydraulicChrome",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Build_LeatherPiping.MI_ZT_Build_LeatherPiping",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Build_TechPolymer.MI_ZT_Build_TechPolymer",
+        "/ZeroTrace_B5204066/Mesh/SM_ZT_Battlestation_Chair_V2.SM_ZT_Battlestation_Chair_V2",
+        "/ZeroTrace_B5204066/Textures/T_ZTBattlestation_UI.T_ZTBattlestation_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "SkeletalMesh",
+            "mesh_type": "SkeletalMesh",
+            "attach_parent": "DefaultSceneRoot"
+          },
+          {
+            "component_name": "StaticMesh",
+            "mesh_type": "StaticMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SM_ZT_Battlestation_Chair_V2.SM_ZT_Battlestation_Chair_V2",
+            "attach_parent": "SkeletalMesh",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZT_AnodizedSteel",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Steel.MI_ZT_Battlestation_Steel"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZT_AcidGreenLED",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_AcidGreenLED.MI_ZT_Build_AcidGreenLED"
+              },
+              {
+                "slot": 2,
+                "slot_name": "M_ZT_TechPolymer",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_TechPolymer.MI_ZT_Build_TechPolymer"
+              },
+              {
+                "slot": 3,
+                "slot_name": "M_ZT_HydraulicChrome",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_HydraulicChrome.MI_ZT_Build_HydraulicChrome"
+              },
+              {
+                "slot": 4,
+                "slot_name": "M_ZT_BrushedTitanium",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_BrushedTitanium.MI_ZT_Build_BrushedTitanium"
+              },
+              {
+                "slot": 5,
+                "slot_name": "M_ZT_CyberCyanLED",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_CyberCyanLED.MI_ZT_Build_CyberCyanLED"
+              },
+              {
+                "slot": 6,
+                "slot_name": "M_ZT_CarbonFiber",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Carbon.MI_ZT_Battlestation_Carbon"
+              },
+              {
+                "slot": 7,
+                "slot_name": "M_ZT_TacticalLeather",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Leather.MI_ZT_Battlestation_Leather"
+              },
+              {
+                "slot": 8,
+                "slot_name": "M_ZT_LeatherPiping",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_LeatherPiping.MI_ZT_Build_LeatherPiping"
+              },
+              {
+                "slot": 9,
+                "slot_name": "M_ZT_MatrixScreen",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Screen.MI_ZT_Battlestation_Screen"
+              }
+            ]
+          },
+          {
+            "component_name": "Shadow",
+            "mesh_type": "",
+            "attach_parent": "StaticMesh"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ZT_ExecChair_7dc8fb",
+      "class": "BUILD",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Build_BrushedTitanium.MI_ZT_Build_BrushedTitanium",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Build_HydraulicChrome.MI_ZT_Build_HydraulicChrome",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Build_MatteBlack.MI_ZT_Build_MatteBlack",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Build_TechPolymer.MI_ZT_Build_TechPolymer",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_ExecChair_Leather.MI_ZT_ExecChair_Leather",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_ExecChair_Walnut.MI_ZT_ExecChair_Walnut",
+        "/ZeroTrace_B5204066/Mesh/SM_ZT_ExecChair_AAA.SM_ZT_ExecChair_AAA",
+        "/ZeroTrace_B5204066/Textures/T_ZTChair_UI.T_ZTChair_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "SkeletalMesh",
+            "mesh_type": "SkeletalMesh",
+            "attach_parent": "DefaultSceneRoot"
+          },
+          {
+            "component_name": "StaticMesh",
+            "mesh_type": "StaticMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SM_ZT_ExecChair_AAA.SM_ZT_ExecChair_AAA",
+            "attach_parent": "SkeletalMesh",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTChair_SaddleLeather",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_ExecChair_Leather.MI_ZT_ExecChair_Leather"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTChair_DarkWalnut",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_ExecChair_Walnut.MI_ZT_ExecChair_Walnut"
+              },
+              {
+                "slot": 2,
+                "slot_name": "M_ZTChair_MechBlack",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_MatteBlack.MI_ZT_Build_MatteBlack"
+              },
+              {
+                "slot": 3,
+                "slot_name": "M_ZTChair_PolishedChrome",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_HydraulicChrome.MI_ZT_Build_HydraulicChrome"
+              },
+              {
+                "slot": 4,
+                "slot_name": "M_ZTChair_CasterTire",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_TechPolymer.MI_ZT_Build_TechPolymer"
+              },
+              {
+                "slot": 5,
+                "slot_name": "M_ZTChair_WheelHub",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_BrushedTitanium.MI_ZT_Build_BrushedTitanium"
+              }
+            ]
+          },
+          {
+            "component_name": "Shadow",
+            "mesh_type": "",
+            "attach_parent": "StaticMesh"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ZT_ProWorkstationDesk_0eb21d",
+      "class": "BUILD",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Build_AcidGreenLED.MI_ZT_Build_AcidGreenLED",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Build_BrassAccent.MI_ZT_Build_BrassAccent",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Build_CyberCyanLED.MI_ZT_Build_CyberCyanLED",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Build_DarkGlass.MI_ZT_Build_DarkGlass",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Build_HydraulicChrome.MI_ZT_Build_HydraulicChrome",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Build_MatteBlack.MI_ZT_Build_MatteBlack",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Desk_DisplayRear.MI_ZT_Desk_DisplayRear",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Desk_LatticeGrille.MI_ZT_Desk_LatticeGrille",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Desk_MatrixScreen.MI_ZT_Desk_MatrixScreen",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Desk_SilverAlum.MI_ZT_Desk_SilverAlum",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Desk_TowerSide.MI_ZT_Desk_TowerSide",
+        "/ZeroTrace_B5204066/Mesh/SM_ZT_ProWorkstation_Desk_1to1.SM_ZT_ProWorkstation_Desk_1to1",
+        "/ZeroTrace_B5204066/Textures/T_ZTDesk_UI.T_ZTDesk_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "StaticMesh",
+            "mesh_type": "StaticMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SM_ZT_ProWorkstation_Desk_1to1.SM_ZT_ProWorkstation_Desk_1to1",
+            "attach_parent": "DefaultSceneRoot",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTDesk_MatteSilverTop",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Desk_SilverAlum.MI_ZT_Desk_SilverAlum"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTDesk_MatteSilverArch",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Desk_SilverAlum.MI_ZT_Desk_SilverAlum"
+              },
+              {
+                "slot": 2,
+                "slot_name": "M_ZTDesk_PolishedChrome",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_HydraulicChrome.MI_ZT_Build_HydraulicChrome"
+              },
+              {
+                "slot": 3,
+                "slot_name": "M_ZTDesk_MatrixIdleScreen",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Desk_MatrixScreen.MI_ZT_Desk_MatrixScreen"
+              },
+              {
+                "slot": 4,
+                "slot_name": "M_ZTDesk_SilverAluminum",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Desk_SilverAlum.MI_ZT_Desk_SilverAlum"
+              },
+              {
+                "slot": 5,
+                "slot_name": "M_ZTDesk_BlackGlass",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_DarkGlass.MI_ZT_Build_DarkGlass"
+              },
+              {
+                "slot": 6,
+                "slot_name": "M_ZTDesk_DisplayRearXDR",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Desk_DisplayRear.MI_ZT_Desk_DisplayRear"
+              },
+              {
+                "slot": 7,
+                "slot_name": "M_ZTDesk_LatticeTower",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Desk_LatticeGrille.MI_ZT_Desk_LatticeGrille"
+              },
+              {
+                "slot": 8,
+                "slot_name": "M_ZTDesk_TowerSideLogo",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Desk_TowerSide.MI_ZT_Desk_TowerSide"
+              },
+              {
+                "slot": 9,
+                "slot_name": "M_ZTDesk_PowerLED",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_AcidGreenLED.MI_ZT_Build_AcidGreenLED"
+              },
+              {
+                "slot": 10,
+                "slot_name": "M_ZTDesk_MatteKeycap",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_MatteBlack.MI_ZT_Build_MatteBlack"
+              },
+              {
+                "slot": 11,
+                "slot_name": "M_ZTDesk_BrushedBrass",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_BrassAccent.MI_ZT_Build_BrassAccent"
+              },
+              {
+                "slot": 12,
+                "slot_name": "M_ZTDesk_LampBulb",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_CyberCyanLED.MI_ZT_Build_CyberCyanLED"
+              }
+            ]
+          },
+          {
+            "component_name": "Shadow",
+            "mesh_type": "",
+            "attach_parent": "StaticMesh"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ZT_HoloPhoneDuo_6140c2",
+      "class": "BUILD",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Build_CrimsonLED.MI_ZT_Build_CrimsonLED",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Build_CyberCyanLED.MI_ZT_Build_CyberCyanLED",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Build_DarkGlass.MI_ZT_Build_DarkGlass",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Build_HydraulicChrome.MI_ZT_Build_HydraulicChrome",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Duo_BackGlass.MI_ZT_Duo_BackGlass",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Duo_HoloBeam.MI_ZT_Duo_HoloBeam",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Duo_HoloLeft.MI_ZT_Duo_HoloLeft",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Duo_HoloMain.MI_ZT_Duo_HoloMain",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Duo_HoloRight.MI_ZT_Duo_HoloRight",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Duo_RearLogo.MI_ZT_Duo_RearLogo",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Duo_ScreenL.MI_ZT_Duo_ScreenL",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Duo_ScreenR.MI_ZT_Duo_ScreenR",
+        "/ZeroTrace_B5204066/Materials/MI_ZT_Duo_Titanium.MI_ZT_Duo_Titanium",
+        "/ZeroTrace_B5204066/Mesh/SM_ZT_HoloPhone_Duo_1to1.SM_ZT_HoloPhone_Duo_1to1",
+        "/ZeroTrace_B5204066/Textures/T_ZTDuo_UI.T_ZTDuo_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "StaticMesh",
+            "mesh_type": "StaticMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SM_ZT_HoloPhone_Duo_1to1.SM_ZT_HoloPhone_Duo_1to1",
+            "attach_parent": "DefaultSceneRoot",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTDuo_Titanium",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Duo_Titanium.MI_ZT_Duo_Titanium"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTDuo_TitaniumTrim",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_HydraulicChrome.MI_ZT_Build_HydraulicChrome"
+              },
+              {
+                "slot": 2,
+                "slot_name": "M_ZTDuo_CyanEmitter",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_CyberCyanLED.MI_ZT_Build_CyberCyanLED"
+              },
+              {
+                "slot": 3,
+                "slot_name": "M_ZTDuo_BackGlass",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Duo_BackGlass.MI_ZT_Duo_BackGlass"
+              },
+              {
+                "slot": 4,
+                "slot_name": "M_ZTDuo_FrontGlass",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_DarkGlass.MI_ZT_Build_DarkGlass"
+              },
+              {
+                "slot": 5,
+                "slot_name": "M_ZTDuo_ScreenLeft",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Duo_ScreenL.MI_ZT_Duo_ScreenL"
+              },
+              {
+                "slot": 6,
+                "slot_name": "M_ZTDuo_MagentaAccent",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_CrimsonLED.MI_ZT_Build_CrimsonLED"
+              },
+              {
+                "slot": 7,
+                "slot_name": "M_ZTDuo_SapphireOptic",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_DarkGlass.MI_ZT_Build_DarkGlass"
+              },
+              {
+                "slot": 8,
+                "slot_name": "M_ZTDuo_FlashLED",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Build_CyberCyanLED.MI_ZT_Build_CyberCyanLED"
+              },
+              {
+                "slot": 9,
+                "slot_name": "M_ZTDuo_RearGlitchLogo",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Duo_RearLogo.MI_ZT_Duo_RearLogo"
+              },
+              {
+                "slot": 10,
+                "slot_name": "M_ZTDuo_ScreenRight",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Duo_ScreenR.MI_ZT_Duo_ScreenR"
+              },
+              {
+                "slot": 11,
+                "slot_name": "M_ZTDuo_HoloBeam",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Duo_HoloBeam.MI_ZT_Duo_HoloBeam"
+              },
+              {
+                "slot": 12,
+                "slot_name": "M_ZTDuo_HoloMain",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Duo_HoloMain.MI_ZT_Duo_HoloMain"
+              },
+              {
+                "slot": 13,
+                "slot_name": "M_ZTDuo_HoloLeft",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Duo_HoloLeft.MI_ZT_Duo_HoloLeft"
+              },
+              {
+                "slot": 14,
+                "slot_name": "M_ZTDuo_HoloRight",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_Duo_HoloRight.MI_ZT_Duo_HoloRight"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ZT_GearE_EdgerunnerJacket_0c5818",
+      "class": "Jacket",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SK_ZT_GearE_EdgerunnerJacket_Ultra.SK_ZT_GearE_EdgerunnerJacket_Ultra",
+        "/ZeroTrace_B5204066/Textures/T_ZT_GearE_EdgerunnerJacket_UI.T_ZT_GearE_EdgerunnerJacket_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "Mesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_GearE_EdgerunnerJacket_Ultra.SK_ZT_GearE_EdgerunnerJacket_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTEdgeU_YellowShell",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_EdgeU_YellowShell.MI_ZT_EdgeU_YellowShell"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTEdgeU_ReflectiveQuilt",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_EdgeU_ReflectiveQuilt.MI_ZT_EdgeU_ReflectiveQuilt"
+              },
+              {
+                "slot": 2,
+                "slot_name": "M_ZTEdgeU_Lining",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_EdgeU_Lining.MI_ZT_EdgeU_Lining"
+              },
+              {
+                "slot": 3,
+                "slot_name": "M_ZTEdgeU_SilverFacing",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_SilverHardware.MI_ZT_CAZ_SilverHardware"
+              },
+              {
+                "slot": 4,
+                "slot_name": "M_ZTEdgeU_CollarRim",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_SilverHardware.MI_ZT_CAZ_SilverHardware"
+              },
+              {
+                "slot": 5,
+                "slot_name": "M_ZTEdgeU_BlackRubber",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_RubberSole.MI_ZT_CAZ_RubberSole"
+              },
+              {
+                "slot": 6,
+                "slot_name": "M_ZTEdgeU_GunmetalClip",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_DarkHardware.MI_ZT_CAZ_DarkHardware"
+              },
+              {
+                "slot": 7,
+                "slot_name": "M_ZTEdgeU_CollarBack",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_EdgeU_CollarBack.MI_ZT_EdgeU_CollarBack"
+              },
+              {
+                "slot": 8,
+                "slot_name": "M_ZTEdgeU_CollarPad",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_EdgeU_CollarPad.MI_ZT_EdgeU_CollarPad"
+              },
+              {
+                "slot": 9,
+                "slot_name": "M_ZTEdgeU_Seam",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_DarkHardware.MI_ZT_CAZ_DarkHardware"
+              },
+              {
+                "slot": 10,
+                "slot_name": "M_ZTEdgeU_CollarHolo",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_EdgeU_CollarHolo.MI_ZT_EdgeU_CollarHolo"
+              },
+              {
+                "slot": 11,
+                "slot_name": "M_ZTEdgeU_WhiteRib",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_EdgeU_WhiteRib.MI_ZT_EdgeU_WhiteRib"
+              },
+              {
+                "slot": 12,
+                "slot_name": "M_ZTEdgeU_SpecLabel",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_EdgeU_SpecLabel.MI_ZT_EdgeU_SpecLabel"
+              },
+              {
+                "slot": 13,
+                "slot_name": "M_ZTEdgeU_Emblem",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_AcidGreenGlow.MI_ZT_CAZ_AcidGreenGlow"
+              },
+              {
+                "slot": 14,
+                "slot_name": "M_ZTEdgeU_LimeWebbing",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_EdgeU_LimeWebbing.MI_ZT_EdgeU_LimeWebbing"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This workspace does not support per-field validation, so only table pair consistency was checked.",
+          "next_recommended_action": "If the table pairs are fine, you can go ahead and save or package.",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "ZT_GearE_TechUndershirt_de97bd",
+      "class": "Top",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SK_ZT_GearE_TechUndershirt_Ultra.SK_ZT_GearE_TechUndershirt_Ultra",
+        "/ZeroTrace_B5204066/Textures/T_ZT_GearE_TechUndershirt_UI.T_ZT_GearE_TechUndershirt_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "Mesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_GearE_TechUndershirt_Ultra.SK_ZT_GearE_TechUndershirt_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTEdgeU_TechTee",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_EdgeU_TechTee.MI_ZT_EdgeU_TechTee"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTEdgeU_Lining",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_EdgeU_Lining.MI_ZT_EdgeU_Lining"
+              }
+            ]
+          },
+          {
+            "component_name": "OverlapPreviewMesh",
+            "mesh_type": "SkeletalMesh"
+          },
+          {
+            "component_name": "DeformedMesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_GearE_TechUndershirt_Ultra.SK_ZT_GearE_TechUndershirt_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTEdgeU_TechTee",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_EdgeU_TechTee.MI_ZT_EdgeU_TechTee"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTEdgeU_Lining",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_EdgeU_Lining.MI_ZT_EdgeU_Lining"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This workspace does not support per-field validation, so only table pair consistency was checked.",
+          "next_recommended_action": "If the table pairs are fine, you can go ahead and save or package.",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "ZT_Acc_CyberHUDVisor_97af2f",
+      "class": "AttachedAccessory",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_CyberHUDVisor_Ultra_1to1.SM_ZT_Acc_CyberHUDVisor_Ultra_1to1",
+        "/ZeroTrace_B5204066/Textures/T_ZT_Acc_CyberHUDVisor_UI.T_ZT_Acc_CyberHUDVisor_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "SocketByMeshMap[Glasses]",
+            "mesh_type": "StaticMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_CyberHUDVisor_Ultra_1to1.SM_ZT_Acc_CyberHUDVisor_Ultra_1to1",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTEdgeU_VisorHUD",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_CyberHUDLens.MI_ZT_CAZ_CyberHUDLens"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTEdgeU_VisorTitanium",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_DarkHardware.MI_ZT_CAZ_DarkHardware"
+              },
+              {
+                "slot": 2,
+                "slot_name": "M_ZTEdgeU_VisorOptic",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_MirrorVisor.MI_ZT_CAZ_MirrorVisor"
+              },
+              {
+                "slot": 3,
+                "slot_name": "M_ZTEdgeU_VisorLED",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_HotPinkGlow.MI_ZT_CAZ_HotPinkGlow"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This CAZ Attached Accessory is set up correctly.",
+          "next_recommended_action": "Go ahead and save or package.",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "ZT_OutfitA_TrenchCoat_9fa73f",
+      "class": "Jacket",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitA_TrenchCoat_Ultra.SK_ZT_OutfitA_TrenchCoat_Ultra",
+        "/ZeroTrace_B5204066/Textures/T_ZT_OutfitA_TrenchCoat_UI.T_ZT_OutfitA_TrenchCoat_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "Mesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitA_TrenchCoat_Ultra.SK_ZT_OutfitA_TrenchCoat_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTPhantU_MatteWool",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_PhantU_MatteWool.MI_ZT_PhantU_MatteWool"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTPhantU_Leather",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_PhantU_Leather.MI_ZT_PhantU_Leather"
+              },
+              {
+                "slot": 2,
+                "slot_name": "M_ZTPhantU_Gunmetal",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_DarkHardware.MI_ZT_CAZ_DarkHardware"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This workspace does not support per-field validation, so only table pair consistency was checked.",
+          "next_recommended_action": "If the table pairs are fine, you can go ahead and save or package.",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "ZT_OutfitA_MockNeck_9f993f",
+      "class": "Top",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitA_MockNeck_Ultra.SK_ZT_OutfitA_MockNeck_Ultra",
+        "/ZeroTrace_B5204066/Textures/T_ZT_OutfitA_MockNeck_UI.T_ZT_OutfitA_MockNeck_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "Mesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitA_MockNeck_Ultra.SK_ZT_OutfitA_MockNeck_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTPhantU_MockNeck",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_PhantU_MockNeck.MI_ZT_PhantU_MockNeck"
+              }
+            ]
+          },
+          {
+            "component_name": "OverlapPreviewMesh",
+            "mesh_type": "SkeletalMesh"
+          },
+          {
+            "component_name": "DeformedMesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitA_MockNeck_Ultra.SK_ZT_OutfitA_MockNeck_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTPhantU_MockNeck",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_PhantU_MockNeck.MI_ZT_PhantU_MockNeck"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This workspace does not support per-field validation, so only table pair consistency was checked.",
+          "next_recommended_action": "If the table pairs are fine, you can go ahead and save or package.",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "ZT_OutfitA_Trousers_85c50c",
+      "class": "Bottom",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitA_Trousers_Ultra.SK_ZT_OutfitA_Trousers_Ultra",
+        "/ZeroTrace_B5204066/Textures/T_ZT_OutfitA_Trousers_UI.T_ZT_OutfitA_Trousers_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "Mesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitA_Trousers_Ultra.SK_ZT_OutfitA_Trousers_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTPhantU_Trouser",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_PhantU_Trouser.MI_ZT_PhantU_Trouser"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTPhantU_Leather",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_PhantU_Leather.MI_ZT_PhantU_Leather"
+              },
+              {
+                "slot": 2,
+                "slot_name": "M_ZTPhantU_Chrome",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_SilverHardware.MI_ZT_CAZ_SilverHardware"
+              }
+            ]
+          },
+          {
+            "component_name": "OverlapPreviewMesh",
+            "mesh_type": "SkeletalMesh"
+          },
+          {
+            "component_name": "DeformedMesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitA_Trousers_Ultra.SK_ZT_OutfitA_Trousers_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTPhantU_Trouser",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_PhantU_Trouser.MI_ZT_PhantU_Trouser"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTPhantU_Leather",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_PhantU_Leather.MI_ZT_PhantU_Leather"
+              },
+              {
+                "slot": 2,
+                "slot_name": "M_ZTPhantU_Chrome",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_SilverHardware.MI_ZT_CAZ_SilverHardware"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This workspace does not support per-field validation, so only table pair consistency was checked.",
+          "next_recommended_action": "If the table pairs are fine, you can go ahead and save or package.",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "ZT_OutfitA_CombatBoots_7a0af4",
+      "class": "Shoes",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitA_CombatBoots_Ultra.SK_ZT_OutfitA_CombatBoots_Ultra",
+        "/ZeroTrace_B5204066/Textures/T_ZT_OutfitA_CombatBoots_UI.T_ZT_OutfitA_CombatBoots_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "Mesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitA_CombatBoots_Ultra.SK_ZT_OutfitA_CombatBoots_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTPhantU_Leather",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_PhantU_Leather.MI_ZT_PhantU_Leather"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTPhantU_BootSole",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_RubberSole.MI_ZT_CAZ_RubberSole"
+              },
+              {
+                "slot": 2,
+                "slot_name": "M_ZTPhantU_Chrome",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_SilverHardware.MI_ZT_CAZ_SilverHardware"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This workspace does not support per-field validation, so only table pair consistency was checked.",
+          "next_recommended_action": "If the table pairs are fine, you can go ahead and save or package.",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "ZT_Acc_MicroShades_6184c3",
+      "class": "AttachedAccessory",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_MicroShades_Ultra_1to1.SM_ZT_Acc_MicroShades_Ultra_1to1",
+        "/ZeroTrace_B5204066/Textures/T_ZT_Acc_MicroShades_UI.T_ZT_Acc_MicroShades_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "SocketByMeshMap[Glasses]",
+            "mesh_type": "StaticMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_MicroShades_Ultra_1to1.SM_ZT_Acc_MicroShades_Ultra_1to1",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTPhantU_ShadeLens",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_MirrorVisor.MI_ZT_CAZ_MirrorVisor"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTPhantU_Chrome",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_SilverHardware.MI_ZT_CAZ_SilverHardware"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This CAZ Attached Accessory is set up correctly.",
+          "next_recommended_action": "Go ahead and save or package.",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "ZT_OutfitB_StealthHoodie_e115c2",
+      "class": "Jacket",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_StealthHoodie_Ultra.SK_ZT_OutfitB_StealthHoodie_Ultra",
+        "/ZeroTrace_B5204066/Textures/T_ZT_OutfitB_StealthHoodie_UI.T_ZT_OutfitB_StealthHoodie_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "Mesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_StealthHoodie_Ultra.SK_ZT_OutfitB_StealthHoodie_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTGhostU_Fleece",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_GhostU_Fleece.MI_ZT_GhostU_Fleece"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTGhostU_FleeceRib",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_GhostU_FleeceRib.MI_ZT_GhostU_FleeceRib"
+              },
+              {
+                "slot": 2,
+                "slot_name": "M_ZTGhostU_Hardware",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_DarkHardware.MI_ZT_CAZ_DarkHardware"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This workspace does not support per-field validation, so only table pair consistency was checked.",
+          "next_recommended_action": "If the table pairs are fine, you can go ahead and save or package.",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "ZT_OutfitB_CrewTee_bad576",
+      "class": "Top",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_CrewTee_Ultra.SK_ZT_OutfitB_CrewTee_Ultra",
+        "/ZeroTrace_B5204066/Textures/T_ZT_OutfitB_CrewTee_UI.T_ZT_OutfitB_CrewTee_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "Mesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_CrewTee_Ultra.SK_ZT_OutfitB_CrewTee_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTGhostU_CrewTee",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_GhostU_CrewTee.MI_ZT_GhostU_CrewTee"
+              }
+            ]
+          },
+          {
+            "component_name": "OverlapPreviewMesh",
+            "mesh_type": "SkeletalMesh"
+          },
+          {
+            "component_name": "DeformedMesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_CrewTee_Ultra.SK_ZT_OutfitB_CrewTee_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTGhostU_CrewTee",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_GhostU_CrewTee.MI_ZT_GhostU_CrewTee"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This workspace does not support per-field validation, so only table pair consistency was checked.",
+          "next_recommended_action": "If the table pairs are fine, you can go ahead and save or package.",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "ZT_OutfitB_SlimJeans_99ad33",
+      "class": "Bottom",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_SlimJeans_Ultra.SK_ZT_OutfitB_SlimJeans_Ultra",
+        "/ZeroTrace_B5204066/Textures/T_ZT_OutfitB_SlimJeans_UI.T_ZT_OutfitB_SlimJeans_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "Mesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_SlimJeans_Ultra.SK_ZT_OutfitB_SlimJeans_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTGhostU_Denim",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_GhostU_Denim.MI_ZT_GhostU_Denim"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTGhostU_BallisticNylon",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_GhostU_BallisticNylon.MI_ZT_GhostU_BallisticNylon"
+              }
+            ]
+          },
+          {
+            "component_name": "OverlapPreviewMesh",
+            "mesh_type": "SkeletalMesh"
+          },
+          {
+            "component_name": "DeformedMesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_SlimJeans_Ultra.SK_ZT_OutfitB_SlimJeans_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTGhostU_Denim",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_GhostU_Denim.MI_ZT_GhostU_Denim"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTGhostU_BallisticNylon",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_GhostU_BallisticNylon.MI_ZT_GhostU_BallisticNylon"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This workspace does not support per-field validation, so only table pair consistency was checked.",
+          "next_recommended_action": "If the table pairs are fine, you can go ahead and save or package.",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "ZT_OutfitB_CanvasSneakers_9fbf3f",
+      "class": "Shoes",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_CanvasSneakers_Ultra.SK_ZT_OutfitB_CanvasSneakers_Ultra",
+        "/ZeroTrace_B5204066/Textures/T_ZT_OutfitB_CanvasSneakers_UI.T_ZT_OutfitB_CanvasSneakers_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "Mesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_CanvasSneakers_Ultra.SK_ZT_OutfitB_CanvasSneakers_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTGhostU_Canvas",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_GhostU_Canvas.MI_ZT_GhostU_Canvas"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTGhostU_WhiteRubber",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_WhiteSole.MI_ZT_CAZ_WhiteSole"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This workspace does not support per-field validation, so only table pair consistency was checked.",
+          "next_recommended_action": "If the table pairs are fine, you can go ahead and save or package.",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "ZT_OutfitB_TechBackpack_7920f2",
+      "class": "SkinnedAccessory",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_TechBackpack_Ultra.SK_ZT_OutfitB_TechBackpack_Ultra",
+        "/ZeroTrace_B5204066/Textures/T_ZT_OutfitB_TechBackpack_UI.T_ZT_OutfitB_TechBackpack_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "Mesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_TechBackpack_Ultra.SK_ZT_OutfitB_TechBackpack_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTGhostU_BallisticNylon",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_GhostU_BallisticNylon.MI_ZT_GhostU_BallisticNylon"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTGhostU_Hardware",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_DarkHardware.MI_ZT_CAZ_DarkHardware"
+              }
+            ]
+          },
+          {
+            "component_name": "DeformedMesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitB_TechBackpack_Ultra.SK_ZT_OutfitB_TechBackpack_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTGhostU_BallisticNylon",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_GhostU_BallisticNylon.MI_ZT_GhostU_BallisticNylon"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTGhostU_Hardware",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_DarkHardware.MI_ZT_CAZ_DarkHardware"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ZT_OutfitC_SilverWindbreaker_6176c3",
+      "class": "Jacket",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_SilverWindbreaker_Ultra.SK_ZT_OutfitC_SilverWindbreaker_Ultra",
+        "/ZeroTrace_B5204066/Textures/T_ZT_OutfitC_SilverWindbreaker_UI.T_ZT_OutfitC_SilverWindbreaker_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "Mesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_SilverWindbreaker_Ultra.SK_ZT_OutfitC_SilverWindbreaker_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTAcidU_SilverNylon",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_AcidU_SilverNylon.MI_ZT_AcidU_SilverNylon"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTAcidU_BlackRib",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_AcidU_BlackRib.MI_ZT_AcidU_BlackRib"
+              },
+              {
+                "slot": 2,
+                "slot_name": "M_ZTAcidU_Hardware",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_SilverHardware.MI_ZT_CAZ_SilverHardware"
+              },
+              {
+                "slot": 3,
+                "slot_name": "M_ZTAcidU_NeonPipe",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_AcidGreenGlow.MI_ZT_CAZ_AcidGreenGlow"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This workspace does not support per-field validation, so only table pair consistency was checked.",
+          "next_recommended_action": "If the table pairs are fine, you can go ahead and save or package.",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "ZT_OutfitC_NeonMeshTop_b8af71",
+      "class": "Top",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_NeonMeshTop_Ultra.SK_ZT_OutfitC_NeonMeshTop_Ultra",
+        "/ZeroTrace_B5204066/Textures/T_ZT_OutfitC_NeonMeshTop_UI.T_ZT_OutfitC_NeonMeshTop_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "Mesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_NeonMeshTop_Ultra.SK_ZT_OutfitC_NeonMeshTop_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTAcidU_NeonMesh",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_AcidU_NeonMesh.MI_ZT_AcidU_NeonMesh"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTAcidU_BlackRib",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_AcidU_BlackRib.MI_ZT_AcidU_BlackRib"
+              }
+            ]
+          },
+          {
+            "component_name": "OverlapPreviewMesh",
+            "mesh_type": "SkeletalMesh"
+          },
+          {
+            "component_name": "DeformedMesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_NeonMeshTop_Ultra.SK_ZT_OutfitC_NeonMeshTop_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTAcidU_NeonMesh",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_AcidU_NeonMesh.MI_ZT_AcidU_NeonMesh"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTAcidU_BlackRib",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_AcidU_BlackRib.MI_ZT_AcidU_BlackRib"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This workspace does not support per-field validation, so only table pair consistency was checked.",
+          "next_recommended_action": "If the table pairs are fine, you can go ahead and save or package.",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "ZT_OutfitC_CargoPants_d209a4",
+      "class": "Bottom",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_CargoPants_Ultra.SK_ZT_OutfitC_CargoPants_Ultra",
+        "/ZeroTrace_B5204066/Textures/T_ZT_OutfitC_CargoPants_UI.T_ZT_OutfitC_CargoPants_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "Mesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_CargoPants_Ultra.SK_ZT_OutfitC_CargoPants_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTAcidU_CargoTwill",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_AcidU_CargoTwill.MI_ZT_AcidU_CargoTwill"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTAcidU_BlackRib",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_AcidU_BlackRib.MI_ZT_AcidU_BlackRib"
+              },
+              {
+                "slot": 2,
+                "slot_name": "M_ZTAcidU_Hardware",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_SilverHardware.MI_ZT_CAZ_SilverHardware"
+              },
+              {
+                "slot": 3,
+                "slot_name": "M_ZTAcidU_NeonPipe",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_AcidGreenGlow.MI_ZT_CAZ_AcidGreenGlow"
+              },
+              {
+                "slot": 4,
+                "slot_name": "M_ZTAcidU_NeonStrap",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_AcidU_NeonStrap.MI_ZT_AcidU_NeonStrap"
+              }
+            ]
+          },
+          {
+            "component_name": "OverlapPreviewMesh",
+            "mesh_type": "SkeletalMesh"
+          },
+          {
+            "component_name": "DeformedMesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_CargoPants_Ultra.SK_ZT_OutfitC_CargoPants_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTAcidU_CargoTwill",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_AcidU_CargoTwill.MI_ZT_AcidU_CargoTwill"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTAcidU_BlackRib",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_AcidU_BlackRib.MI_ZT_AcidU_BlackRib"
+              },
+              {
+                "slot": 2,
+                "slot_name": "M_ZTAcidU_Hardware",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_SilverHardware.MI_ZT_CAZ_SilverHardware"
+              },
+              {
+                "slot": 3,
+                "slot_name": "M_ZTAcidU_NeonPipe",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_AcidGreenGlow.MI_ZT_CAZ_AcidGreenGlow"
+              },
+              {
+                "slot": 4,
+                "slot_name": "M_ZTAcidU_NeonStrap",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_AcidU_NeonStrap.MI_ZT_AcidU_NeonStrap"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This workspace does not support per-field validation, so only table pair consistency was checked.",
+          "next_recommended_action": "If the table pairs are fine, you can go ahead and save or package.",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "ZT_OutfitC_FingerlessGloves_282050",
+      "class": "SkinnedAccessory",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_FingerlessGloves_Ultra.SK_ZT_OutfitC_FingerlessGloves_Ultra",
+        "/ZeroTrace_B5204066/Textures/T_ZT_OutfitC_FingerlessGloves_UI.T_ZT_OutfitC_FingerlessGloves_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "Mesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_FingerlessGloves_Ultra.SK_ZT_OutfitC_FingerlessGloves_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTAcidU_GloveLeather",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_AcidU_GloveLeather.MI_ZT_AcidU_GloveLeather"
+              }
+            ]
+          },
+          {
+            "component_name": "DeformedMesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_FingerlessGloves_Ultra.SK_ZT_OutfitC_FingerlessGloves_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTAcidU_GloveLeather",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_AcidU_GloveLeather.MI_ZT_AcidU_GloveLeather"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ZT_OutfitC_PlatformSneakers_424e84",
+      "class": "Shoes",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_PlatformSneakers_Ultra.SK_ZT_OutfitC_PlatformSneakers_Ultra",
+        "/ZeroTrace_B5204066/Textures/T_ZT_OutfitC_PlatformSneakers_UI.T_ZT_OutfitC_PlatformSneakers_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "Mesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitC_PlatformSneakers_Ultra.SK_ZT_OutfitC_PlatformSneakers_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTAcidU_BlackRib",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_AcidU_BlackRib.MI_ZT_AcidU_BlackRib"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTAcidU_PlatformSole",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_WhiteSole.MI_ZT_CAZ_WhiteSole"
+              },
+              {
+                "slot": 2,
+                "slot_name": "M_ZTAcidU_NeonPipe",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_AcidGreenGlow.MI_ZT_CAZ_AcidGreenGlow"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This workspace does not support per-field validation, so only table pair consistency was checked.",
+          "next_recommended_action": "If the table pairs are fine, you can go ahead and save or package.",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "ZT_Acc_WrapVisor90s_15c22b",
+      "class": "AttachedAccessory",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_WrapVisor90s_Ultra_1to1.SM_ZT_Acc_WrapVisor90s_Ultra_1to1",
+        "/ZeroTrace_B5204066/Textures/T_ZT_Acc_WrapVisor90s_UI.T_ZT_Acc_WrapVisor90s_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "SocketByMeshMap[Glasses]",
+            "mesh_type": "StaticMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_WrapVisor90s_Ultra_1to1.SM_ZT_Acc_WrapVisor90s_Ultra_1to1",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTAcidU_VisorIridescent",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_IridescentVisor.MI_ZT_CAZ_IridescentVisor"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTAcidU_VisorPolymer",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_DarkHardware.MI_ZT_CAZ_DarkHardware"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This CAZ Attached Accessory is set up correctly.",
+          "next_recommended_action": "Go ahead and save or package.",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "ZT_OutfitD_UtilityCoat_4f4e9e",
+      "class": "Jacket",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_UtilityCoat_Ultra.SK_ZT_OutfitD_UtilityCoat_Ultra",
+        "/ZeroTrace_B5204066/Textures/T_ZT_OutfitD_UtilityCoat_UI.T_ZT_OutfitD_UtilityCoat_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "Mesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_UtilityCoat_Ultra.SK_ZT_OutfitD_UtilityCoat_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTOpU_SlateCanvas",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_OpU_SlateCanvas.MI_ZT_OpU_SlateCanvas"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTOpU_DarkLeather",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_OpU_DarkLeather.MI_ZT_OpU_DarkLeather"
+              },
+              {
+                "slot": 2,
+                "slot_name": "M_ZTOpU_Gunmetal",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_DarkHardware.MI_ZT_CAZ_DarkHardware"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This workspace does not support per-field validation, so only table pair consistency was checked.",
+          "next_recommended_action": "If the table pairs are fine, you can go ahead and save or package.",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "ZT_OutfitD_InnerTop_c1e384",
+      "class": "Top",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_InnerTop_Ultra.SK_ZT_OutfitD_InnerTop_Ultra",
+        "/ZeroTrace_B5204066/Textures/T_ZT_OutfitD_InnerTop_UI.T_ZT_OutfitD_InnerTop_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "Mesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_InnerTop_Ultra.SK_ZT_OutfitD_InnerTop_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTOpU_InnerTop",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_DarkMesh.MI_ZT_CAZ_DarkMesh"
+              }
+            ]
+          },
+          {
+            "component_name": "OverlapPreviewMesh",
+            "mesh_type": "SkeletalMesh"
+          },
+          {
+            "component_name": "DeformedMesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_InnerTop_Ultra.SK_ZT_OutfitD_InnerTop_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTOpU_InnerTop",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_DarkMesh.MI_ZT_CAZ_DarkMesh"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This workspace does not support per-field validation, so only table pair consistency was checked.",
+          "next_recommended_action": "If the table pairs are fine, you can go ahead and save or package.",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "ZT_OutfitD_SlimCargos_895113",
+      "class": "Bottom",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_SlimCargos_Ultra.SK_ZT_OutfitD_SlimCargos_Ultra",
+        "/ZeroTrace_B5204066/Textures/T_ZT_OutfitD_SlimCargos_UI.T_ZT_OutfitD_SlimCargos_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "Mesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_SlimCargos_Ultra.SK_ZT_OutfitD_SlimCargos_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTOpU_SlimCargo",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_OpU_SlimCargo.MI_ZT_OpU_SlimCargo"
+              }
+            ]
+          },
+          {
+            "component_name": "OverlapPreviewMesh",
+            "mesh_type": "SkeletalMesh"
+          },
+          {
+            "component_name": "DeformedMesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_SlimCargos_Ultra.SK_ZT_OutfitD_SlimCargos_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTOpU_SlimCargo",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_OpU_SlimCargo.MI_ZT_OpU_SlimCargo"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This workspace does not support per-field validation, so only table pair consistency was checked.",
+          "next_recommended_action": "If the table pairs are fine, you can go ahead and save or package.",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "ZT_OutfitD_RuggedBoots_1ea23d",
+      "class": "Shoes",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_RuggedBoots_Ultra.SK_ZT_OutfitD_RuggedBoots_Ultra",
+        "/ZeroTrace_B5204066/Textures/T_ZT_OutfitD_RuggedBoots_UI.T_ZT_OutfitD_RuggedBoots_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "Mesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_RuggedBoots_Ultra.SK_ZT_OutfitD_RuggedBoots_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTOpU_DarkLeather",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_OpU_DarkLeather.MI_ZT_OpU_DarkLeather"
+              },
+              {
+                "slot": 1,
+                "slot_name": "M_ZTOpU_BootSole",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_RubberSole.MI_ZT_CAZ_RubberSole"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This workspace does not support per-field validation, so only table pair consistency was checked.",
+          "next_recommended_action": "If the table pairs are fine, you can go ahead and save or package.",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "ZT_OutfitD_SkullGaiter_4ab495",
+      "class": "SkinnedAccessory",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_SkullGaiter_Ultra.SK_ZT_OutfitD_SkullGaiter_Ultra",
+        "/ZeroTrace_B5204066/Textures/T_ZT_OutfitD_SkullGaiter_UI.T_ZT_OutfitD_SkullGaiter_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "Mesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_SkullGaiter_Ultra.SK_ZT_OutfitD_SkullGaiter_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTOpU_SkullGaiter",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_OpU_SkullGaiter.MI_ZT_OpU_SkullGaiter"
+              }
+            ]
+          },
+          {
+            "component_name": "DeformedMesh",
+            "mesh_type": "SkeletalMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SK_ZT_OutfitD_SkullGaiter_Ultra.SK_ZT_OutfitD_SkullGaiter_Ultra",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTOpU_SkullGaiter",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_OpU_SkullGaiter.MI_ZT_OpU_SkullGaiter"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ZT_Acc_BlackCap_75cceb",
+      "class": "AttachedAccessory",
+      "missing_source": [],
+      "missing_manifest": [],
+      "mesh_name_not_in_utoc_heuristic": [],
+      "refs": [
+        "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_BlackCap_Ultra_1to1.SM_ZT_Acc_BlackCap_Ultra_1to1",
+        "/ZeroTrace_B5204066/Textures/T_ZT_Acc_BlackCap_UI.T_ZT_Acc_BlackCap_UI"
+      ],
+      "live_meshes": {
+        "isError": false,
+        "value": [
+          {
+            "component_name": "SocketByMeshMap[Head]",
+            "mesh_type": "StaticMesh",
+            "mesh_path": "/ZeroTrace_B5204066/Mesh/SM_ZT_Acc_BlackCap_Ultra_1to1.SM_ZT_Acc_BlackCap_Ultra_1to1",
+            "material_slots": [
+              {
+                "slot": 0,
+                "slot_name": "M_ZTOpU_BlackCap",
+                "material": "/ZeroTrace_B5204066/Materials/MI_ZT_CAZ_MatteBlackCap.MI_ZT_CAZ_MatteBlackCap"
+              }
+            ]
+          }
+        ]
+      },
+      "validation": {
+        "isError": false,
+        "value": {
+          "ready_to_save": true,
+          "ready_to_package": true,
+          "error_count": 0,
+          "warning_count": 0,
+          "summary": "This CAZ Attached Accessory is set up correctly.",
+          "next_recommended_action": "Go ahead and save or package.",
+          "issues": []
+        }
+      }
+    }
+  ],
+  "patches": [
+    {
+      "name": "AttachedAccessory_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "AttachedAccessoryMesh_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "Buff_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "Condition_Interaction_Talk_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "CoopTalk_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "Crime_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "GarmentBottom_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "GarmentBottomMesh_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "GarmentJacket_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "GarmentJacketMesh_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "GarmentShoes_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "GarmentShoesMesh_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "GarmentTop_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "GarmentTopMesh_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "Interaction_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "InteractionBag_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "InteractionBag_Talk_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "InteractionBag_Vehicle_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "Object_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "ObjectBP_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "ObjectSelectionSet_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "Script_Buff_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "Script_Crime_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "SkinnedAccessory_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "SkinnedAccessoryMesh_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "SNSEventFeed_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "SNSHashTag_patch.autosave.json",
+      "installed_identical": true
+    },
+    {
+      "name": "TalkSelection_patch.autosave.json",
+      "installed_identical": true
+    }
+  ],
+  "issues": [],
+  "package_files": [
+    {
+      "name": "ZeroTrace_B5204066inZOIModKit-Windows.pak",
+      "bytes": 26907,
+      "modified": "2026-12-05T22:01:14"
+    },
+    {
+      "name": "ZeroTrace_B5204066inZOIModKit-Windows.ucas",
+      "bytes": 109987424,
+      "modified": "2026-12-05T22:01:14"
+    },
+    {
+      "name": "ZeroTrace_B5204066inZOIModKit-Windows.utoc",
+      "bytes": 143103,
+      "modified": "2026-12-05T22:01:14"
+    }
+  ],
+  "newest_source_asset": {
+    "path": "Content/Mesh/SK_ZT_OutfitD_UtilityCoat_Ultra.uasset",
+    "modified": "2026-12-04T00:07:57.701563"
+  },
+  "package_timestamps_consistent": true,
+  "package_newer_than_source": true,
+  "patch_refs_missing_manifest": [],
+  "installed_bound_scripts_present": {
+    "B1/Zoi/ZeroTraceToast.lua": true,
+    "B2/Zoi/ZeroTraceRemote.lua": true
+  }
+}
