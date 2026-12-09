@@ -1,9 +1,0 @@
-{
-	"TableId": "ST_SNSHashTag_B5204066",
-	"Entries":
-	{
-		"mod_SNSHashTag_ZT_Exposed_DisplayTextId": "#Exposed",
-		"mod_SNSHashTag_ZT_Leaked_DisplayTextId": "#Leaked",
-		"mod_SNSHashTag_ZT_Legend_DisplayTextId": "#Legend"
-	}
-}

@@ -498,9 +498,13 @@ Older steps (kept for reference):
     - Placed both `ZT_BattlestationChair_333466` and `ZT_ProWorkstationDesk_0eb21d` cleanly in Build Mode (`Dowon Villa`, 1:1 scale, valid pricing & placement).
     - **Important Multi-Mod Note Observed:** When other script mods (`VelvetZoi`, `AutoModConflictManager`) register `B1/B2 Zoi:*` bindings after `ZeroTrace`, the engine routes `Zoi:*` messages only to the last-registered binding. Keeping ZeroTrace enabled without conflicting `Zoi:*` mods (or loading ZeroTrace last) ensures `ZeroTraceToast` and `ZeroTraceRemote` receive all `send_to_sim`/`send_to_client` messages.
 
-### >>> RESUME HERE (Next Session): Final Visual Polish & CurseForge Submission <<<
-- **Freshly packaged & synced:** `H:\Documents\inZOI\Mods\Local\ZeroTrace_B5204066.zip` + `ZeroTrace/mod/`.
-- **Remaining before CurseForge upload (contest deadline 2026-12-13 23:59 UTC):**
-  1. Remove "Watch Dogs style" wording in `Meta/mod_manifest.json` description (third-party name) and update `curseforge/description.md` with the new Step 4 features (Idol Stage Sabotage, Any-Student School Grades, Parked Car phone fallback, Cyberpunk Ping trace lines, Disguise & Police Evade).
-  2. Test HackerManye phone app live in-game with `VelvetZoi`/`AutoModConflictManager` temporarily disabled (or ZeroTrace loaded last) to confirm `zt_app` round-trip toasts in `inzoi_lua.log`, and capture an indoor screenshot of the Battlestation Chair + Pro Workstation Desk Matrix screens inside `Dowon Villa`.
-  3. Final CurseForge upload & publish (user's call).
+### >>> RESUME HERE (2026-12-09): Ready for CurseForge Creation & Publish <<<
+- **Manifest & Docs Cleaned (2026-12-09):**
+  - Removed `"Watch Dogs style"` wording from `Meta/mod_manifest.json` and updated `author` / `CreatedBy` to `BlueDreamMods` in both `Meta/mod_manifest.json` and `ZeroTrace_B5204066.uplugin`.
+  - Updated `curseforge/description.md` with all 24 hacks, HackerManye phone app (Expand Mode, Guide, Unified Hacks, Sticky Radar + Cyberpunk Ping trace lines, ICE Breach), `F9` Zero Trace Network Terminal, Disguise & Police Evade, and all 29 original 3D assets.
+  - Synced `ZeroTrace/mod/` and pushed to GitHub (`ClintOxx/HackerManye---Zero-trace-Inzoi-`).
+- **CurseForge Status:** Authenticated as `BlueDreamMods` (`id: 146815626`). No ZeroTrace mod created on CurseForge yet (existing mods: `Mod Conflict Checker(MCC)`, `Industrial Modern Style Desks`, `Cyberpunk Style Edgerunner Jacket`).
+- **Remaining to Publish on CurseForge (contest deadline 2026-12-13 23:59 UTC):**
+  1. Confirm thumbnail image (`curseforge/thumbnail_512.png` or a custom 1:1 ≥400×400 image) and release changelog.
+  2. Repackage `ZeroTrace_B5204066` once more so the updated `mod_manifest.json` and `.uplugin` are baked into the `.zip` (or use `modkit_cf_publish` after `modkit_cf_create_mod` + `modkit_cf_update_uplugin`).
+  3. Create the CurseForge project (`modkit_cf_create_mod`), link the returned `mod_id` (`modkit_cf_update_uplugin`), and upload/publish!

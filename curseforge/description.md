@@ -1,137 +1,130 @@
-# HackerManye: Zero Trace
+# HackerManye - Zero Trace
 
-**Hack the city from your phone. Build a name on the Dark Net. Just don't leave a trace.**
+**Hack the city from your phone and terminal. Build a name on the Dark Net. Just don't leave a trace.**
 
-Your Zoi becomes a hacker: skim money, wipe records, frame rivals, blackmail, lock doors, tap cameras, steal cars and take over other people's driving. Every hack raises your **Trace**. Let it hit 100 and the police come for you. Clean work earns **XP** and **street cred**, and your **hacker rank** opens bigger jobs and riskier hacks.
+Turn your Zoi into an underground netrunner: skim funds, wipe police records, frame rivals, blackmail targets, smear or boost reputations on Bubbly, sabotage idol stages, lock down doors, tap CCTV feeds, hijack parked cars, and remotely take over other drivers. Every hack raises your **Trace**. Hit 100 and the police come for you — unless your disguise, distraction, and rank help you evade arrest. Clean work earns **XP** and **Street Cred**, climbing **10 Hacker Ranks** to unlock stronger exploits, bigger payouts, and multi-step Dark Net Contracts.
 
----
-
-## Quick start
-
-1. Install, load any save.
-2. Open your phone: the **HackerManye** app is on the home screen (see below).
-3. **Click your own Zoi** → phone hacks, including **Check Contracts** for Dark Net jobs.
-4. **Click an object** (TV, door, register, parked car, security camera) → world hacks.
-5. **Talk to a Zoi** → *Conflict* talk options for social hacks.
-6. Watch the toast after each hack: it shows your **Trace /100**, XP and job progress.
+Includes the **HackerManye** native smartphone app, the **`F9` Zero Trace Network Terminal**, and **29 original cyberpunk-inspired 3D outfits, accessories, and animated Matrix-screen hacker furniture items**.
 
 ---
 
-## 📱 The HackerManye phone app
+## Quick Start
 
-A neon synthwave hacker terminal that lives **in your phone's app grid** (it's a real phone app, so it also works with phone mods such as *inZOI Smartphone Extended*).
-
-- **STATUS:** rank title, XP bar, street cred, Trace /100, heat, pay multiplier, firewall odds.
-- **JOBS:** your Dark Net contract with each step ticked off; **Find a Job** or **Abandon** right there.
-- **RADAR:** a live sweep of hackable targets around you (devices, doors, cameras, registers, cars, Zois) with their ICE level. The range grows with your rank.
-- **LOG:** every hack alert, colour-coded (cyan info, amber warning, red danger).
-- **Breach mini-game:** after a big hack the target puts up **ICE**. Open HackerManye within 60 s and tap the code in order before the timer runs out. Win and half that hack's trace is scrubbed; lose (or close the app mid-breach) and it leaves extra trace and heat. Harder targets and lower ranks get longer codes; at length 5+ the grid reshuffles after every pick. Skip it and nothing changes.
+1. Install and enable **HackerManye - Zero Trace** in your inZOI mod manager (with Lua script mods enabled), then load any save.
+2. Open your Zoi's smartphone and tap the **HackerManye** app icon on the home screen (a built-in **Field Guide** opens on first launch; reopen anytime via **`?`**).
+3. Press **`F9`** anytime to open the **Zero Trace Network Terminal** (`https://zerotrace.onion/terminal`) for your full 10-Rank Perk Tree, Contracts, and Mission History.
+4. Launch hacks directly from the **HACKS** or **RADAR** tabs in HackerManye — or click directly on your Zoi, nearby devices, doors, CCTV cameras, shop registers, parked cars, and adult Zois (*Conflict* / *Business* menus).
+5. Watch the `[ZERO TRACE]` toast after each hack for your **Trace /100**, XP, and contract progress.
 
 ---
 
-## 🏆 Hacker rank and street cred
+## 📱 The HackerManye Phone App
 
-- **Rank 1–10**, from *Script Kiddie* to *Zero Trace*. Every clean hack (one that doesn't get you traced) gives XP; Dark Net jobs give a lot more.
-- **Higher rank = bigger payouts** (+15% per rank) and **more hacks unlocked**:
+A neon synthwave hacker terminal that lives directly **in your phone's native app grid** (compatible with phone-paging mods like *inZOI Smartphone Extended*):
+
+- **STATUS:** Hacker Rank (1–10), XP progress bar, Street Cred, Trace /100, Network Heat pips, payout multiplier, government firewall odds, and Camera Cover timer.
+- **HACKS:** Unified catalog of all hacks grouped by category, showing Rank gates, Trace cost, live target counts in range, and an inline **Target Picker** when multiple targets are nearby.
+- **JOBS:** Accept or abandon procedural 1–3 step Dark Net Contracts with live step checkboxes and payout bonuses.
+- **RADAR & CYBERPUNK PING:** Live sticky sweep (20-second fading signal cache so moving Zois and cars stay clickable) with color-coded blips and ICE levels. Hit **`⚡ PING NETWORK`** to fire a sonar pulse with animated glowing **trace lines** from your Zoi to every node in range and click any target row to hack it immediately. Range grows **+4 m per Rank**.
+- **LOG:** Timestamped alert history, color-coded (cyan info, amber warning, red danger).
+- **ICE Breach Mini-Game:** Major hacks trigger an **ICE Breach** alert. Open HackerManye within 60 s and tap the hex code sequence in order before the timer runs out. Win to scrub **50% of that hack's Trace**; lose (or close mid-breach) for extra Trace and Heat; skip for no change.
+- **Expand / Wide Mode (`↗` / `↙`):** Toggle between the compact phone overlay and a spacious two-column dashboard anytime.
+
+---
+
+## 💻 Zero Trace Network Terminal (`F9`)
+
+Press **`F9`** in-game to toggle the browser-style Dark Net terminal (`https://zerotrace.onion/terminal`):
+- **Overview:** Full hacker dossier, Trace status, and live telemetry.
+- **10-Rank Perk Tree:** Inspect every unlock from Rank 1 (*Script Kiddie*) to Rank 10 (*Zero Trace*).
+- **Contracts & Mission History:** Review active Dark Net jobs and completed operations.
+
+---
+
+## 🏆 Hacker Rank, Stealth & Police Evade
+
+- **Rank 1–10** (*Script Kiddie* → *Zero Trace*): Clean hacks and Dark Net Contracts earn XP and Street Cred. Every rank adds **+15% payout bonus**, **+4 m Radar range**, and lowers government firewall failure risk (45% at Rank 1 → **0% at Rank 10**).
+- **Disguise Bonus:** Wearing Zero Trace stealth/hacker outfits and accessories reduces Trace gain by **15%–35%** and adds **+15% police evade chance**.
+- **Device Distraction:** Overloading a nearby appliance creates a **120-second distraction window** (+20% police evade chance).
+- **Police Search & Evade:** When police move in to arrest you, Zero Trace rolls an evade check (`20 + 6 × Rank`% + Disguise + Distraction, capped at 92%) before busting. On success, you slip away and clear `Buff_Witness_Call_Police`.
+- **Busted?** Getting arrested costs **1 Hacker Rank**, **20 Street Cred**, and cancels any active contract.
 
 | Rank | Unlocks |
 |---|---|
-| 1 | Skim Funds, Wipe My Record, Plant Messages, Overload Device, Bypass Lock, Hack Register, Hijack Car, Ruin Their Visit, Tap Camera Feed |
-| 2 | Lock Down, Pay Raise / Pay Cut, Frame for Cheating, Hack School Grades |
-| 3 | Plant Evidence, Get Them Fired |
-| 4 | Blackmail |
-| 5 | Remote Drive, Tip Off Police |
-| 6 | Seal Court Records |
-
-- **Busted?** A hacking arrest costs you **one rank** and **20 street cred**, and any running job is lost.
-- Rank, XP and cred are **saved with your game** (a job you haven't finished is not).
-
-## 💼 Dark Net contracts
-
-Use **Check Contracts** on your phone:
-- No job running: you get one. **1–3 steps**, built from your own hacks against **real Zois around you** ("Blackmail Yui Saitou", "Skim a shop's cash register", "Frame Minho Lee for cheating"…). More steps and more pay at higher rank.
-- Job running: shows your progress. Check twice within the same hour to **drop** it (small cred loss).
-- Do the steps in any order within **24 in-game hours**. Finish to get paid, plus XP and cred.
-
-## 🔥 Heat and government systems
-
-- **Heat:** hacking a lot in a short time multiplies your trace. Lie low and it cools down.
-- **Government hacks** (Wipe My Record, Plant Evidence, Seal Court Records) only reach the servers **near a police station, court or city hall**. They can **trip the firewall**: the hack fails and your trace spikes. The fail chance drops with rank (45% at rank 1, **0 at rank 10**).
-- Big hacks start with your Zoi muttering *"I'm hacking into the mainframe..."*.
+| **1** | Skim Funds, Wipe My Record, Plant Messages, Boost on Bubbly, Overload Device, Bypass Lock, Hack Register, Hijack Parked Car, Ruin Their Visit, Tap Camera Feed |
+| **2** | Lock Down Door, Pay Raise / Pay Cut, Smear on Bubbly, Frame for Cheating, Hack School Grades |
+| **3** | Sabotage Idol Stage, Plant Evidence, Get Them Fired |
+| **4** | Blackmail |
+| **5** | Remote Drive, Tip Off Police |
+| **6** | Seal Court Records |
 
 ---
 
-## The 21 hacks
+## ⚡ All 24 Hacks
 
-### 📱 Your phone (click your Zoi)
-
-| Hack | What it does | Trace |
+### 📱 Phone & Remote
+| Hack | What It Does | Trace |
 |---|---|---|
-| **Check Contracts** | Dark Net jobs (see above) | 0 |
-| **Skim Funds** | +500 to your household (more at higher rank) | 25 |
-| **Wipe My Record** 🏛️ | Clears your crime scores and police alerts | 30 |
-| **Remote Drive** | Take over a car another Zoi is driving (within 100 m) | 25 |
-| **Tip Off Police** | Anonymous tip on the last Zoi you planted evidence on. The police come for them | 20 |
-| **Hack School Grades** | Every student in your household gets +30 exam prep | 25 |
-| **Seal Court Records** 🏛️ | Drops your open charges and any sentence you haven't served yet | 40 |
+| **Check Contracts** | Accept, inspect, or drop procedural 1–3 step Dark Net Contracts | 0 |
+| **Skim Funds** | Siphon +500 Mew into your household (scales with Rank) | 25 |
+| **Hack School Grades** | Patch school servers for +30 exam prep & +15 study bonus — target any nearby student in HackerManye, or auto-boost household/town students | 25 |
+| **Tip Off Police** | Send an anonymous tip on the last Zoi you framed — maxes their Trace and alerts police | 20 |
+| **Remote Drive** | Take over a car another Zoi is driving within 100 m (drive with **WASD**, press **C → Exit Vehicle** to disconnect) | 25 |
+| **Wipe My Record** 🏛️ | Clears your crime scores and active police search tags (Panic Wipe alert at Trace ≥ 75) | 30 |
+| **Seal Court Records** 🏛️ | Drops open police charges and pending court sentences | 40 |
 
-> **Remote Drive tip:** you steer with **WASD**. Press **C → Exit Vehicle** to get out, and control jumps back to your hacker.
-
-### 💬 Conversations (adults only)
-
-| Hack | What it does | Trace |
+### 💬 Social, Bubbly & Idol Sabotage (Adults)
+| Hack | What It Does | Trace |
 |---|---|---|
-| **Plant Evidence** 🏛️ | Frames them for hacking. They get a record too | 35 |
-| **Plant Messages** | Fake texts that damage their closest friendship | 20 |
-| **Blackmail** | They pay you (more at higher rank) and their opinion of you tanks | 30 |
-| **Frame for Cheating** | Fake texts make their partner think they're cheating | 25 |
+| **Plant Messages** | Spoof texts to damage a Zoi's closest friendship | 20 |
+| **Boost on Bubbly** | Run a bot fan campaign on Bubbly to raise a Zoi's public reputation | 15 |
+| **Smear on Bubbly** | Leak scandals on Bubbly to tank reputation (and strip fans from famous targets) | 25 |
+| **Frame for Cheating** | Send fake affair texts to their romantic partner or spouse | 25 |
+| **Sabotage Idol Stage** | Wipe stage-ready prep buffs, leak a Bubbly scandal, tank reputation, and drain fans (`RemoveFan`) | 35 |
+| **Plant Evidence** 🏛️ | Plant hacking logs on a Zoi so they get booked for hacking too | 35 |
+| **Blackmail** | Extort Mew directly from their household (scales with Rank); tanks friendship | 30 |
 
-### 🏙️ The world (click the object)
-
-| Hack | Works on | What it does | Trace |
+### 🏙️ World Objects & Vehicles
+| Hack | Works On | What It Does | Trace |
 |---|---|---|---|
-| **Overload Device** | TVs, PCs, fridges, stoves, washers… | Breaks it | 10 |
-| **Bypass Lock** | Doors, gates | Master Key for 3 hours | 15 |
-| **Lock Down** | Doors, gates | Locks it for everyone for 6 hours. Use again to unlock | 20 |
-| **Hack Register** | Shop cash registers | +1,000 from the till (more at higher rank) | 40 |
-| **Hijack Car** | Zois' parked cars | Unlock it and drive off | 30 |
-| **Tap Camera Feed** | Security cameras | Shows what the Zois on the lot are doing; witnesses are blind for 3 hours (half trace) | 15 |
+| **Overload Device** | TVs, PCs, laptops, fridges, stoves, washers… | Breaks the device and distracts nearby Zois/police for 120 s | 10 |
+| **Bypass Lock** | Doors, gates | Grants digital Master Key access for 3 hours | 15 |
+| **Lock Down Door** | Doors, gates | Locks everyone out for 6 hours (use again to unlock) | 20 |
+| **Tap Camera Feed** | Security cameras (CCTV) | Reports nearby Zois' activities and halves Trace gain for 3 hours | 15 |
+| **Hack Register** | Shop POS registers | Drains +1,000+ Mew from the till (scales with Rank) | 40 |
+| **Hijack Parked Car** | Parked cars | Bypass immobilizer and drive off — includes automatic HackerManye phone fallback (ECU/keyfob clone for scaled Mew) | 30 |
 
-### 🏪 Businesses (talk to staff or customers of a Zoi-run business)
-
-| Hack | What it does | Trace |
+### 🏪 Household Businesses (Staff & Customers)
+| Hack | What It Does | Trace |
 |---|---|---|
-| **Get Them Fired** | Anonymous tip to the boss. They lose the job | 35 |
-| **Pay Raise / Pay Cut** | Moves an employee's pay up or down one level | 20 |
-| **Ruin Their Visit** | Scrambles a customer's order. They leave unhappy | 15 |
+| **Get Them Fired** | Anonymous tip to the manager; removes the employee | 35 |
+| **Pay Raise / Pay Cut** | Adjusts an employee's salary level up or down | 20 |
+| **Ruin Their Visit** | Scrambles a customer's order and tanks satisfaction | 15 |
 
-🏛️ = government hack (near a police station, court or city hall only).
-
----
-
-## 🚨 Trace and getting caught
-
-- Every hack adds Trace. It **drops a little every hour** while you lie low.
-- At **100** you're reported. Witnesses may call the police and officers come to arrest you.
-- Caught? You may face the game's own **Cybercrime Case Trial**, and you lose a hacker rank.
-- **Wipe My Record** and **Seal Court Records** are your escape hatches (they leave a trace too).
-- Trace is saved with your game.
+🏛️ = Government hack (must be within **25 m** of a Police Station, Courthouse, or City Hall).
 
 ---
 
-## Good to know
+## 🧥 29 Original 3D Assets Included
 
-- Only the Zoi **you control** can hack. NPCs never use these on their own.
-- No hacks on children or teens.
-- City street traffic can't be clicked or hijacked; parked cars owned by Zois can.
-- **Compatibility:** menus and the hacking crime are **added to, never replaced** (Append patches only, plus game events; no overrides of game code), so it's built to sit next to other crime and police mods such as ZoiWorks Organized Crime and Protect & Serve. Police called by Zero Trace are the game's own police. Hijack Car runs the game's own car-theft step, so a mod that rebalances car theft changes Hijack Car too (and it also counts as vanilla car theft).
-- Your hacker rank is stored on your Zoi as hidden tags (`ZT_…`), so it is saved with your game. An unfinished Dark Net job is not saved.
-- Made with the inZOI ModKit (Lua script mod).
-
-**Requires:** inZOI with Lua script mods enabled.
+- **Build Mode / Hacker Gear (4):**
+  - **Battlestation Chair** (with live **animated cascading green Matrix code** 42" curved OLED screen)
+  - **Pro Workstation Desk** (with live **animated Matrix code** monitor array)
+  - **Executive Chair** (sculpted walnut & cognac leather)
+  - **HoloPhone Duo** (desk prop)
+- **Create a Zoi — 5 Full Hacker Outfits & Accessories (25):**
+  - **Gear E Edgerunner Set** (with **animated glowing cyan holo inner collar**, crisp 3D `EMERGENCY` lettering, woven ripstop fabric, Tech Undershirt, Cyber HUD Visor)
+  - **Outfit A (Phantom):** Trench Coat, Mock Neck, Trousers, Combat Boots, Micro Shades
+  - **Outfit B (Ghost):** Stealth Hoodie, Crew Tee, Slim Jeans, Canvas Sneakers, Tech Backpack
+  - **Outfit C (Acid):** Silver Windbreaker, Neon Mesh Top, Cargo Pants, Fingerless Gloves, Platform Sneakers, 90s Wrap Visor
+  - **Outfit D (Operator):** Utility Coat, Inner Top, Slim Cargos, Rugged Boots, Skull Gaiter, Matte Black Cap
 
 ---
 
-## Coming next
+## Compatibility & Good to Know
 
-A **HackerManye phone app** with your rank, cred, trace and contracts on screen, then gear and outfits. Zero Trace is the first piece of a bigger **secret-agent mod**. Feedback on balance (trace amounts, cool-down speed, rank curve) is very welcome!
+- **Player-Only:** Only the Zoi you control can hack; NPCs never run hacks autonomously.
+- **Append-Only Data Patches:** Menus, Bubbly posts, and crime behaviors are added via Append patches (no vanilla overrides), designed to sit cleanly alongside crime/police mods.
+- **Multi-Mod Script Note:** Because inZOI routes `Zoi:*` Lua bindings to the last-loaded mod registering `Zoi:*`, if you use other script mods that also bind `Zoi:*`, load **HackerManye - Zero Trace** last so its phone app bridge and toasts receive all events.
+- **Persistence:** Rank, XP, Street Cred, and career counters are saved with your game via hidden entity tags (`ZT_*`). Active contracts and Heat reset on reload.
+- **Requires:** inZOI with Lua script mods enabled.
