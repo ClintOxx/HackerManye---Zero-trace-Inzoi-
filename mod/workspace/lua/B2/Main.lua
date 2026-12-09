@@ -181,6 +181,9 @@ local function onStarted(payload)
     end
     if BIG_HACKS[bagId] and actorId and actorId == getPlayerZoi() then
         local line = MAINFRAME_LINES[math.random(#MAINFRAME_LINES)]
+        if (bagId == "ZT_Phone_WipeSelf" or bagId == "ZT_Phone_Court") and ZeroTrace.getTrace(actorId) >= 75 then
+            line = "PANIC WIPE! Shredding logs before trace locks!"
+        end
         inzoi.message.send_to_client(remoteRoute(actorId), "zt_bubble", actorId .. "|" .. line)
         -- Government hacks check the distance to government lots; B1 knows the map's lots.
         if ZeroTrace.GOVERNMENT[bagId] then
@@ -313,3 +316,9 @@ ZeroTrace.eventHandle = inzoi.event.on("interaction.finished", onFinished)
 ZeroTrace.startHandle = inzoi.event.on("interaction.started", onStarted)
 ZeroTrace.hourHandle = inzoi.event.on("time.hour_changed", onHour)
 ZeroTrace.cancelHandle = inzoi.event.on("interaction.canceled", onCanceled)
+
+local M = {}
+function M.on_begin(self)
+    print("[ZeroTrace] B2 ready")
+end
+return M

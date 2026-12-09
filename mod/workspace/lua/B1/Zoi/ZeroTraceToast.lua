@@ -118,6 +118,57 @@ local function cameraFeed(content)
     Delayed.later("[ZERO TRACE] CAM FEED - " .. text, 6.5)
 end
 
+-- Parked Car phone-trigger fallback (B1 has vehicle_info & EnterVehicle_Driver).
+-- Attempts to queue EnterVehicle_Driver on the parked car; if the engine rejects it
+-- (e.g. ambient city car), falls back to an ECU / keyfob clone hack so the phone
+-- trigger always delivers a crisp hacking result.
+local function hijackParkedCar(hackerId, carId)
+    local okInfo, _, info = inzoi.cli.execute("entity.get_vehicle_info entity_id=" .. carId)
+    local driverId = okInfo and tonumber(string.match(info or "", '"driver_id":(%d+)'))
+    if driverId and driverId > 0 then
+        toast("[ZERO TRACE] that car has a driver — use Remote Drive instead.")
+        return
+    end
+    local carName = (okInfo and string.match(info or "", '"display_name":"([^"]*)"')) or "parked car"
+    local entered = inzoi.cli.execute("interaction.execute entity_id=" .. hackerId
+        .. " interaction_bag_id=EnterVehicle_Driver target_entity_id=" .. carId .. " insert_front=true")
+    local mode = entered and "drive" or "ecu"
+    if not entered then
+        -- Play the phone-check hack animation on self so the Zoi visually hacks the keyfob.
+        inzoi.cli.execute("interaction.execute entity_id=" .. hackerId
+            .. " interaction_bag_id=Self_SmartPhone_Check target_entity_id=" .. hackerId .. " insert_front=true")
+    end
+    inzoi.message.send_to_sim(hackerId, "zt_hijack_car_ok",
+        tostring(hackerId) .. "|" .. tostring(carId) .. "|" .. mode .. "|" .. tostring(carName))
+end
+
+-- Cyberpunk Ping pulse VFX/feedback on the hacker Zoi.
+local function pingFx(content)
+    local id, countStr = string.match(tostring(content or ""), "^(%d+)|(%d*)$")
+    if not id then
+        return
+    end
+    local count = tonumber(countStr) or 0
+    local line = count > 0
+        and ("// PING SENT: " .. count .. " network node(s) traced.")
+        or "// PING SENT: scanning local mesh..."
+    inzoi.cli.execute('entity.show_speech_bubble entity_id=' .. id .. ' text="' .. line .. '" duration=4')
+end
+
+-- Phone-deck flick animation + telemetry speech bubble for app-triggered hacks.
+local function hackAnim(content)
+    local id, line = string.match(tostring(content or ""), "^(%d+)|(.*)$")
+    if not id then
+        return
+    end
+    inzoi.cli.execute("interaction.execute entity_id=" .. id
+        .. " interaction_bag_id=Self_SmartPhone_Check target_entity_id=" .. id .. " insert_front=true")
+    if line and line ~= "" then
+        line = string.gsub(line, '"', "'")
+        inzoi.cli.execute('entity.show_speech_bubble entity_id=' .. id .. ' text="' .. line .. '" duration=4')
+    end
+end
+
 function M.on_lua_message(self, owner, msgType, content)
     local kind = tostring(msgType)
     if kind == "zt_toast" then
@@ -164,6 +215,15 @@ function M.on_lua_message(self, owner, msgType, content)
         if userId then
             remoteDrive(userId)
         end
+    elseif kind == "zt_hijack_car" then
+        local hacker, car = string.match(tostring(content or ""), "^(%d+)|(%d+)$")
+        if hacker and car then
+            hijackParkedCar(tonumber(hacker), tonumber(car))
+        end
+    elseif kind == "zt_ping_fx" then
+        pingFx(content)
+    elseif kind == "zt_hack_anim" then
+        hackAnim(content)
     elseif kind == "zt_exit_vehicle" then
         -- The hijacked driver got out: hand control back to the hacker.
         if link.driverId and tonumber(content) == link.driverId then

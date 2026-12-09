@@ -1,8 +1,7 @@
 -- ZeroTrace B1: bridge from the HackerManye phone app (UI mod) to the B2 hack logic.
 -- The app queues commands in this mod's cfg file (section "bridge", key "cmd") as
--- "<seq>|<command>|<argument>|<zoiId>" entries joined by ";" (the app adds the id of the
--- Zoi the player controls: entity.get_possessed is sim-thread only and fails from B1 Lua). This module polls that file from
--- B1/Main.lua on_tick and forwards each new command to B2 as a "zt_app" message. B2 answers the app directly with send_to_client.
+-- "<seq>|<command>|<argument>|<zoiId>" entries joined by ";". This module polls that file from
+-- B1/Main.lua on_tick and forwards each new command to B2 as a "zt_app" message via send_to_sim.
 
 local App = {
     modId = "ZeroTrace_B5204066",
@@ -22,6 +21,7 @@ local function readQueue()
 end
 
 local function dispatch(command, argument, id)
+    print("[ZeroTrace] B1 app bridge -> " .. tostring(command) .. " (" .. tostring(argument) .. ") id=" .. tostring(id))
     inzoi.message.send_to_sim(id, "zt_app", command .. "|" .. argument .. "|" .. id)
 end
 

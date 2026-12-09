@@ -117,10 +117,56 @@ function M.on_lua_message(self, owner, msgType, content)
             if not ok then
                 print("[ZeroTrace] minigame: " .. tostring(err))
             end
+        elseif command == "grades" then
+            local targetId = tonumber(argument)
+            local rec = Rank.record(id)
+            local need = ZeroTrace.REQUIRED_RANK.ZT_Phone_Grades or 2
+            if rec.rank < need then
+                ZeroTrace.notifyTo(id, "[ZERO TRACE] locked: needs rank " .. need .. " (" .. Rank.title(need) .. ").")
+            else
+                inzoi.message.send_to_client(id, "zt_hack_anim", tostring(id) .. "|Patching school gradebook...")
+                ZeroTrace.playerId = id
+                ZeroTrace.pending = nil
+                local ok, worked = pcall(ZeroTrace.grades, id, targetId)
+                if ok and worked then
+                    pcall(ZeroTrace.afterHack, id, "ZT_Phone_Grades", targetId or id)
+                    if ZeroTrace.getTrace(id) < 100 then
+                        pcall(ZeroTrace.startMinigame, id, "ZT_Phone_Grades", "SCHOOL SERVER")
+                    end
+                end
+            end
+        elseif command == "hijack_car" then
+            local carId = tonumber(argument)
+            if carId then
+                inzoi.message.send_to_client(id, "zt_hijack_car", tostring(id) .. "|" .. tostring(carId))
+            else
+                ZeroTrace.notifyTo(id, "[ZERO TRACE] no parked car selected.")
+            end
+        elseif command == "idol_sabotage" then
+            local targetId = tonumber(argument)
+            inzoi.message.send_to_client(id, "zt_hack_anim", tostring(id) .. "|Hijacking stage soundboard...")
+            local ok, err = pcall(ZeroTrace.sabotageStage, id, targetId)
+            if not ok then
+                print("[ZeroTrace] idol_sabotage: " .. tostring(err))
+            end
+        elseif command == "ping" then
+            local count = tonumber(argument) or 0
+            inzoi.message.send_to_client(id, "zt_ping_fx", tostring(id) .. "|" .. tostring(count))
         end
         sendState(id)
         if command == "state" then
             ZeroTrace.resendMinigame(id)
+        end
+        return
+    end
+    if kind == "zt_hijack_car_ok" then
+        local hacker, car, mode, carName = string.match(tostring(content or ""), "^(%d+)|(%d+)|(%a+)|(.*)$")
+        local hackerId, carId = tonumber(hacker), tonumber(car)
+        if hackerId and carId then
+            local ok, err = pcall(ZeroTrace.hijackParkedCarResult, hackerId, carId, mode, carName)
+            if not ok then
+                print("[ZeroTrace] hijack_car_ok: " .. tostring(err))
+            end
         end
         return
     end

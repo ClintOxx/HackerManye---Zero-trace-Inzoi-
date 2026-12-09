@@ -9,6 +9,7 @@
 
 local Rank = require("ZeroTraceRank")
 local Contracts = require("ZeroTraceContracts")
+local Stealth = require("ZeroTraceStealth")
 
 local SETTINGS = {
     sabotageDrop = 40,     -- friendship points removed by Plant Messages
@@ -21,6 +22,8 @@ local SETTINGS = {
     cheatingRomanceDrop = 50,
     cheatingFriendDrop = 30,
     gradesPrep = 30,       -- exam preparation added per student
+    gradesBonus = 15,      -- exam study bonus added per student
+    carEcuPay = 600,       -- parked car ECU/keyfob clone fallback base pay
     cameraHours = 3,       -- Camera Feed: hours with fewer witnesses
     heatFree = 2,          -- hacks in the heat window before trace gets multiplied
     heatStep = 0.25,       -- extra trace per hack above heatFree
@@ -36,7 +39,7 @@ local WEIGHTS = {
     ZT_Talk_PayCut = 20, ZT_Talk_RuinVisit = 15,
     ZT_Talk_Blackmail = 30, ZT_Talk_Cheating = 25, ZT_Phone_TipOff = 20, ZT_Phone_Grades = 25,
     ZT_Phone_Court = 40, ZT_Cam_Feed = 15, ZT_Phone_Contracts = 0,
-    ZT_Talk_Smear = 25, ZT_Talk_Boost = 15,
+    ZT_Talk_Smear = 25, ZT_Talk_Boost = 15, ZT_Idol_Sabotage = 35,
 }
 
 -- Talk hacks: the game logs their crime itself when the talk ends.
@@ -50,7 +53,7 @@ local TALK = {
 local REQUIRED_RANK = {
     ZT_Door_LockDown = 2, ZT_Talk_PayRaise = 2, ZT_Talk_PayCut = 2, ZT_Talk_Cheating = 2, ZT_Phone_Grades = 2,
     ZT_Talk_Smear = 2,
-    ZT_Talk_Frame = 3, ZT_Talk_GetFired = 3,
+    ZT_Talk_Frame = 3, ZT_Talk_GetFired = 3, ZT_Idol_Sabotage = 3,
     ZT_Talk_Blackmail = 4,
     ZT_Phone_RemoteDrive = 5, ZT_Phone_TipOff = 5,
     ZT_Phone_Court = 6,
@@ -87,6 +90,7 @@ ZeroTrace.jsonString = jsonString
 -- The phone app gets the same text as a "zt_alert" ({"text": ...}).
 local function notifyTo(entityId, text)
     if entityId then
+        print("[ZeroTrace] toast: " .. tostring(text))
         inzoi.message.send_to_client(entityId, "zt_toast", text)
         inzoi.message.send_to_client(entityId, "zt_alert", '{"text":' .. jsonString(text) .. "}")
     end
@@ -560,6 +564,21 @@ local function reputationOf(entityId)
     return tonumber(fame.ReputationPoint)
 end
 
+-- A Zoi's fame points, or 0 when unknown.
+---@param entityId number
+---@return number
+local function famePointsOf(entityId)
+    local zoi = findZoi(entityId)
+    if not zoi or not inzoi.EB2ComponentType.Fame then
+        return 0
+    end
+    local fame = zoi:GetComponent(inzoi.EB2ComponentType.Fame)
+    if not fame then
+        return 0
+    end
+    return tonumber(fame.FamePoint) or 0
+end
+
 -- Posts on Bubbly about the target and shifts their reputation. Returns rep before, after.
 local function bubblyCampaign(targetId, post, fameEvent)
     local before = reputationOf(targetId)
@@ -576,6 +595,7 @@ local function repChange(before, after)
 end
 
 -- Smear on Bubbly (talk): an anonymous "leak" about the target goes viral; their reputation drops.
+-- Famous targets / idols also lose fans via RemoveFan.
 function ZeroTrace.smear(hackerId, targetId)
     local post = SMEAR_POSTS[math.random(#SMEAR_POSTS)]
     local ok, before, after = pcall(bubblyCampaign, targetId, post, SMEAR_FAME_EVENT)
@@ -584,8 +604,96 @@ function ZeroTrace.smear(hackerId, targetId)
         notify("[ZERO TRACE] Bubbly's servers bounced the post. Try again later.")
         return false
     end
+    local fanNote = ""
+    if famePointsOf(targetId) > 0 then
+        local fanOk = pcall(runExecute, "FB2Script_Fame", "RemoveFan", targetId, targetId)
+        if fanOk then
+            fanNote = " Fans are unfollowing!"
+        end
+    end
     reportTrace(hackerId, "[ZERO TRACE] leak posted on Bubbly. " .. displayName(targetId)
-        .. "'s name is trending for all the wrong reasons" .. repChange(before, after) .. ".")
+        .. "'s name is trending for all the wrong reasons" .. repChange(before, after) .. "." .. fanNote)
+    return true
+end
+
+local IDOL_STAGE_BUFFS = {
+    "Buff_Idol_StageReady_High",
+    "Buff_Idol_StageReady_Mid",
+    "Buff_Idol_StageReady_Low",
+}
+local IDOL_SCANDAL_POSTS = { "SnsFeed_Scandal_Incident", "SnsFeed_Scandal_InsiderRumor", "SnsFeed_Scandal_PastCrime" }
+
+-- Idol Stage Sabotage (phone app -> B2 bridge): strips stage-ready buffs, triggers a
+-- Bubbly scandal post, drops reputation, and drains fans via RemoveFan.
+function ZeroTrace.sabotageStage(hackerId, targetId)
+    local rec = Rank.record(hackerId)
+    local need = REQUIRED_RANK.ZT_Idol_Sabotage or 3
+    if rec.rank < need then
+        notifyTo(hackerId, "[ZERO TRACE] locked: needs rank " .. need .. " (" .. Rank.title(need)
+            .. "). You are rank " .. rec.rank .. ".")
+        return false
+    end
+    if not targetId or targetId == hackerId or not ZeroTrace.isAdult(targetId) then
+        notifyTo(hackerId, "[ZERO TRACE] pick a nearby adult Zoi / idol to sabotage their stage.")
+        return false
+    end
+    ZeroTrace.playerId = hackerId
+    ZeroTrace.pending = nil
+    local buffsCleared = 0
+    for _, buffId in ipairs(IDOL_STAGE_BUFFS) do
+        local ok = inzoi.cli.execute("buff.remove entity_id=" .. targetId .. " buff_id=" .. buffId)
+        if ok then
+            buffsCleared = buffsCleared + 1
+        end
+        pcall(runExecute, "FB2Script_Buff", "RemoveBuff", targetId, targetId, buffId)
+    end
+    local post = IDOL_SCANDAL_POSTS[math.random(#IDOL_SCANDAL_POSTS)]
+    local ok, before, after = pcall(bubblyCampaign, targetId, post, SMEAR_FAME_EVENT)
+    if not ok then
+        local fbOk
+        fbOk, before, after = pcall(bubblyCampaign, targetId, "ZT_Smear_Scam", SMEAR_FAME_EVENT)
+        if not fbOk then
+            before, after = nil, nil
+        end
+    end
+    pcall(runExecute, "FB2Script_Fame", "RemoveFan", targetId, targetId)
+    commitCrime(hackerId, "ZT_Talk_Smear", targetId)
+    ZeroTrace.addTrace(hackerId, 10) -- 25 (ZT_Talk_Smear) + 10 = 35 total weight
+    local prepNote = buffsCleared > 0 and " Stage prep buffs wiped!" or ""
+    reportTrace(hackerId, "[ZERO TRACE] stage rig sabotaged! " .. displayName(targetId)
+        .. "'s show is tanking on Bubbly" .. repChange(before, after) .. "." .. prepNote .. " Fans bailing.")
+    local afterOk, afterErr = pcall(ZeroTrace.afterHack, hackerId, "ZT_Idol_Sabotage", targetId)
+    if not afterOk then
+        print("[ZeroTrace] sabotageStage afterHack: " .. tostring(afterErr))
+    end
+    if ZeroTrace.getTrace(hackerId) < 100 then
+        pcall(ZeroTrace.startMinigame, hackerId, "ZT_Idol_Sabotage", "STAGE SOUND BOARD")
+    end
+    return true
+end
+
+-- Parked Car phone-trigger fallback result (called from B2/Zoi/ZeroTraceRemote.lua after B1 probe).
+-- mode = "drive" (EnterVehicle_Driver succeeded) or "ecu" (remote keyfob/ECU clone fallback).
+function ZeroTrace.hijackParkedCarResult(hackerId, carId, mode, carName)
+    ZeroTrace.playerId = hackerId
+    ZeroTrace.pending = nil
+    local label = (carName and carName ~= "") and carName or "parked car"
+    if mode == "drive" then
+        ZeroTrace.objectHack(hackerId, "ZT_Car_Hijack", carId,
+            "[ZERO TRACE] immobilizer bypassed on " .. label .. " — heading to driver seat!")
+    else
+        local amount = scaledPay(hackerId, SETTINGS.carEcuPay)
+        ZeroTrace.pay(hackerId, amount)
+        ZeroTrace.objectHack(hackerId, "ZT_Car_Hijack", carId,
+            "[ZERO TRACE] " .. label .. " ECU cloned & digital key flipped (+" .. Contracts.formatMoney(amount) .. " Mew).")
+    end
+    local ok, err = pcall(ZeroTrace.afterHack, hackerId, "ZT_Car_Hijack", carId)
+    if not ok then
+        print("[ZeroTrace] hijackParkedCar afterHack: " .. tostring(err))
+    end
+    if ZeroTrace.getTrace(hackerId) < 100 then
+        pcall(ZeroTrace.startMinigame, hackerId, "ZT_Car_Hijack", "CAR IMMOBILIZER")
+    end
     return true
 end
 
@@ -626,25 +734,72 @@ end
 
 local STUDENT_STEPS = { Child = true, LowTeen = true, HighTeen = true }
 
--- Hack School Grades (phone): every student in the hacker's household gets exam prep.
-function ZeroTrace.grades(hackerId)
-    local ok, _, data = inzoi.cli.execute("household.get_members")
-    local students = 0
-    for entry in string.gmatch(ok and data or "", "{[^{}]*}") do
-        local id = tonumber(string.match(entry, '"entity_id":(%d+)'))
-        if id and STUDENT_STEPS[string.match(entry, '"age_group":"(%a+)"') or ""] then
-            if pcall(runExecute, "FB2Script_School", "AddExamPreparation", id, id, nil, SETTINGS.gradesPrep) then
-                students = students + 1
-            end
-        end
-    end
-    if students == 0 then
-        notify("[ZERO TRACE] no students in your household to help.")
+local function isStudent(entityId)
+    local ok, _, data = inzoi.cli.execute("entity.get_character_info entity_id=" .. entityId)
+    if not ok or not data then
         return false
     end
-    commitCrime(hackerId, "ZT_Phone_Grades", hackerId)
-    reportTrace(hackerId, "[ZERO TRACE] school server patched: " .. students
-        .. " student(s) got +" .. SETTINGS.gradesPrep .. " exam prep.")
+    local step = string.match(data, '"growth_step":"(%a+)"') or string.match(data, '"age_group":"(%a+)"') or ""
+    return STUDENT_STEPS[step] == true
+end
+
+local function boostStudent(studentId)
+    local ok = pcall(runExecute, "FB2Script_School", "AddExamPreparation", studentId, studentId, nil, SETTINGS.gradesPrep)
+    pcall(runExecute, "FB2Script_School", "AddExamStudyBonus", studentId, studentId, nil, SETTINGS.gradesBonus)
+    return ok
+end
+
+-- Hack School Grades (phone or HackerManye app):
+-- * If targetId is a specific student Zoi, boosts that student directly.
+-- * Otherwise boosts household students first; if none, falls back to nearby lot visitors
+--   or known/town students (up to 3) so the hack works for any Zoi!
+function ZeroTrace.grades(hackerId, targetId)
+    local names = {}
+    if targetId and targetId ~= hackerId then
+        if not isStudent(targetId) then
+            notify("[ZERO TRACE] " .. displayName(targetId) .. " is not a school student.")
+            return false
+        end
+        if boostStudent(targetId) then
+            names[#names + 1] = displayName(targetId)
+        end
+    else
+        local seen = {}
+        local function scanList(cliCmd, maxCount)
+            local ok, _, data = inzoi.cli.execute(cliCmd)
+            for entry in string.gmatch(ok and data or "", "{[^{}]*}") do
+                if #names >= maxCount then
+                    break
+                end
+                local id = tonumber(string.match(entry, '"entity_id":(%d+)'))
+                local age = string.match(entry, '"age_group":"(%a+)"') or string.match(entry, '"growth_step":"(%a+)"') or ""
+                if id and not seen[id] and STUDENT_STEPS[age] then
+                    seen[id] = true
+                    if boostStudent(id) then
+                        local first = string.match(entry, '"first_name":"([^"]*)"')
+                        names[#names + 1] = (first and first ~= "") and first or displayName(id)
+                    end
+                end
+            end
+        end
+        -- 1. Household students first
+        scanList("household.get_members", 8)
+        -- 2. Fallback: nearby students on the current lot
+        if #names == 0 then
+            scanList("site.get_visitors", 3)
+        end
+        -- 3. Fallback: students in the town roster
+        if #names == 0 then
+            scanList("world.list_characters limit=200", 3)
+        end
+    end
+    if #names == 0 then
+        notify("[ZERO TRACE] no students found in the school database.")
+        return false
+    end
+    commitCrime(hackerId, "ZT_Phone_Grades", targetId or hackerId)
+    reportTrace(hackerId, "[ZERO TRACE] school server patched: " .. table.concat(names, ", ")
+        .. " got +" .. SETTINGS.gradesPrep .. " exam prep & study bonus.")
     return true
 end
 
@@ -742,7 +897,7 @@ local GOV_RANGE = 2500 -- cm around the lot that still counts as "near"
 
 function ZeroTrace.setGovSites(list)
     local sites = {}
-    for id in string.gmatch(tostring(list or ""), "[^;]+") do
+    for id in string.gmatch(tostring(list or ""), "[^;,]+") do
         sites[#sites + 1] = id
     end
     if #sites > 0 then
@@ -918,6 +1073,14 @@ function ZeroTrace.afterHack(hackerId, bagId, targetId)
     local notes = {}
     if weight > 0 then
         local before = ZeroTrace.getTrace(hackerId)
+        local disguisePct = Stealth.disguiseBonus(hackerId)
+        if disguisePct > 0 then
+            local saved = math.floor(weight * disguisePct / 100 + 0.5)
+            if saved > 0 then
+                ZeroTrace.addTrace(hackerId, -saved)
+                notes[#notes + 1] = "Disguise -" .. disguisePct .. "% trace."
+            end
+        end
         if rec.ghostHours > 0 then
             ZeroTrace.addTrace(hackerId, -math.floor(weight / 2))
             notes[#notes + 1] = "Cams blind: half trace."

@@ -1,0 +1,14 @@
+{
+	"TableId": "ST_Object_B5204066",
+	"Entries":
+	{
+		"mod_Object_ZT_BattlestationChair_333466_DisplayNameTextId": "Zero Trace Battlestation Chair",
+		"mod_Object_ZT_BattlestationChair_333466_DescriptionTextId": "Ergonomic carbon-shell cyberpunk battlestation chair with integrated HUD monitor arm and neon telemetry accents.",
+		"mod_Object_ZT_ExecChair_7dc8fb_DisplayNameTextId": "Zero Trace Executive Chair",
+		"mod_Object_ZT_ExecChair_7dc8fb_DescriptionTextId": "Walnut-backed mid-century executive swivel chair with stitched saddle leather upholstery and chrome base.",
+		"mod_Object_ZT_ProWorkstationDesk_0eb21d_DisplayNameTextId": "Zero Trace Pro Workstation Desk",
+		"mod_Object_ZT_ProWorkstationDesk_0eb21d_DescriptionTextId": "Brushed aluminum hacking desk with curved ultrawide terminal display, lattice workstation tower, and architectural desk lamp.",
+		"mod_Object_ZT_HoloPhoneDuo_6140c2_DisplayNameTextId": "Zero Trace Duo HoloPhone",
+		"mod_Object_ZT_HoloPhoneDuo_6140c2_DescriptionTextId": "Dual-screen foldable cyberdeck smartphone projecting a holographic Zero Trace terminal array."
+	}
+}

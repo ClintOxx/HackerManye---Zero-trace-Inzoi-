@@ -154,8 +154,8 @@
         // Phone / Self
         { cat: 'PHONE & REMOTE', id: 'ZT_Phone_Skim', name: 'Skim Funds', rank: 1, trace: 25, target: 'self',
           desc: 'Siphon Mew from unguarded accounts straight into your household funds. Payout scales with Rank.' },
-        { cat: 'PHONE & REMOTE', id: 'ZT_Phone_Grades', name: 'Hack School Grades', rank: 2, trace: 25, target: 'self',
-          desc: 'Break into school servers and boost exam preparation (+30) for students in your household.' },
+        { cat: 'PHONE & REMOTE', id: 'ZT_Phone_Grades', name: 'Hack School Grades', rank: 2, trace: 25, target: 'student_or_self', bridge: 'grades',
+          desc: 'Break into school servers and boost exam prep (+30) & study bonus (+15) for a nearby student, your household, or town students.' },
         { cat: 'PHONE & REMOTE', id: 'ZT_Phone_TipOff', name: 'Tip Off Police', rank: 5, trace: 20, target: 'self',
           desc: 'Send an anonymous tip about the last Zoi you framed, maxing their trace and alerting police.' },
         { cat: 'PHONE & REMOTE', id: 'ZT_Phone_RemoteDrive', name: 'Remote Drive', rank: 5, trace: 25, target: 'self',
@@ -178,7 +178,7 @@
           desc: 'Drain cash from a nearby shop POS register (+1,000+ Mew, scales with Rank).' },
         // Vehicles
         { cat: 'VEHICLES', id: 'ZT_Car_Hijack', name: 'Hijack Parked Car', rank: 1, trace: 30, target: 'car',
-          desc: 'Unlock and steal a nearby parked household-owned car. Click the parked car directly if remote queue is blocked.' },
+          desc: 'Bypass immobilizer on a nearby parked car — drives off if drivable, or clones ECU/keyfob for Mew via phone fallback.' },
         // Social / Zois
         { cat: 'SOCIAL & SABOTAGE (ADULT ZOIS)', id: 'ZT_Talk_Messages', name: 'Plant Messages', rank: 1, trace: 20, target: 'zoi',
           desc: 'Spoof messages from a nearby Zoi\'s phone to sabotage their friendships.' },
@@ -188,6 +188,8 @@
           desc: 'Leak fake scandals on Bubbly to tank a nearby Zoi\'s public reputation.' },
         { cat: 'SOCIAL & SABOTAGE (ADULT ZOIS)', id: 'ZT_Talk_Cheating', name: 'Frame for Cheating', rank: 2, trace: 25, target: 'zoi',
           desc: 'Send fake affair evidence to a nearby Zoi\'s partner, wrecking their romance.' },
+        { cat: 'SOCIAL & SABOTAGE (ADULT ZOIS)', id: 'ZT_Idol_Sabotage', name: 'Sabotage Idol Stage', rank: 3, trace: 35, target: 'zoi', bridge: 'idol_sabotage',
+          desc: 'Wipe stage-ready buffs, leak a Bubbly scandal, tank reputation, and drain fans (RemoveFan).' },
         { cat: 'SOCIAL & SABOTAGE (ADULT ZOIS)', id: 'ZT_Talk_Frame', name: 'Plant Evidence', rank: 3, trace: 35, target: 'zoi',
           desc: 'Plant hacking logs on a nearby Zoi so they take the fall. Must be near a government lot.' },
         { cat: 'SOCIAL & SABOTAGE (ADULT ZOIS)', id: 'ZT_Talk_Blackmail', name: 'Blackmail', rank: 4, trace: 30, target: 'zoi',
@@ -196,6 +198,11 @@
 
     function matchingTargets(targetType) {
         if (targetType === 'self') { return [{ id: who.id, name: who.name || 'You', d: 0 }]; }
+        if (targetType === 'student_or_self') {
+            var stus = targets.filter(function (t) { return t.kind === 'zoi' && t.student; });
+            stus.push({ id: who.id, name: 'Auto (Household / Town Students)', d: 0 });
+            return stus;
+        }
         return targets.filter(function (t) {
             if (targetType === 'device') { return t.subKind === 'device'; }
             if (targetType === 'door') { return t.subKind === 'door'; }
@@ -210,6 +217,11 @@
     function executeHack(hack, targetEntityId, targetLabel) {
         if (!who.id) { pushAlert('No active Zoi detected. Try again in a moment.'); return; }
         var tid = targetEntityId || who.id;
+        if (hack.bridge) {
+            send(hack.bridge, tid === who.id ? '' : String(tid));
+            pushAlert('Transmitting ' + hack.name + (targetLabel && tid !== who.id ? ' -> ' + targetLabel : '') + '...');
+            return;
+        }
         cli('interaction.execute', {
             entity_id: String(who.id),
             interaction_bag_id: hack.id,
@@ -217,6 +229,11 @@
             insert_front: true
         }).then(function (r) {
             if (r && r.success === false) {
+                if (hack.id === 'ZT_Car_Hijack') {
+                    send('hijack_car', String(tid));
+                    pushAlert('Direct unlock blocked — running remote ECU / keyfob breach on ' + (targetLabel || 'parked car') + '...');
+                    return;
+                }
                 pushAlert('Could not queue ' + hack.name + ' from phone. Move closer or click ' + (targetLabel || 'your Zoi') + ' directly.');
             } else {
                 pushAlert('Queued: ' + hack.name + (targetLabel && hack.target !== 'self' ? ' -> ' + targetLabel : '') + '.');
@@ -394,10 +411,12 @@
             }
             var locked = r < h.rank;
             var matches = locked ? [] : matchingTargets(h.target);
-            var hasTarget = h.target === 'self' || matches.length > 0;
+            var hasTarget = h.target === 'self' || h.target === 'student_or_self' || matches.length > 0;
             var disabled = locked || !hasTarget;
             var tagCls = locked ? 'locked' : (hasTarget ? 'ready' : 'need');
-            var tagTxt = locked ? ('RANK ' + h.rank) : (h.target === 'self' ? 'READY' : (matches.length ? (matches.length + ' IN RANGE') : 'NO TARGET'));
+            var tagTxt = locked ? ('RANK ' + h.rank) : (h.target === 'self' ? 'READY'
+                : (h.target === 'student_or_self' ? (matches.length > 1 ? ((matches.length - 1) + ' NEARBY / AUTO') : 'AUTO-SCAN')
+                : (matches.length ? (matches.length + ' IN RANGE') : 'NO TARGET')));
             html += '<div class="hm-hack' + (disabled ? ' disabled' : '') + '" data-hi="' + idx + '">' +
                 '<div class="hm-hack-top"><span class="hm-hack-name">' + esc(h.name) + '</span>' +
                 '<span class="hm-hack-tag ' + tagCls + '">' + tagTxt + '</span></div>' +
@@ -456,11 +475,12 @@
         if (CAMERAS[dt]) { return { kind: 'dev', subKind: 'camera', hack: 'Tap Camera Feed', weight: 15 }; }
         return null;
     }
-    function zoiHacks(adult) {
+    function zoiHacks(adult, student) {
+        if (student) { return { hack: 'Hack School Grades (Student)', weight: 25 }; }
         if (!adult) { return { hack: 'Minor (off limits)', weight: 0 }; }
         var r = rankOf(), list = ['Plant Messages', 'Boost'];
         if (r >= 2) { list.push('Smear', 'Frame Cheating'); }
-        if (r >= 3) { list.push('Plant Evidence'); }
+        if (r >= 3) { list.push('Sabotage Stage', 'Plant Evidence'); }
         if (r >= 4) { list.push('Blackmail'); }
         return { hack: list.join(' / '), weight: r >= 4 ? 30 : 20 };
     }
@@ -517,10 +537,11 @@
             ((d && d.characters) || []).forEach(function (c) {
                 if (c.entity_id === who.id || c.distance < 0.3) { return; }
                 var adult = ['Youth', 'Adult', 'Old', 'Elderly'].indexOf(c.age_group) >= 0;
-                var z = zoiHacks(adult);
+                var student = ['Child', 'LowTeen', 'HighTeen'].indexOf(c.age_group) >= 0;
+                var z = zoiHacks(adult, student);
                 var key = 'z:' + c.entity_id;
                 seenNow[key] = 1;
-                stickyMap[key] = { id: c.entity_id, kind: 'zoi', subKind: 'zoi', adult: adult,
+                stickyMap[key] = { id: c.entity_id, kind: 'zoi', subKind: student ? 'student' : 'zoi', adult: adult, student: student,
                     name: ((c.first_name || '') + ' ' + (c.last_name || '')).trim() || 'Zoi',
                     hack: z.hack, weight: z.weight, d: c.distance, a: c.angle, seenAt: now, stale: false };
             });
@@ -555,14 +576,78 @@
         }, function () { scanning = false; });
     }
 
+    var pingUntil = 0;
+    var selectedTargetId = null;
+
+    function triggerPing() {
+        pingUntil = Date.now() + 8000;
+        send('ping', String(targets.length));
+        scanRadar();
+        renderRadar();
+        setTimeout(function () { if (tab === 'radar') { renderRadar(); } }, 8200);
+    }
+
+    function openTargetHackPicker(t) {
+        var r = rankOf();
+        var hacks = HACK_CATALOG.filter(function (h) {
+            if (r < h.rank) { return false; }
+            if (t.subKind === 'student') { return h.target === 'student_or_self'; }
+            if (t.kind === 'zoi') { return t.adult && h.target === 'zoi'; }
+            if (t.kind === 'car') { return h.target === 'car'; }
+            return h.target === t.subKind;
+        });
+        if (!hacks.length) {
+            pushAlert('No unlocked hacks available for ' + t.name + '.');
+            return;
+        }
+        if (hacks.length === 1) {
+            executeHack(hacks[0], t.id, t.name);
+            return;
+        }
+        var el = $('hm-picker');
+        var list = '';
+        hacks.forEach(function (h, idx) {
+            list += '<div class="hm-target" data-hi="' + idx + '">' +
+                '<div class="dot" style="background:#39ff9c;box-shadow:0 0 0.5em #39ff9c"></div>' +
+                '<div class="nm">' + esc(h.name) + '<small>Trace +' + h.trace + ' // ' + esc(h.desc) + '</small></div></div>';
+        });
+        el.innerHTML =
+            '<div class="hm-ov-head"><div class="hm-ov-title">HACK // ' + esc(t.name) + '</div>' +
+            '<div class="hm-btn sm warn" id="hm-pick-cancel">CANCEL</div></div>' +
+            '<div class="hm-ov-scroll" id="hm-pick-scroll">' + list + '</div>';
+        el.className = 'hm-overlay';
+        $('hm-pick-cancel').addEventListener('click', function () { el.className = 'hm-overlay hm-hidden'; });
+        var rows = el.querySelectorAll('.hm-target');
+        for (var i = 0; i < rows.length; i++) {
+            rows[i].addEventListener('click', function (e) {
+                var h = hacks[parseInt(e.currentTarget.getAttribute('data-hi'), 10)];
+                el.className = 'hm-overlay hm-hidden';
+                if (h) { executeHack(h, t.id, t.name); }
+            });
+        }
+    }
+
     function renderRadar() {
         var el = $('scr-radar');
         var radius = radarRadius();
+        var pingActive = Date.now() < pingUntil;
         var blips = '<div class="hm-blip me" style="left:50%;top:50%"></div>';
+        var linesSvg = '';
         targets.forEach(function (t) {
             var a = (t.a || 0) * Math.PI / 180;
             var k = Math.min(1, t.d / radius) * 46;
-            blips += '<div class="hm-blip ' + t.kind + (t.stale ? ' stale' : '') + '" style="left:' + (50 + Math.sin(a) * k) + '%;top:' + (50 - Math.cos(a) * k) + '%"></div>';
+            var bx = 50 + Math.sin(a) * k;
+            var by = 50 - Math.cos(a) * k;
+            var blipCls = t.student ? 'stu' : t.kind;
+            var color = t.student ? '#39ff9c' : (t.kind === 'zoi' ? '#ff2bd6' : (t.kind === 'car' ? '#ffb21e' : '#19f3ff'));
+            var isSel = selectedTargetId && selectedTargetId === t.id;
+            if (pingActive || isSel) {
+                linesSvg += '<line class="hm-trace-line' + (isSel ? ' sel' : '') + (t.stale ? ' stale' : '') +
+                    '" x1="50" y1="50" x2="' + bx.toFixed(1) + '" y2="' + by.toFixed(1) +
+                    '" stroke="' + (isSel ? '#ffffff' : color) + '" />';
+            }
+            blips += '<div class="hm-blip ' + blipCls + (t.stale ? ' stale' : '') + (isSel ? ' sel' : '') +
+                '" style="left:' + bx + '%;top:' + by + '%"></div>';
         });
         var rings = '';
         [33, 66].forEach(function (p) {
@@ -571,7 +656,7 @@
         });
         var list = '';
         targets.forEach(function (t, idx) {
-            var color = t.kind === 'zoi' ? '#ff2bd6' : (t.kind === 'car' ? '#ffb21e' : '#19f3ff');
+            var color = t.student ? '#39ff9c' : (t.kind === 'zoi' ? '#ff2bd6' : (t.kind === 'car' ? '#ffb21e' : '#19f3ff'));
             var ice = t.weight > 0 ? iceLevel(t.weight) : 0;
             list += '<div class="hm-target' + (t.stale ? ' stale' : '') + '" data-ti="' + idx + '">' +
                 '<div class="dot" style="background:' + color + ';box-shadow:0 0 0.5em ' + color + '"></div>' +
@@ -580,16 +665,29 @@
                 '<span class="ds">' + Math.round(t.d) + 'm</span></div>';
         });
         if (!list) { list = '<div class="hm-note">' + (scanning ? 'Scanning area...' : 'No hackable targets in range. Move closer to devices, doors, registers, cameras, cars, or Zois.') + '</div>'; }
-        var radarBox = '<div id="hm-radar">' + rings +
+        var svgOverlay = '<svg class="hm-trace-svg" viewBox="0 0 100 100" preserveAspectRatio="none">' + linesSvg + '</svg>';
+        var pingWave = pingActive ? '<div class="hm-ping-wave"></div>' : '';
+        var radarBox = '<div id="hm-radar" class="' + (pingActive ? 'ping-on' : '') + '">' + rings +
             '<div class="hm-axis" style="left:50%;top:0;bottom:0;width:0.08em"></div>' +
             '<div class="hm-axis" style="top:50%;left:0;right:0;height:0.08em"></div>' +
+            svgOverlay + pingWave +
             '<div id="hm-sweep"></div>' + blips + '</div>' +
+            '<div class="hm-btn" id="hm-ping-btn" style="margin:0 0 0.7em 0;padding:0.55em 0.7em;font-size:1.12em">' +
+            (pingActive ? 'PING ACTIVE // TRACING NODES...' : '&#9889; PING NETWORK (TRACE LINES)') + '</div>' +
             '<div class="hm-row" style="margin:0 0 0.5em 0"><span class="hm-label">RANGE ' + radius + 'M (+4M/RANK)</span><span class="c-cy">' + targets.length + ' TARGETS</span></div>';
         var listBox = '<div class="hm-card" style="padding:0.4em 0.9em">' + list + '</div>';
         el.innerHTML = '<div class="hm-radar-wrap"><div class="hm-radar-left">' + radarBox + '</div><div class="hm-radar-right">' + listBox + '</div></div>';
+        var pingBtn = $('hm-ping-btn');
+        if (pingBtn) { pingBtn.addEventListener('click', triggerPing); }
         var rows = el.querySelectorAll('.hm-target');
         for (var i = 0; i < rows.length; i++) {
-            rows[i].addEventListener('click', function () { setTab('hacks'); });
+            rows[i].addEventListener('click', function (e) {
+                var t = targets[parseInt(e.currentTarget.getAttribute('data-ti'), 10)];
+                if (t) {
+                    selectedTargetId = t.id;
+                    openTargetHackPicker(t);
+                }
+            });
         }
     }
 

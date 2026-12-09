@@ -1,0 +1,10 @@
+{
+	"TableId": "ST_SNSEventFeed_B5204066",
+	"Entries":
+	{
+		"mod_SNSEventFeed_ZT_Smear_Scam_FeedData_BodyTextList_0_TextId": "[LEAKED] Chat logs show {CharacterName} scammed at least five people out of their savings. Screenshots in the replies.",
+		"mod_SNSEventFeed_ZT_Smear_Cheating_FeedData_BodyTextList_0_TextId": "Someone just dumped {CharacterName}'s DMs online. Flirty messages to three different people... while in a relationship. Yikes.",
+		"mod_SNSEventFeed_ZT_Smear_PastCrime_FeedData_BodyTextList_0_TextId": "An anonymous source sent us old police records naming {CharacterName}. We are verifying the documents.",
+		"mod_SNSEventFeed_ZT_Boost_Fan_FeedData_BodyTextList_0_TextId": "Can we talk about how {CharacterName} is quietly the coolest person in this city? Following them for life."
+	}
+}

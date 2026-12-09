@@ -483,21 +483,24 @@ Older steps (kept for reference):
    - Created & compiled `M_ZT_EdgeU_CollarHolo_Anim` (`T_ZTEdgeU_CollarHolo_D`, `Panner Y = -0.35`, `Emissive × 8.0`, `Roughness = 0.15`, `Base Color = 0`) → assigned to `ZT_GearE_EdgerunnerJacket_0c5818` (`Mesh`, Slot 10) so ZeroTrace's jacket is 100% self-contained with the animated collar too.
    - Repackaged `ZeroTrace_B5204066`, refreshed `ZeroTrace_B5204066.zip`, and synced `ZeroTrace/mod/`.
 
-### >>> RESUME HERE (2026-12-08 night): Step 4 Gameplay, Ping/Animations & In-Game Visual QA <<<
-- **Both mods freshly packaged, verified & zipped:**
-  - `H:\Documents\inZOI\Mods\Local\ZeroTrace_B5204066.zip` (`105.45 MB`, 12/08 21:20) — 11 Lua scripts (`B1/Zoi/`, `B2/Zoi/`, `ZeroTraceStealth.lua`), both UI apps (`HackerManye`, `ZeroTraceTerminal`), animated Matrix screens (`M_ZT_MatrixScreen_Anim` on Battlestation Slot 9 + Pro Workstation Desk Slot 3), animated collar (`M_ZT_EdgeU_CollarHolo_Anim` on Edgerunner Jacket Slot 10), 3D pure-white `EMERGENCY` lettering + crisp ripstop fabric.
-  - `H:\Documents\inZOI\Mods\Local\CyberpunkStyleEdgerunnerJacket_BC430D28.zip` (`24.59 MB`, 12/08 20:50) — animated collar (`M_CPEdge_CollarHolo_Anim` on Slot 10), 3D pure-white `EMERGENCY` lettering + crisp ripstop fabric.
-- **Fast ModKit Tricks Learned (Save Hours Next Session!):**
-  - **Unreal Python in ModKit:** Click `Enter Console Command` in ModKit and run `py "h:/Documents/Modding Dev/ZeroTrace/tools/<script>.py"` to create/wire/compile/save UE5 Materials via `unreal.MaterialEditingLibrary` in ~2 seconds (see `tools/make_anim_materials.py`).
-  - **Non-blocking `modkit_package`:** Trigger packaging via `pwsh ZeroTrace/tools/tool.ps1 modkit_package '{"plugin":"..."}'` in background (`WaitMsBeforeAsync=5000`), then immediately screenshot ModKit with `windows-computer-use` (`automation_visual`) to click **Save Selected** / **OK** / **Yes** on any modal popup without eating 3-minute MCP timeouts!
-  - **`windows-computer-use` MCP:** Registered in `C:\Users\thecl\.gemini\config\mcp_config.json` (NOT `~/.gemini/antigravity/mcp_config.json`). Always call `approve_automation(duration_minutes=15)` first, use `automation_windows(operation="find", title="...")` (fast Win32 path; never `list` which hangs on UE5 UIA), and `format="jpeg"`.
-- **Next Tasks (in order):**
-  1. **Gameplay upgrades (`workspace/lua/B2/` + JsonPatch):**
-     - **Hack School Grades** targeting any Zoi / student (not just household students).
-     - **Parked Car hack** phone-trigger fallback (from HackerManye phone app when near a parked household car).
-     - **Idol Stage Sabotage / `RemoveFan` tie-in** (`FB2Script_Idol` / `FB2Script_Fame`, `Buff_Idol_StageReady_*`).
-  2. **Cyberpunk Ping trace lines & custom/mapped animations + VFX:**
-     - Cyberpunk-style Ping trace lines / visual radar pulse from phone to nearby hackable targets.
-     - Holding HoloPhone Duo prop in hand during hacks, Phone Deck Flick, Battlestation rapid-typing + screen glow, Panic Wipe, and hack VFX.
-  3. **In-Game Visual QA (`Modtest` save `20261202-094022`, Ri-won `19225`):**
-     - Verify animated cascading green Matrix screens (Battlestation + Pro Workstation Desk) and animated cyan inner collar + crisp white 3D `EMERGENCY` text + ripstop fabric on both jacket mods.
+### Completed This Session (2026-12-08 night)
+10. **Step 4 Gameplay Upgrades (`workspace/lua/B2/ZeroTraceHacks.lua`, `B2/Zoi/ZeroTraceRemote.lua`, `B1/Zoi/ZeroTraceToast.lua`, `app/hackermanye/app.js`, validated 0 errors / 0 warnings):**
+    - **Hack School Grades (Any Student):** Upgraded `ZeroTrace.grades(hackerId, targetId)` to target any specific nearby student (`Child`/`LowTeen`/`HighTeen`) picked in HackerManye (`AddExamPreparation +30` + `AddExamStudyBonus +15`), or auto-scan household -> lot visitors -> town roster (up to 3 students) when run on self. Radar now tags students with neon-green `stu` blips.
+    - **Parked Car Phone-Trigger Fallback:** When `interaction.execute ZT_Car_Hijack` is rejected by the engine for a vehicle, HackerManye automatically falls back to `bridge/cmd` `hijack_car` -> B1 `hijackParkedCar` (attempts `EnterVehicle_Driver` if drivable; otherwise plays `Self_SmartPhone_Check` and runs an ECU/keyfob clone fallback for scaled Mew + `ZT_Car_Hijack` crime + contract step + ICE Breach mini-game).
+    - **Idol Stage Sabotage & `RemoveFan` Tie-In:** Added `ZeroTrace.sabotageStage(hackerId, targetId)` (Rank 3, Trace 35, `ZT_Idol_Sabotage` in HackerManye `HACKS` + Radar quick-picker) — strips `Buff_Idol_StageReady_High/Mid/Low`, posts a Bubbly scandal (`SnsFeed_Scandal_*`), tanks reputation (`Fame_Middle_Reputation_Negative_High`), drains fans via `FB2Script_Fame:Execute_RemoveFan`, and triggers `STAGE SOUND BOARD` ICE Breach. Also upgraded `ZeroTrace.smear` to call `RemoveFan` on famous targets (`FamePoint > 0`).
+    - **Disguise Trace Reduction Wired:** Wired `Stealth.disguiseBonus(hackerId)` (15%–35% Trace reduction when wearing ZeroTrace / stealth gear) directly into `ZeroTrace.afterHack`.
+11. **Cyberpunk Ping Trace Lines & Hack Animations/VFX (`app/hackermanye/app.js`, `style.css`, `B1/Zoi/ZeroTraceToast.lua`, `B2/Main.lua`):**
+    - Added **`PING NETWORK (TRACE LINES)`** button on the Radar tab: triggers an 8-second animated cyan/magenta sonar pulse wave (`hm-ping-wave`), color-coded animated SVG dashed trace lines (`hm-trace-svg` / `hm-trace-line`) from center to every detected node, direct click-to-hack Target Action Picker on Radar rows, and live 3D world telemetry speech bubble (`// PING SENT: N network node(s) traced.`) via `zt_ping_fx`.
+    - Added phone-deck flick animation (`Self_SmartPhone_Check`) + speech bubble (`zt_hack_anim`) for app-triggered hacks (`grades`, `idol_sabotage`) and **Panic Wipe** alert bubble when wiping records at Trace >= 75.
+12. **In-Game Visual & Runtime QA (`Modtest` `20261202-094022`):**
+    - Verified `ZeroTrace_B5204066` loads cleanly (`[B1] [ZeroTrace] B1 ready`, `[B2] [ZeroTrace] B2 ready`, 0 Lua errors).
+    - Visually verified **Edgerunner Jacket (`ZT_GearE_EdgerunnerJacket_0c5818`)** on Mitchell (`20522`, Everyday outfit): vibrant EMT yellow ripstop fabric, crisp white reflective stripes, glowing animated cyan inner collar, lime hip webbing, zero clipping or floating hands while walking.
+    - Placed both `ZT_BattlestationChair_333466` and `ZT_ProWorkstationDesk_0eb21d` cleanly in Build Mode (`Dowon Villa`, 1:1 scale, valid pricing & placement).
+    - **Important Multi-Mod Note Observed:** When other script mods (`VelvetZoi`, `AutoModConflictManager`) register `B1/B2 Zoi:*` bindings after `ZeroTrace`, the engine routes `Zoi:*` messages only to the last-registered binding. Keeping ZeroTrace enabled without conflicting `Zoi:*` mods (or loading ZeroTrace last) ensures `ZeroTraceToast` and `ZeroTraceRemote` receive all `send_to_sim`/`send_to_client` messages.
+
+### >>> RESUME HERE (Next Session): Final Visual Polish & CurseForge Submission <<<
+- **Freshly packaged & synced:** `H:\Documents\inZOI\Mods\Local\ZeroTrace_B5204066.zip` + `ZeroTrace/mod/`.
+- **Remaining before CurseForge upload (contest deadline 2026-12-13 23:59 UTC):**
+  1. Remove "Watch Dogs style" wording in `Meta/mod_manifest.json` description (third-party name) and update `curseforge/description.md` with the new Step 4 features (Idol Stage Sabotage, Any-Student School Grades, Parked Car phone fallback, Cyberpunk Ping trace lines, Disguise & Police Evade).
+  2. Test HackerManye phone app live in-game with `VelvetZoi`/`AutoModConflictManager` temporarily disabled (or ZeroTrace loaded last) to confirm `zt_app` round-trip toasts in `inzoi_lua.log`, and capture an indoor screenshot of the Battlestation Chair + Pro Workstation Desk Matrix screens inside `Dowon Villa`.
+  3. Final CurseForge upload & publish (user's call).

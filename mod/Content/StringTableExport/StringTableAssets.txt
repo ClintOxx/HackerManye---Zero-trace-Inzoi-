@@ -1,0 +1,4 @@
+String/mod_ST_SNSHashTag_B5204066
+String/mod_ST_SNSEventFeed_B5204066
+String/mod_ST_Object_B5204066
+String/mod_ST_InteractionBag_B5204066
