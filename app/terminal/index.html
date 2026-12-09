@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Zero Trace Network</title>
+<link rel="stylesheet" href="coui://inzoi/mod/inzoi-fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app-root">
+  <div id="title-bar"><span id="title-text">Zero Trace Network</span>
+    <div id="title-buttons"><span id="minimize-btn">_</span><span id="close-btn">X</span></div></div>
+  <div id="content">
+    <div id="zt-browser">
+      <div id="zt-chrome">
+        <div class="zt-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+        <div class="zt-url">https://<span>zerotrace.onion</span>/terminal  //  ENCRYPTED NODE</div>
+        <div class="zt-user" id="zt-who">CONNECTING...</div>
+        <div id="zt-close" title="Close Terminal">&#215;</div>
+      </div>
+      <div id="zt-nav">
+        <div class="zt-brand">ZERO TRACE <span>NETWORK</span></div>
+        <div class="zt-nav-links">
+          <div class="zt-nav-item on" data-page="overview">OVERVIEW</div>
+          <div class="zt-nav-item" data-page="perks">RANKS &amp; PERKS</div>
+          <div class="zt-nav-item" data-page="missions">CONTRACTS</div>
+          <div class="zt-nav-item" data-page="history">COMPLETED</div>
+        </div>
+      </div>
+      <div id="zt-main">
+        <div class="zt-page" id="pg-overview"></div>
+        <div class="zt-page hidden" id="pg-perks"></div>
+        <div class="zt-page hidden" id="pg-missions"></div>
+        <div class="zt-page hidden" id="pg-history"></div>
+      </div>
+      <div id="zt-footer">
+        <span>NODE: ZERO-TRACE-09</span>
+        <span id="zt-foot-stat">UPLINK READY</span>
+        <span>PRESS F9 OR CLICK &#215; TO DISCONNECT</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="coui://inzoi/cohtml.js"></script>
+<script src="coui://inzoi/mod/inzoi-sdk.js"></script>
+<script src="window.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

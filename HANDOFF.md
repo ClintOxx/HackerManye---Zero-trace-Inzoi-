@@ -438,3 +438,66 @@ Older steps (kept for reference):
     - Fixed missing shoulder-top holes beside collars/hood by raising `NECK_CO` (`152.0–152.2` → `156.4–156.8`) with neck-edge ease taper and BVH-snapped collar anchors (`shoulder_misses: 0` across all 4 jackets).
     - Fixed inner-elbow / underarm clipping in CAZ arm-down & elbow-flex poses via `co.inner_arm_weight` (trims rib-facing underarm puff & fold depth) + `co.elbow_crease_ease` (`+0.95 cm` front-inner elbow crease clearance) in `caz_tailor_opus.py`. Re-imported all 4 jacket FBXs into ModKit, re-assigned all material slots, saved, and synced.
     - Verified `ZT_OutfitC_NeonMeshTop_b8af71` is properly configured in **Tops → T-Shirts** (`GarmentTop`/`GarmentTopMesh`, `Mesh` + `DeformedMesh` set); Outerwear Windbreaker is jacket-only.
+
+## >>> RESUME HERE (2026-12-08 evening): Animated Inner Collar, Jacket `EMERGENCY` Fix & Step 4 <<<
+
+### Completed This Session (2026-12-08)
+1. **HackerManye Phone App Overhaul (`ZeroTrace/app/hackermanye/` → ModKit `ui/HackerManye`, packaged & verified):**
+   - Fixed Cohtml wheel scrolling (explicit `wheel` handler updating `scrollTop` + visible cyan scrollbars).
+   - Added **Expand / Wide Mode (`↗` / `↙` in bottom bar)** toggling between compact phone rect and two-column wide view.
+   - Added **First-Time New-User Onboarding Guide Popup (`?` in bottom bar)** persisted via `uimod.cfg_save` (`ui/guide_seen`).
+   - Added unified **`HACKS` tab** (all hacks grouped by category, rank gates, live target counts, inline **Target Picker** when multiple targets are in range).
+   - Upgraded **Radar** with a **20-second sticky cache** (`Signal fading`) so moving Zois/cars don't vanish mid-click, and rewrote all copy for clarity.
+2. **Zero Trace Network Computer / Terminal Website UI (`ZeroTrace/app/terminal/` → ModKit `ui/ZeroTraceTerminal`, packaged & verified):**
+   - Browser-style `https://zerotrace.onion/terminal` UI toggled with **`F9`**: Overview, 10-Rank Perk Tree, Dark Net Contracts, and Completed Mission History.
+3. **Disguise, Device Distraction & Police Search/Evade (`workspace/lua/B2/ZeroTraceStealth.lua` + `workspace/lua/B2/Main.lua`, validated 0 errors, packaged & verified):**
+   - Wearing Zero Trace / stealth gear grants 15%–35% Trace reduction & +15% police evade.
+   - `ZT_Device_Overload` triggers a 120s distraction window (+20% police evade).
+   - Arrests roll `20 + 6 × Rank`% + Disguise + Distraction (max 92%) evade check before busting; on success cancels arrest and removes `Buff_Witness_Call_Police`.
+   - **Gotcha fixed:** Restored missing `Content/StringTableExport/*.json` files in ModKit; always edit Lua in `workspace/lua/` (ModKit overwrites `lua/` from `workspace/lua/` during packaging).
+4. **Player Guide Created:** `ZeroTrace/PLAYER_GUIDE.md`.
+5. **Packaged & Zipped (2026-12-08):**
+   - `H:\Documents\inZOI\Mods\Local\ZeroTrace_B5204066` + `ZeroTrace_B5204066.zip` (`12/08 19:00`, 104.03 MB) — verified all 11 Lua scripts (`B1/Zoi/`, `B2/Zoi/`, `ZeroTraceStealth.lua`) and both UI apps (`HackerManye`, `ZeroTraceTerminal`).
+   - `H:\Documents\inZOI\Mods\Local\CyberpunkStyleEdgerunnerJacket_BC430D28` + `.zip` (`12/08 18:45`, 23.71 MB).
+   - Synced `ZeroTrace/mod/` via `sync-mod.ps1`.
+6. **Windows Computer Use MCP Installed & Ready (active after Antigravity reload):**
+   - Cloned & installed `sandraschi/windows-computer-use-mcp` (`v0.8.0`) in `H:\Documents\Modding Dev\Tools\windows-computer-use-mcp` via `uv sync` (`SMOKE TEST PASS`, display `3840x2160` @ 1.2× DPI).
+   - Registered `"windows-computer-use"` in `C:\Users\thecl\.gemini\antigravity\mcp_config.json`.
+   - Low-token companion skill at `C:\Users\thecl\.agents\skills\windows-computer-use\SKILL.md`.
+
+### Completed This Session (2026-12-08 late evening)
+7. **Animated Inner Collar (`M_CPEdge_CollarHolo_Anim`) Finished & Assigned:**
+   - Fixed `windows-computer-use` MCP registration (`C:\Users\thecl\.gemini\config\mcp_config.json` -> direct `.venv\Scripts\python.exe` + `PYTHONPATH`) and patched `portmanteau_visual.py` (`format="jpg"` -> `"JPEG"` + `os.makedirs`).
+   - Wired `M_CPEdge_CollarHolo_Anim` in ModKit Material Editor via `windows-computer-use`: `Panner (Speed Y = -0.35)` -> `Texture Sample (T_CPEdge_CollarHolo_D, Virtual Color)` -> `Multiply (B = 8.0)` -> `Emissive Color`, `Base Color = (0.007, 0.007, 0.007)`, `Roughness = 0.15`, compiled & saved (`21,880 B`).
+   - Assigned `M_CPEdge_CollarHolo_Anim` to Slot 10 (`M_ZTEdgeU_CollarHolo`) on `CyberpunkStyleEdgerunnerJacket_BC430D28` (`CPEdge_Jacket_be7d7d`). (Kept `ZeroTrace_B5204066` self-contained with its own `MI_ZT_EdgeU_CollarHolo` to avoid cross-plugin references.)
+8. **Jacket `EMERGENCY` Text & Crisp Woven Ripstop Fabric Fixed & Visually Verified (`assets/caz/build_gear_e_edgerunner_ultra.py`):**
+   - Added thin 3D raised `EMERGENCY` stencil lettering (`EdgeU_CollarEmergencyText`, `lift=0.46 cm`, inward `solidify=0.16 cm`, UV `(0.125, 0.5)` on pure-white rib crest) assigned to `M_ZTEdgeU_WhiteRib` (Custom Color OFF -> always stays crisp pure white regardless of Main/Sub/Accent color).
+   - Restored crisp aspect-ratio-matched woven EMT ripstop fabric on `YellowShell`, `CollarBack`, and `CollarPad` (mirrored to both `gear_e_edgerunner_ultra/` and `edgerunner_colorable/` with balanced weave alpha for UE5 Custom Color).
+   - Visually verified in Blender renders (`ZT_GearE_Edgerunner_Ultra_BackCloseup_QA.png`, `ZT_GearE_Edgerunner_Ultra_QA.png`).
+   - Imported updated 12 textures + `SK_ZT_GearE_EdgerunnerJacket_Ultra.fbx` into **both** `CyberpunkStyleEdgerunnerJacket_BC430D28` and `ZeroTrace_B5204066`, ran Texture Format Migration, repackaged both mods, and refreshed both `.zip` archives.
+
+9. **42" Matrix Terminal Animated Green Code Shader & ZeroTrace Animated Collar Shader (`tools/make_anim_materials.py`, packaged & synced):**
+   - Generated seamless 1024×1024 cascading neon-green hacker rain texture `ZeroTrace/assets/textures/build/T_ZT_MatrixRain_BC.png` and imported into `ZeroTrace_B5204066`.
+   - Discovered ModKit's `Enter Console Command` supports `py "<script.py>"` for instant Unreal Python `MaterialEditingLibrary` authoring!
+   - Created & compiled `M_ZT_MatrixScreen_Anim` (`T_ZT_MatrixRain_BC`, `Panner Y = -0.25`, `Emissive × 5.5`, `Roughness = 0.12`, `Base Color = 0`) → assigned to `ZT_BattlestationChair_333466` (`StaticMesh`, Slot 9) and `ZT_ProWorkstationDesk_0eb21d` (`StaticMesh`, Slot 3).
+   - Created & compiled `M_ZT_EdgeU_CollarHolo_Anim` (`T_ZTEdgeU_CollarHolo_D`, `Panner Y = -0.35`, `Emissive × 8.0`, `Roughness = 0.15`, `Base Color = 0`) → assigned to `ZT_GearE_EdgerunnerJacket_0c5818` (`Mesh`, Slot 10) so ZeroTrace's jacket is 100% self-contained with the animated collar too.
+   - Repackaged `ZeroTrace_B5204066`, refreshed `ZeroTrace_B5204066.zip`, and synced `ZeroTrace/mod/`.
+
+### >>> RESUME HERE (2026-12-08 night): Step 4 Gameplay, Ping/Animations & In-Game Visual QA <<<
+- **Both mods freshly packaged, verified & zipped:**
+  - `H:\Documents\inZOI\Mods\Local\ZeroTrace_B5204066.zip` (`105.45 MB`, 12/08 21:20) — 11 Lua scripts (`B1/Zoi/`, `B2/Zoi/`, `ZeroTraceStealth.lua`), both UI apps (`HackerManye`, `ZeroTraceTerminal`), animated Matrix screens (`M_ZT_MatrixScreen_Anim` on Battlestation Slot 9 + Pro Workstation Desk Slot 3), animated collar (`M_ZT_EdgeU_CollarHolo_Anim` on Edgerunner Jacket Slot 10), 3D pure-white `EMERGENCY` lettering + crisp ripstop fabric.
+  - `H:\Documents\inZOI\Mods\Local\CyberpunkStyleEdgerunnerJacket_BC430D28.zip` (`24.59 MB`, 12/08 20:50) — animated collar (`M_CPEdge_CollarHolo_Anim` on Slot 10), 3D pure-white `EMERGENCY` lettering + crisp ripstop fabric.
+- **Fast ModKit Tricks Learned (Save Hours Next Session!):**
+  - **Unreal Python in ModKit:** Click `Enter Console Command` in ModKit and run `py "h:/Documents/Modding Dev/ZeroTrace/tools/<script>.py"` to create/wire/compile/save UE5 Materials via `unreal.MaterialEditingLibrary` in ~2 seconds (see `tools/make_anim_materials.py`).
+  - **Non-blocking `modkit_package`:** Trigger packaging via `pwsh ZeroTrace/tools/tool.ps1 modkit_package '{"plugin":"..."}'` in background (`WaitMsBeforeAsync=5000`), then immediately screenshot ModKit with `windows-computer-use` (`automation_visual`) to click **Save Selected** / **OK** / **Yes** on any modal popup without eating 3-minute MCP timeouts!
+  - **`windows-computer-use` MCP:** Registered in `C:\Users\thecl\.gemini\config\mcp_config.json` (NOT `~/.gemini/antigravity/mcp_config.json`). Always call `approve_automation(duration_minutes=15)` first, use `automation_windows(operation="find", title="...")` (fast Win32 path; never `list` which hangs on UE5 UIA), and `format="jpeg"`.
+- **Next Tasks (in order):**
+  1. **Gameplay upgrades (`workspace/lua/B2/` + JsonPatch):**
+     - **Hack School Grades** targeting any Zoi / student (not just household students).
+     - **Parked Car hack** phone-trigger fallback (from HackerManye phone app when near a parked household car).
+     - **Idol Stage Sabotage / `RemoveFan` tie-in** (`FB2Script_Idol` / `FB2Script_Fame`, `Buff_Idol_StageReady_*`).
+  2. **Cyberpunk Ping trace lines & custom/mapped animations + VFX:**
+     - Cyberpunk-style Ping trace lines / visual radar pulse from phone to nearby hackable targets.
+     - Holding HoloPhone Duo prop in hand during hacks, Phone Deck Flick, Battlestation rapid-typing + screen glow, Panic Wipe, and hack VFX.
+  3. **In-Game Visual QA (`Modtest` save `20261202-094022`, Ri-won `19225`):**
+     - Verify animated cascading green Matrix screens (Battlestation + Pro Workstation Desk) and animated cyan inner collar + crisp white 3D `EMERGENCY` text + ripstop fabric on both jacket mods.

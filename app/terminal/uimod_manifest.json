@@ -1,0 +1,12 @@
+{
+  "name": "Zero Trace Network Terminal",
+  "entry": "index.html",
+  "triggers": [
+    {
+      "id": "zt_terminal_hotkey",
+      "type": "keybind",
+      "key": "F9",
+      "action": "toggle"
+    }
+  ]
+}

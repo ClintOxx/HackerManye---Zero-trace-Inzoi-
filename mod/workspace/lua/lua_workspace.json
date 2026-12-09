@@ -10,8 +10,8 @@
 			{
 				"errorCount": 0,
 				"warningCount": 0,
-				"analyzedAt": "2026-12-01T07:34:44.617Z",
-				"fileHash": "3f848391661c5aed740efa26de439501"
+				"analyzedAt": "2026-12-08T23:47:19.245Z",
+				"fileHash": "0fe4cda08a0b7998126b04c11f9d9bbc"
 			}
 		},
 		"B2/ZeroTraceHacks.lua":
@@ -22,8 +22,8 @@
 			{
 				"errorCount": 0,
 				"warningCount": 0,
-				"analyzedAt": "2026-12-01T07:34:44.617Z",
-				"fileHash": "7d2c2c6013e6818a9277fe7132f359ea"
+				"analyzedAt": "2026-12-08T23:47:19.245Z",
+				"fileHash": "71c5f487bea3c2ce4511a674aa985e81"
 			}
 		},
 		"B1/Main.lua":
@@ -34,19 +34,93 @@
 			{
 				"errorCount": 0,
 				"warningCount": 0,
-				"analyzedAt": "2026-12-01T07:34:44.617Z",
-				"fileHash": "3432d2c1a2dcb101593ddc9efe342997"
+				"analyzedAt": "2026-12-08T23:47:19.245Z",
+				"fileHash": "112e50d448ebd796d50a0a4ed597ed2a"
 			}
 		},
 		"B1/Zoi/ZeroTraceToast.lua":
 		{
 			"origin": "user",
-			"createdAt": "2026-12-01T11:48:47.597Z"
+			"createdAt": "2026-12-01T11:48:47.597Z",
+			"analysis":
+			{
+				"errorCount": 0,
+				"warningCount": 0,
+				"analyzedAt": "2026-12-08T23:47:19.245Z",
+				"fileHash": "1976f4f29eb321fc17bd3ec66a4ae54c"
+			}
 		},
 		"B2/Zoi/ZeroTraceRemote.lua":
 		{
 			"origin": "user",
-			"createdAt": "2026-12-01T17:47:55.917Z"
+			"createdAt": "2026-12-01T17:47:55.917Z",
+			"analysis":
+			{
+				"errorCount": 0,
+				"warningCount": 0,
+				"analyzedAt": "2026-12-08T23:47:19.245Z",
+				"fileHash": "4b5e501a893a5d97ed74788863dbc432"
+			}
+		},
+		"B1/ZeroTraceApp.lua":
+		{
+			"origin": "user",
+			"createdAt": "2026-12-08T23:47:17.808Z",
+			"analysis":
+			{
+				"errorCount": 0,
+				"warningCount": 0,
+				"analyzedAt": "2026-12-08T23:47:19.245Z",
+				"fileHash": "48d1c6784f760d310e14162b38f584a5"
+			}
+		},
+		"B1/ZeroTraceDelayed.lua":
+		{
+			"origin": "user",
+			"createdAt": "2026-12-08T23:47:17.809Z",
+			"analysis":
+			{
+				"errorCount": 0,
+				"warningCount": 0,
+				"analyzedAt": "2026-12-08T23:47:19.245Z",
+				"fileHash": "c90da28e6716a51de2ea0c26013745b0"
+			}
+		},
+		"B1/ZeroTraceState.lua":
+		{
+			"origin": "user",
+			"createdAt": "2026-12-08T23:47:17.809Z",
+			"analysis":
+			{
+				"errorCount": 0,
+				"warningCount": 0,
+				"analyzedAt": "2026-12-08T23:47:19.245Z",
+				"fileHash": "2723236db4163b5ffe1402de19b0f98d"
+			}
+		},
+		"B2/ZeroTraceContracts.lua":
+		{
+			"origin": "user",
+			"createdAt": "2026-12-08T23:47:17.810Z",
+			"analysis":
+			{
+				"errorCount": 0,
+				"warningCount": 0,
+				"analyzedAt": "2026-12-08T23:47:19.245Z",
+				"fileHash": "3b3c4da4c86342cdbbcc14d70463b9db"
+			}
+		},
+		"B2/ZeroTraceRank.lua":
+		{
+			"origin": "user",
+			"createdAt": "2026-12-08T23:47:17.812Z",
+			"analysis":
+			{
+				"errorCount": 0,
+				"warningCount": 0,
+				"analyzedAt": "2026-12-08T23:47:19.245Z",
+				"fileHash": "5199692660d568b03b8fed4e8eda1949"
+			}
 		}
 	}
 }

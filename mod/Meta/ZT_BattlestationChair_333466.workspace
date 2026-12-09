@@ -58,7 +58,7 @@
 				"/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Carbon.MI_ZT_Battlestation_Carbon",
 				"/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Leather.MI_ZT_Battlestation_Leather",
 				"/ZeroTrace_B5204066/Materials/MI_ZT_Build_LeatherPiping.MI_ZT_Build_LeatherPiping",
-				"/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Screen.MI_ZT_Battlestation_Screen"
+				"/ZeroTrace_B5204066/Materials/M_ZT_MatrixScreen_Anim.M_ZT_MatrixScreen_Anim"
 			]
 		}
 	],
@@ -137,7 +137,7 @@
 			{
 				"x": 0,
 				"y": 0,
-				"z": 0
+				"z": 112.499
 			},
 			"relativeRotation":
 			{
@@ -154,9 +154,9 @@
 			"bIsBoxComponent": false,
 			"boxExtent":
 			{
-				"x": 0,
-				"y": 0,
-				"z": 0
+				"x": 62.499000000000002,
+				"y": 87.498999999999995,
+				"z": 112.499
 			}
 		},
 		{
@@ -721,14 +721,14 @@
 	],
 	"bounds":
 	{
-		"bUseMeshBoundsForAreaBox": true,
+		"bUseMeshBoundsForAreaBox": false,
 		"bUseMeshCollisionBox": false,
 		"bIsCeil": false,
 		"areaBoxSize":
 		{
-			"x": 4,
-			"y": 3,
-			"z": 6
+			"x": 5,
+			"y": 7,
+			"z": 9
 		},
 		"ignoreComponentNames": [],
 		"size":

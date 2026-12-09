@@ -1,14 +1,12 @@
 /**
  * HackerManye: Zero Trace -- phone app (UI Mod, "mobileapp" trigger).
- * The game puts our icon in the native phone grid and shows this view when it is tapped.
- * We draw the app exactly over the phone's screen.
- *
- * Data:
- *   Lua (B2) -> app : send_to_client messages arrive as 'lua_message.<type>' events
- *                     with JSON content (zt_state, zt_alert, zt_minigame).
- *   app -> Lua      : commands are queued in this mod's cfg file (bridge/cmd);
- *                     B1/Main.lua polls it and forwards them to B2 as "zt_app" messages.
- *   Radar           : read directly with the entity.scan_* CLI commands.
+ * Features:
+ *   - Compact Phone overlay + Expanded Wide Mode toggle
+ *   - Explicit Cohtml wheel & drag scrolling
+ *   - First-time New-User Onboarding Guide (reopenable via '?')
+ *   - Unified HACKS tab with rank gates, clear descriptions & multi-target picker
+ *   - Sticky Radar / Ping cache (moving Zois/cars stay targetable for 20s)
+ *   - Dark Net Contracts, Status, Alert Log & ICE Breach mini-game
  */
 (function () {
     'use strict';
@@ -24,15 +22,12 @@
         try { return Promise.resolve(wf.cli(cmd, params || {})).catch(function () { return null; }); }
         catch (e) { return Promise.resolve(null); }
     }
-    // CLI results come back as { success, message, data } with data as an object or a JSON string.
     function dataOf(r) {
         if (!r) { return null; }
         var d = (r.data !== undefined) ? r.data : r;
         if (typeof d === 'string') { try { return JSON.parse(d); } catch (e) { return d; } }
         return d;
     }
-    // Lua message payloads: send_to_client content must be JSON; the game merges its
-    // fields into the event object ({event:"lua_message.<type>", ...fields}).
     function payload(d) {
         if (d == null) { return {}; }
         if (typeof d === 'string') { try { return JSON.parse(d); } catch (e) { return {}; } }
@@ -42,15 +37,12 @@
     }
 
     // ------------------------------------------------------------------ bridge to Lua
-    // Entry: "<seq>|<command>|<argument>|<zoiId>". The Zoi id comes from here because
-    // entity.get_possessed is a sim-thread command that game-thread Lua cannot call.
     var queue = [];
     var seq = Date.now();
     var lastSend = { key: '', at: 0 };
     function send(cmd, arg) {
-        // Collapse bursts of the same command (several refresh paths can ask for state at once).
         var key = cmd + '|' + (arg || '');
-        if (key === lastSend.key && Date.now() - lastSend.at < 1000) { return; }
+        if (key === lastSend.key && Date.now() - lastSend.at < 900) { return; }
         lastSend.key = key; lastSend.at = Date.now();
         withWho(function (id) {
             seq += 1;
@@ -60,9 +52,10 @@
         });
     }
 
-    // ------------------------------------------------------------------ placement over the phone
-    var visible = false;      // the app screen is open
-    var rect = null;          // last phone screen rect (screen px)
+    // ------------------------------------------------------------------ placement + Expand Mode
+    var visible = false;
+    var expanded = false;
+    var phoneRect = null;
 
     function findWidget(name) {
         return cli('ui.find', { window: 'Smartphone', name: name, limit: 5 }).then(function (r) {
@@ -75,7 +68,6 @@
         });
     }
 
-    // The phone's screen, derived from its app list (measured on the vanilla phone).
     function measurePhone() {
         return Promise.all([findWidget('ScrollBox_AppList'), findWidget('BW_Button_OpenWeatherEdit')]).then(function (r) {
             var sb = r[0], wb = r[1];
@@ -86,26 +78,48 @@
         });
     }
 
-    function defaultRect() {
+    function defaultPhoneRect() {
         var vw = window.innerWidth || 1920, vh = window.innerHeight || 1080;
-        var w = Math.round(vw * 0.184), h = Math.round(w * 2.15);
-        return { x: Math.round(vw * 0.762), y: Math.round((vh - h) / 2.6), w: w, h: h };
+        var w = Math.round(vw * 0.19), h = Math.round(w * 2.15);
+        return { x: Math.round(vw * 0.76), y: Math.round((vh - h) / 2.6), w: w, h: h };
     }
 
-    function place(r) {
-        rect = r || rect || defaultRect();
-        root.style.left = rect.x + 'px';
-        root.style.top = rect.y + 'px';
-        root.style.width = rect.w + 'px';
-        root.style.height = rect.h + 'px';
-        root.style.fontSize = (rect.w / 36) + 'px';
-        try { inzoi.view.setContentRect(rect.x, rect.y, rect.w, rect.h); } catch (e) {}
+    function expandedRect() {
+        var vw = window.innerWidth || 1920, vh = window.innerHeight || 1080;
+        var w = Math.min(Math.round(vw * 0.44), 820);
+        var h = Math.min(Math.round(vh * 0.82), 880);
+        var x = Math.max(24, Math.round(vw - w - vw * 0.04));
+        var y = Math.max(24, Math.round((vh - h) / 2));
+        return { x: x, y: y, w: w, h: h };
+    }
+
+    function applyLayout() {
+        var r = expanded ? expandedRect() : (phoneRect || defaultPhoneRect());
+        root.style.left = r.x + 'px';
+        root.style.top = r.y + 'px';
+        root.style.width = r.w + 'px';
+        root.style.height = r.h + 'px';
+        root.style.fontSize = (expanded ? Math.max(11, Math.min(14, r.w / 58)) : (r.w / 36)) + 'px';
+        root.className = expanded ? 'hm-wide' : '';
+        var pill = $('hm-mode-pill');
+        if (pill) { pill.textContent = expanded ? 'EXPANDED' : 'PHONE'; }
+        var eb = $('hm-expand-btn');
+        if (eb) {
+            eb.innerHTML = expanded ? '&#8601;' : '&#8599;';
+            eb.className = 'hm-tool' + (expanded ? ' active' : '');
+        }
+        try { inzoi.view.setContentRect(r.x, r.y, r.w, r.h); } catch (e) {}
+    }
+
+    function toggleExpand() {
+        expanded = !expanded;
+        applyLayout();
+        render();
     }
 
     function showView() { try { inzoi.view.show(); } catch (e) {} }
     function hideView() {
         try { inzoi.view.hover(false); } catch (e) {}
-        // The documented call; inzoi.view.hide() alone does not always hide a mobileapp view.
         try { inzoi.view.command('hide'); } catch (e) { try { inzoi.view.hide(); } catch (e2) {} }
     }
 
@@ -116,7 +130,6 @@
     function rankOf() { return (state && state.rank) || 1; }
     function radarRadius() { return 10 + 4 * rankOf(); }
 
-    // The Zoi the player controls (re-read every time the app opens).
     function refreshWho(done) {
         cli('entity.get_possessed').then(function (r) {
             var d = dataOf(r);
@@ -136,6 +149,167 @@
         if (who.id) { fn(who.id); } else { refreshWho(fn); }
     }
 
+    // ------------------------------------------------------------------ Hack Catalog
+    var HACK_CATALOG = [
+        // Phone / Self
+        { cat: 'PHONE & REMOTE', id: 'ZT_Phone_Skim', name: 'Skim Funds', rank: 1, trace: 25, target: 'self',
+          desc: 'Siphon Mew from unguarded accounts straight into your household funds. Payout scales with Rank.' },
+        { cat: 'PHONE & REMOTE', id: 'ZT_Phone_Grades', name: 'Hack School Grades', rank: 2, trace: 25, target: 'self',
+          desc: 'Break into school servers and boost exam preparation (+30) for students in your household.' },
+        { cat: 'PHONE & REMOTE', id: 'ZT_Phone_TipOff', name: 'Tip Off Police', rank: 5, trace: 20, target: 'self',
+          desc: 'Send an anonymous tip about the last Zoi you framed, maxing their trace and alerting police.' },
+        { cat: 'PHONE & REMOTE', id: 'ZT_Phone_RemoteDrive', name: 'Remote Drive', rank: 5, trace: 25, target: 'self',
+          desc: 'Hijack the controls of a nearby driven car (within 100m). Press C -> Exit Vehicle to disconnect.' },
+        // Government (Range-locked)
+        { cat: 'GOVERNMENT (WITHIN 25M OF POLICE / COURT)', id: 'ZT_Phone_WipeSelf', name: 'Wipe My Record', rank: 1, trace: 30, target: 'self',
+          desc: 'Erase your crime score and active wanted tags. Must be near Police Station, Courthouse, or City Hall.' },
+        { cat: 'GOVERNMENT (WITHIN 25M OF POLICE / COURT)', id: 'ZT_Phone_Court', name: 'Seal Court Records', rank: 6, trace: 40, target: 'self',
+          desc: 'Drop open police charges and pending court sentences. Must be within 25m of a government lot.' },
+        // Devices, Doors, Cameras, Registers
+        { cat: 'DEVICES, DOORS & BUSINESS', id: 'ZT_Device_Overload', name: 'Overload Device', rank: 1, trace: 10, target: 'device',
+          desc: 'Short-circuit a nearby TV, computer, fridge, microwave, or appliance to break it.' },
+        { cat: 'DEVICES, DOORS & BUSINESS', id: 'ZT_Door_Bypass', name: 'Bypass Lock', rank: 1, trace: 15, target: 'door',
+          desc: 'Clone a digital Master Key from a nearby door or gate, granting full door access for 3 hours.' },
+        { cat: 'DEVICES, DOORS & BUSINESS', id: 'ZT_Door_LockDown', name: 'Lock Down Door', rank: 2, trace: 20, target: 'door',
+          desc: 'Lock a nearby door so nobody can enter for 6 hours (use again to unlock).' },
+        { cat: 'DEVICES, DOORS & BUSINESS', id: 'ZT_Cam_Feed', name: 'Tap Camera Feed', rank: 1, trace: 15, target: 'camera',
+          desc: 'Tap a nearby CCTV camera to spy on Zois in the area and cut your trace gain in half for 3 hours.' },
+        { cat: 'DEVICES, DOORS & BUSINESS', id: 'ZT_Biz_HackRegister', name: 'Hack Register', rank: 1, trace: 40, target: 'register',
+          desc: 'Drain cash from a nearby shop POS register (+1,000+ Mew, scales with Rank).' },
+        // Vehicles
+        { cat: 'VEHICLES', id: 'ZT_Car_Hijack', name: 'Hijack Parked Car', rank: 1, trace: 30, target: 'car',
+          desc: 'Unlock and steal a nearby parked household-owned car. Click the parked car directly if remote queue is blocked.' },
+        // Social / Zois
+        { cat: 'SOCIAL & SABOTAGE (ADULT ZOIS)', id: 'ZT_Talk_Messages', name: 'Plant Messages', rank: 1, trace: 20, target: 'zoi',
+          desc: 'Spoof messages from a nearby Zoi\'s phone to sabotage their friendships.' },
+        { cat: 'SOCIAL & SABOTAGE (ADULT ZOIS)', id: 'ZT_Talk_Boost', name: 'Boost on Bubbly', rank: 1, trace: 15, target: 'zoi',
+          desc: 'Run a bot fan campaign on Bubbly to boost a nearby Zoi\'s public reputation.' },
+        { cat: 'SOCIAL & SABOTAGE (ADULT ZOIS)', id: 'ZT_Talk_Smear', name: 'Smear on Bubbly', rank: 2, trace: 25, target: 'zoi',
+          desc: 'Leak fake scandals on Bubbly to tank a nearby Zoi\'s public reputation.' },
+        { cat: 'SOCIAL & SABOTAGE (ADULT ZOIS)', id: 'ZT_Talk_Cheating', name: 'Frame for Cheating', rank: 2, trace: 25, target: 'zoi',
+          desc: 'Send fake affair evidence to a nearby Zoi\'s partner, wrecking their romance.' },
+        { cat: 'SOCIAL & SABOTAGE (ADULT ZOIS)', id: 'ZT_Talk_Frame', name: 'Plant Evidence', rank: 3, trace: 35, target: 'zoi',
+          desc: 'Plant hacking logs on a nearby Zoi so they take the fall. Must be near a government lot.' },
+        { cat: 'SOCIAL & SABOTAGE (ADULT ZOIS)', id: 'ZT_Talk_Blackmail', name: 'Blackmail', rank: 4, trace: 30, target: 'zoi',
+          desc: 'Extort Mew directly from a nearby Zoi\'s household (payout scales with Rank).' }
+    ];
+
+    function matchingTargets(targetType) {
+        if (targetType === 'self') { return [{ id: who.id, name: who.name || 'You', d: 0 }]; }
+        return targets.filter(function (t) {
+            if (targetType === 'device') { return t.subKind === 'device'; }
+            if (targetType === 'door') { return t.subKind === 'door'; }
+            if (targetType === 'camera') { return t.subKind === 'camera'; }
+            if (targetType === 'register') { return t.subKind === 'register'; }
+            if (targetType === 'car') { return t.kind === 'car'; }
+            if (targetType === 'zoi') { return t.kind === 'zoi' && t.adult; }
+            return false;
+        });
+    }
+
+    function executeHack(hack, targetEntityId, targetLabel) {
+        if (!who.id) { pushAlert('No active Zoi detected. Try again in a moment.'); return; }
+        var tid = targetEntityId || who.id;
+        cli('interaction.execute', {
+            entity_id: String(who.id),
+            interaction_bag_id: hack.id,
+            target_entity_id: String(tid),
+            insert_front: true
+        }).then(function (r) {
+            if (r && r.success === false) {
+                pushAlert('Could not queue ' + hack.name + ' from phone. Move closer or click ' + (targetLabel || 'your Zoi') + ' directly.');
+            } else {
+                pushAlert('Queued: ' + hack.name + (targetLabel && hack.target !== 'self' ? ' -> ' + targetLabel : '') + '.');
+            }
+        });
+    }
+
+    function triggerHack(hack) {
+        if (rankOf() < hack.rank) {
+            pushAlert(hack.name + ' is locked until Rank ' + hack.rank + '.');
+            return;
+        }
+        if (hack.target === 'self') {
+            executeHack(hack, who.id, who.name);
+            return;
+        }
+        var matches = matchingTargets(hack.target);
+        if (!matches.length) {
+            pushAlert('No valid target in range for ' + hack.name + '. Move closer or check the Radar tab.');
+            return;
+        }
+        if (matches.length === 1) {
+            executeHack(hack, matches[0].id, matches[0].name);
+            return;
+        }
+        openTargetPicker(hack, matches);
+    }
+
+    function openTargetPicker(hack, matches) {
+        var el = $('hm-picker');
+        var list = '';
+        matches.forEach(function (m, idx) {
+            list += '<div class="hm-target" data-pi="' + idx + '">' +
+                '<div class="dot" style="background:#19f3ff;box-shadow:0 0 0.5em #19f3ff"></div>' +
+                '<div class="nm">' + esc(m.name) + '<small>' + (m.stale ? 'Signal fading (moved out of range)' : 'In range') + '</small></div>' +
+                '<span class="ds">' + Math.round(m.d) + 'm</span></div>';
+        });
+        el.innerHTML =
+            '<div class="hm-ov-head"><div class="hm-ov-title">SELECT TARGET</div>' +
+            '<div class="hm-btn sm warn" id="hm-pick-cancel">CANCEL</div></div>' +
+            '<div class="hm-note" style="margin:0.5em 0">Choose which target to run <b class="c-cy">' + esc(hack.name) + '</b> on:</div>' +
+            '<div class="hm-ov-scroll" id="hm-pick-scroll">' + list + '</div>';
+        el.className = 'hm-overlay';
+        $('hm-pick-cancel').addEventListener('click', function () { el.className = 'hm-overlay hm-hidden'; });
+        var rows = el.querySelectorAll('.hm-target');
+        for (var i = 0; i < rows.length; i++) {
+            rows[i].addEventListener('click', function (e) {
+                var m = matches[parseInt(e.currentTarget.getAttribute('data-pi'), 10)];
+                el.className = 'hm-overlay hm-hidden';
+                if (m) { executeHack(hack, m.id, m.name); }
+            });
+        }
+    }
+
+    // ------------------------------------------------------------------ New-User Guide Popup
+    var guideChecked = false;
+    function showGuide() {
+        var el = $('hm-guide');
+        el.innerHTML =
+            '<div class="hm-ov-head"><div class="hm-ov-title">ZERO TRACE // FIELD GUIDE</div>' +
+            '<div class="hm-btn sm" id="hm-guide-x">CLOSE</div></div>' +
+            '<div class="hm-ov-scroll" id="hm-guide-scroll">' +
+              '<div class="hm-guide-sec"><h3>1. WELCOME TO ZERO TRACE</h3>' +
+              '<p>You are connected to the Zero Trace Network. Pull off hacks to earn <b>XP</b>, climb <b>10 Hacker Ranks</b>, build <b>Street Cred</b>, and unlock stronger exploits and higher payouts.</p></div>' +
+              '<div class="hm-guide-sec"><h3>2. HOW TO RUN HACKS</h3>' +
+              '<p>Use the <b>HACKS</b> tab right here in the app to launch hacks on yourself or nearby targets, OR click directly on devices, doors, CCTV cameras, shop registers, parked cars, and adult Zois (under <i>Conflict</i> / <i>Business</i>).</p></div>' +
+              '<div class="hm-guide-sec"><h3>3. TRACE, HEAT &amp; POLICE</h3>' +
+              '<p>Every hack adds <b>Trace</b> (cools by 3/hr). Hitting <b>100 Trace</b> triggers a police report and arrest (which drops your Rank by 1). Hacking too fast builds <b>Heat</b>, multiplying Trace. Government hacks (Wipe Record, Plant Evidence, Seal Court) require standing within <b>25m</b> of the Police Station, Courthouse, or City Hall.</p></div>' +
+              '<div class="hm-guide-sec"><h3>4. ICE BREACH MINI-GAME</h3>' +
+              '<p>Major hacks trigger an <b>ICE Breach</b> alert. Open this app within 60 seconds and match the hex sequence in order to scrub <b>50% of the Trace</b>. Failing adds extra Trace and Heat.</p></div>' +
+              '<div class="hm-guide-sec"><h3>5. RADAR, JOBS &amp; EXPANDED VIEW</h3>' +
+              '<p>Use <b>JOBS</b> to accept 1–3 step Dark Net Contracts for bonus Mew and XP. Use <b>RADAR</b> to scan nearby targets (range grows +4m per Rank). Tap <b>&#8599;</b> in the bottom bar anytime to expand the app into Wide Mode, or <b>?</b> to reopen this guide.</p></div>' +
+            '</div>' +
+            '<div class="hm-ov-foot"><div class="hm-btn" id="hm-guide-ok">GOT IT — ENTER ZERO TRACE</div></div>';
+        el.className = 'hm-overlay';
+        function dismiss() {
+            el.className = 'hm-overlay hm-hidden';
+            cli('uimod.cfg_save', { mod_id: MOD, section: 'ui', key: 'guide_seen', value: '1' });
+        }
+        $('hm-guide-ok').addEventListener('click', dismiss);
+        $('hm-guide-x').addEventListener('click', dismiss);
+    }
+
+    function maybeShowFirstTimeGuide() {
+        if (guideChecked) { return; }
+        guideChecked = true;
+        cli('uimod.cfg_load', { mod_id: MOD, section: 'ui', key: 'guide_seen' }).then(function (r) {
+            var d = dataOf(r);
+            var val = (d && (d.value !== undefined ? d.value : d)) || '';
+            if (String(val) !== '1') { showGuide(); }
+        });
+    }
+
     // ------------------------------------------------------------------ tabs
     var tab = 'status';
     function setTab(name) {
@@ -144,20 +318,23 @@
         for (var i = 0; i < tabs.length; i++) {
             tabs[i].className = 'hm-tab' + (tabs[i].getAttribute('data-tab') === name ? ' hm-on' : '');
         }
-        ['status', 'jobs', 'radar', 'log'].forEach(function (n) {
+        ['status', 'hacks', 'jobs', 'radar', 'log'].forEach(function (n) {
             $('scr-' + n).className = 'hm-screen' + (n === name ? '' : ' hm-hidden');
         });
         render();
-        if (name === 'radar') { scanRadar(); }
+        if (name === 'radar' || name === 'hacks') { scanRadar(); }
     }
     var tabEls = document.querySelectorAll('.hm-tab');
     for (var t = 0; t < tabEls.length; t++) {
         tabEls[t].addEventListener('click', function (e) { setTab(e.currentTarget.getAttribute('data-tab')); });
     }
+    $('hm-guide-btn').addEventListener('click', function () { showGuide(); });
+    $('hm-expand-btn').addEventListener('click', function () { toggleExpand(); });
     $('hm-close').addEventListener('click', function () { closeApp(); });
 
     function render() {
         if (tab === 'status') { renderStatus(); }
+        else if (tab === 'hacks') { renderHacks(); }
         else if (tab === 'jobs') { renderJobs(); }
         else if (tab === 'radar') { renderRadar(); }
         else { renderLog(); }
@@ -172,7 +349,7 @@
     function renderStatus() {
         var el = $('scr-status');
         if (!state) {
-            el.innerHTML = '<div class="hm-card"><div class="hm-label">UPLINK</div><div class="hm-note">Connecting to the Dark Net...</div></div>';
+            el.innerHTML = '<div class="hm-card"><div class="hm-label">UPLINK</div><div class="hm-note">Connecting to the Zero Trace Network...</div></div>';
             return;
         }
         var s = state;
@@ -182,31 +359,65 @@
         var pips = '';
         for (var i = 0; i < 6; i++) { pips += '<div class="hm-pip' + (i < heat ? (i >= 2 ? ' hot' : ' on') : '') + '"></div>'; }
         var fail = Math.round((s.gov_fail_chance || 0) * 100);
-        el.innerHTML =
-            '<div class="hm-card"><div class="hm-rank"><div class="hm-badge"><b>' + s.rank + '</b></div><div>' +
-            '<div class="hm-label">RANK ' + s.rank + ' / ' + s.max_rank + '</div>' +
+        var cRank = '<div class="hm-card"><div class="hm-rank"><div class="hm-badge"><b>' + s.rank + '</b></div><div>' +
+            '<div class="hm-label">HACKER RANK ' + s.rank + ' / ' + s.max_rank + '</div>' +
             '<div class="hm-big">' + esc(s.title) + '</div></div></div>' +
-            '<div class="hm-row"><span class="hm-label">XP</span><span>' + s.xp + (s.xp_next ? ' / ' + s.xp_next : ' MAX') + '</span></div>' +
-            bar(xpPct, 'xp') + '</div>' +
-            '<div class="hm-card"><div class="hm-row" style="margin-top:0"><span class="hm-label">TRACE</span><span class="c-' + traceClass(trace) + '">' + trace + ' / 100</span></div>' +
+            '<div class="hm-row"><span class="hm-label">EXPERIENCE</span><span>' + s.xp + (s.xp_next ? ' / ' + s.xp_next + ' XP' : ' MAX') + '</span></div>' +
+            bar(xpPct, 'xp') + '</div>';
+        var cTrace = '<div class="hm-card"><div class="hm-row" style="margin-top:0"><span class="hm-label">TRACE LEVEL</span><span class="c-' + traceClass(trace) + '">' + trace + ' / 100</span></div>' +
             bar(trace, traceClass(trace)) +
-            '<div class="hm-note">' + (trace >= 100 ? '<span class="c-rd">You are traced. The police are looking for you.</span>'
-                : (trace >= 75 ? '<span class="c-am">Lie low or wipe your record.</span>' : 'Cools by 3 every hour.')) + '</div></div>' +
-            '<div class="hm-pair"><div class="hm-card"><div class="hm-label">STREET CRED</div><div class="hm-big c-mg">' + s.cred + '</div></div>' +
-            '<div class="hm-card"><div class="hm-label">HEAT</div><div class="hm-pips">' + pips + '</div>' +
-            '<div class="hm-note">' + (heat > 2 ? '<span class="c-am">Trace multiplied</span>' : 'Cool') + '</div></div></div>' +
-            '<div class="hm-card">' +
-            '<div class="hm-row" style="margin-top:0"><span class="hm-label">PAY MULTIPLIER</span><span>x' + Number(s.pay_multiplier || 1).toFixed(2) + '</span></div>' +
-            '<div class="hm-row"><span class="hm-label">GOV FIREWALL FAIL</span><span>' + fail + '%</span></div>' +
-            '<div class="hm-row"><span class="hm-label">CAMS BLIND</span><span>' + (s.ghost_hours > 0 ? s.ghost_hours + ' h' : '-') + '</span></div>' +
-            '<div class="hm-row"><span class="hm-label">HACKS / JOBS / ARRESTS</span><span>' + s.hacks + ' / ' + s.contracts_done + ' / ' + s.arrests + '</span></div>' +
+            '<div class="hm-note">' + (trace >= 100 ? '<span class="c-rd">TRACED! Police are looking for you — lay low or wipe your record.</span>'
+                : (trace >= 75 ? '<span class="c-am">High risk! Wipe your record near a Police Station or wait for cooldown.</span>'
+                : 'Cools down by 3 every in-game hour.')) + '</div></div>';
+        var cPair = '<div class="hm-pair"><div class="hm-card"><div class="hm-label">STREET CRED</div><div class="hm-big c-mg">' + s.cred + '</div><div class="hm-note">Earned from hacks &amp; jobs.</div></div>' +
+            '<div class="hm-card"><div class="hm-label">NETWORK HEAT</div><div class="hm-pips">' + pips + '</div>' +
+            '<div class="hm-note">' + (heat > 2 ? '<span class="c-am">Hot! Extra Trace per hack.</span>' : 'Cool — normal Trace rate.') + '</div></div></div>';
+        var cStats = '<div class="hm-card">' +
+            '<div class="hm-row" style="margin-top:0"><span class="hm-label">PAYOUT BONUS</span><span>x' + Number(s.pay_multiplier || 1).toFixed(2) + '</span></div>' +
+            '<div class="hm-row"><span class="hm-label">GOV FIREWALL RISK</span><span>' + fail + '% fail chance</span></div>' +
+            '<div class="hm-row"><span class="hm-label">RADAR RANGE</span><span>' + radarRadius() + ' m</span></div>' +
+            '<div class="hm-row"><span class="hm-label">CAMERA COVER</span><span>' + (s.ghost_hours > 0 ? s.ghost_hours + ' h (50% Trace)' : 'Inactive') + '</span></div>' +
+            '<div class="hm-row"><span class="hm-label">CAREER (HACKS / JOBS / ARRESTS)</span><span>' + s.hacks + ' / ' + s.contracts_done + ' / ' + s.arrests + '</span></div>' +
             '</div>';
+        el.innerHTML = '<div class="hm-grid-2"><div class="hm-col">' + cRank + cTrace + '</div><div class="hm-col">' + cPair + cStats + '</div></div>';
+    }
+
+    function renderHacks() {
+        var el = $('scr-hacks');
+        var r = rankOf();
+        var html = '<div class="hm-note" style="margin-top:0;margin-bottom:0.7em">Tap any available hack to run it. Hacks that need a nearby device, door, camera, car, or Zoi light up in <span class="c-gr">green</span> when a target is in range (' + radarRadius() + 'm).</div>';
+        var lastCat = '';
+        HACK_CATALOG.forEach(function (h, idx) {
+            if (h.cat !== lastCat) {
+                lastCat = h.cat;
+                html += '<div class="hm-cat">' + esc(h.cat) + '</div>';
+            }
+            var locked = r < h.rank;
+            var matches = locked ? [] : matchingTargets(h.target);
+            var hasTarget = h.target === 'self' || matches.length > 0;
+            var disabled = locked || !hasTarget;
+            var tagCls = locked ? 'locked' : (hasTarget ? 'ready' : 'need');
+            var tagTxt = locked ? ('RANK ' + h.rank) : (h.target === 'self' ? 'READY' : (matches.length ? (matches.length + ' IN RANGE') : 'NO TARGET'));
+            html += '<div class="hm-hack' + (disabled ? ' disabled' : '') + '" data-hi="' + idx + '">' +
+                '<div class="hm-hack-top"><span class="hm-hack-name">' + esc(h.name) + '</span>' +
+                '<span class="hm-hack-tag ' + tagCls + '">' + tagTxt + '</span></div>' +
+                '<div class="hm-hack-desc">' + esc(h.desc) + '</div>' +
+                '<div class="hm-hack-meta">TRACE +' + h.trace + '  //  MIN RANK ' + h.rank + '</div></div>';
+        });
+        el.innerHTML = html;
+        var cards = el.querySelectorAll('.hm-hack');
+        for (var i = 0; i < cards.length; i++) {
+            cards[i].addEventListener('click', function (e) {
+                var h = HACK_CATALOG[parseInt(e.currentTarget.getAttribute('data-hi'), 10)];
+                if (h) { triggerHack(h); }
+            });
+        }
     }
 
     var jobBusy = false;
     function renderJobs() {
         var el = $('scr-jobs');
-        if (!state) { el.innerHTML = '<div class="hm-note">Connecting...</div>'; return; }
+        if (!state) { el.innerHTML = '<div class="hm-note">Connecting to Dark Net Board...</div>'; return; }
         var c = state.contract;
         var html = '';
         if (c) {
@@ -215,46 +426,44 @@
                 steps += '<div class="hm-step' + (st.done ? ' done' : '') + '"><i class="' + (st.done ? 'c-gr' : 'c-cy') + '">' +
                     (st.done ? '[x]' : '[ ]') + '</i><span>' + esc(st.text) + '</span></div>';
             });
-            html += '<div class="hm-card"><div class="hm-label">ACTIVE CONTRACT</div>' + steps +
-                '<div class="hm-row"><span class="hm-label">PAY</span><span class="c-gr">' + Number(c.pay).toLocaleString() + ' Mew</span></div>' +
-                '<div class="hm-row"><span class="hm-label">REWARD</span><span>+' + c.xp + ' XP  +' + c.cred + ' cred</span></div>' +
-                '<div class="hm-row"><span class="hm-label">DEADLINE</span><span class="' + (c.hours_left <= 4 ? 'c-am' : '') + '">' + c.hours_left + ' h</span></div>' +
-                '</div><div class="hm-btn warn" id="hm-job-drop">' + (jobBusy ? '...' : 'ABANDON  (-3 CRED)') + '</div>';
+            html += '<div class="hm-card"><div class="hm-label">ACTIVE DARK NET CONTRACT</div>' + steps +
+                '<div class="hm-row"><span class="hm-label">PAYOUT</span><span class="c-gr">' + Number(c.pay).toLocaleString() + ' Mew</span></div>' +
+                '<div class="hm-row"><span class="hm-label">BONUS REWARD</span><span>+' + c.xp + ' XP  /  +' + c.cred + ' Cred</span></div>' +
+                '<div class="hm-row"><span class="hm-label">TIME LEFT</span><span class="' + (c.hours_left <= 4 ? 'c-am' : '') + '">' + c.hours_left + ' hours</span></div>' +
+                '</div><div class="hm-btn warn" id="hm-job-drop">' + (jobBusy ? 'UPDATING...' : 'ABANDON CONTRACT (-3 CRED)') + '</div>';
         } else {
-            html += '<div class="hm-card"><div class="hm-label">DARK NET BOARD</div>' +
-                '<div class="hm-note">No active contract. Clients post 1-3 step jobs built from your hacks against real Zois and places nearby. ' +
-                'Higher rank = more steps and better pay.</div></div>' +
-                '<div class="hm-btn" id="hm-job-take">' + (jobBusy ? 'DECRYPTING...' : 'FIND A JOB') + '</div>';
+            html += '<div class="hm-card"><div class="hm-label">DARK NET CONTRACT BOARD</div>' +
+                '<div class="hm-note">No active contract. Accept a procedural 1–3 step hacking job targeting real Zois, devices, and locations nearby. Higher Hacker Rank unlocks bigger jobs and higher payouts.</div></div>' +
+                '<div class="hm-btn" id="hm-job-take">' + (jobBusy ? 'DECRYPTING...' : 'FIND A NEW CONTRACT') + '</div>';
         }
-        html += '<div class="hm-note" style="margin-top:1.2em">Jobs done: ' + state.contracts_done + '. Pay x' + Number(state.pay_multiplier || 1).toFixed(2) + ' at your rank.</div>';
+        html += '<div class="hm-note" style="margin-top:1.1em">Completed contracts: <b>' + state.contracts_done + '</b>  //  Current payout multiplier: <b>x' + Number(state.pay_multiplier || 1).toFixed(2) + '</b></div>';
         el.innerHTML = html;
         var take = $('hm-job-take'), drop = $('hm-job-drop');
         if (take) { take.addEventListener('click', function () { if (!jobBusy) { jobBusy = true; send('accept'); renderJobs(); } }); }
         if (drop) { drop.addEventListener('click', function () { if (!jobBusy) { jobBusy = true; send('abandon'); renderJobs(); } }); }
     }
 
-    // ------------------------------------------------------------------ radar
+    // ------------------------------------------------------------------ Sticky Radar
     var DEVICES = { TV01: 1, LGOLEDFlex: 1, Computer01: 1, Laptop01: 1, PCCafeComputer: 1, Microwave01: 1, Fridge01: 1,
         Fridge02: 1, Fridge04: 1, KitchenRange01: 1, Induction01: 1, WashingMachine01: 1, Dryer01: 1 };
     var REGISTERS = { POS01: 1, DEV_POS01: 1 };
     var CAMERAS = { CCTV01: 1, JailCCTV01: 1 };
     function classify(dt) {
         if (!dt) { return null; }
-        if (DEVICES[dt]) { return { kind: 'dev', hack: 'Overload Device', weight: 10 }; }
-        if (/^(Door0[1-49]|Gate0[1-4])$/.test(dt)) { return { kind: 'dev', hack: rankOf() >= 2 ? 'Bypass Lock / Lock Down' : 'Bypass Lock', weight: 15 }; }
-        if (REGISTERS[dt]) { return { kind: 'dev', hack: 'Hack Register', weight: 40 }; }
-        if (CAMERAS[dt]) { return { kind: 'dev', hack: 'Tap Camera Feed', weight: 15 }; }
+        if (DEVICES[dt]) { return { kind: 'dev', subKind: 'device', hack: 'Overload Device', weight: 10 }; }
+        if (/^(Door0[1-49]|Gate0[1-4])$/.test(dt)) { return { kind: 'dev', subKind: 'door', hack: rankOf() >= 2 ? 'Bypass Lock / Lock Down' : 'Bypass Lock', weight: 15 }; }
+        if (REGISTERS[dt]) { return { kind: 'dev', subKind: 'register', hack: 'Hack Register', weight: 40 }; }
+        if (CAMERAS[dt]) { return { kind: 'dev', subKind: 'camera', hack: 'Tap Camera Feed', weight: 15 }; }
         return null;
     }
     function zoiHacks(adult) {
-        if (!adult) { return { hack: 'minor: off limits', weight: 0 }; }
-        var r = rankOf(), list = ['Plant Messages'];
-        if (r >= 2) { list.push('Frame for Cheating'); }
+        if (!adult) { return { hack: 'Minor (off limits)', weight: 0 }; }
+        var r = rankOf(), list = ['Plant Messages', 'Boost'];
+        if (r >= 2) { list.push('Smear', 'Frame Cheating'); }
         if (r >= 3) { list.push('Plant Evidence'); }
         if (r >= 4) { list.push('Blackmail'); }
         return { hack: list.join(' / '), weight: r >= 4 ? 30 : 20 };
     }
-    // Same formula as the Lua mini-game: harder for heavier hacks and lower rank.
     function iceLevel(weight) {
         var r = rankOf();
         var lvl = 1 + Math.floor(weight / 15) + (r <= 3 ? 1 : 0) - (r >= 8 ? 1 : 0);
@@ -264,6 +473,8 @@
     var ICE_COLORS = ['', 'c-gr', 'c-cy', 'c-am', 'c-rd'];
 
     var dtCache = {};
+    var stickyMap = {};   // id -> { ...target, seenAt, stale }
+    var STICKY_MS = 20000;
     var targets = [];
     var scanning = false;
     var lastScan = 0;
@@ -273,7 +484,9 @@
         scanning = true;
         lastScan = Date.now();
         var radius = radarRadius();
-        var found = [];
+        var now = Date.now();
+        var seenNow = {};
+
         var pObjects = cli('entity.scan_objects', { radius: radius, limit: 60, ref: 'pawn', sort: 'distance' }).then(function (r) {
             var d = dataOf(r);
             var objs = (d && d.objects) || [];
@@ -290,33 +503,55 @@
             return Promise.all(lookups).then(function () {
                 objs.forEach(function (o) {
                     var c = classify(dtCache[o.entity_id]);
-                    if (c) { found.push({ kind: c.kind, name: o.name, hack: c.hack, weight: c.weight, d: o.distance, a: o.angle }); }
+                    if (c) {
+                        var key = 'o:' + o.entity_id;
+                        seenNow[key] = 1;
+                        stickyMap[key] = { id: o.entity_id, kind: c.kind, subKind: c.subKind, name: o.name, hack: c.hack,
+                            weight: c.weight, d: o.distance, a: o.angle, seenAt: now, stale: false };
+                    }
                 });
             });
         });
-        var pZois = cli('entity.scan_characters', { radius: radius, limit: 12, ref: 'pawn', sort: 'distance' }).then(function (r) {
+        var pZois = cli('entity.scan_characters', { radius: radius, limit: 16, ref: 'pawn', sort: 'distance' }).then(function (r) {
             var d = dataOf(r);
             ((d && d.characters) || []).forEach(function (c) {
                 if (c.entity_id === who.id || c.distance < 0.3) { return; }
-                var adult = ['Youth', 'Adult', 'Old', 'Elderly', 'HighTeen'].indexOf(c.age_group) >= 0 && c.age_group !== 'HighTeen';
+                var adult = ['Youth', 'Adult', 'Old', 'Elderly'].indexOf(c.age_group) >= 0;
                 var z = zoiHacks(adult);
-                found.push({ kind: 'zoi', name: (c.first_name || '') + ' ' + (c.last_name || ''), hack: z.hack, weight: z.weight,
-                    d: c.distance, a: c.angle, sub: c.age_group_text });
+                var key = 'z:' + c.entity_id;
+                seenNow[key] = 1;
+                stickyMap[key] = { id: c.entity_id, kind: 'zoi', subKind: 'zoi', adult: adult,
+                    name: ((c.first_name || '') + ' ' + (c.last_name || '')).trim() || 'Zoi',
+                    hack: z.hack, weight: z.weight, d: c.distance, a: c.angle, seenAt: now, stale: false };
             });
         });
-        var pCars = cli('entity.scan_vehicles', { radius: radius, limit: 10, ref: 'pawn', sort: 'distance' }).then(function (r) {
+        var pCars = cli('entity.scan_vehicles', { radius: radius, limit: 12, ref: 'pawn', sort: 'distance' }).then(function (r) {
             var d = dataOf(r);
             ((d && d.vehicles) || []).forEach(function (v) {
                 if (/bicycle|motorcycle|scooter|kick/i.test(v.vehicle_type || '')) { return; }
-                found.push({ kind: 'car', name: v.vehicle_type || 'Vehicle', hack: rankOf() >= 5 ? 'Hijack Car / Remote Drive' : 'Hijack Car (parked, owned)',
-                    weight: 30, d: v.distance, a: v.angle });
+                var key = 'v:' + (v.entity_id || v.vehicle_type);
+                seenNow[key] = 1;
+                stickyMap[key] = { id: v.entity_id, kind: 'car', subKind: 'car', name: v.vehicle_type || 'Vehicle',
+                    hack: rankOf() >= 5 ? 'Hijack Car / Remote Drive' : 'Hijack Car (parked, owned)',
+                    weight: 30, d: v.distance, a: v.angle, seenAt: now, stale: false };
             });
         });
         Promise.all([pObjects, pZois, pCars]).then(function () {
-            found.sort(function (x, y) { return x.d - y.d; });
-            targets = found;
+            var merged = [];
+            for (var k in stickyMap) {
+                if (!Object.prototype.hasOwnProperty.call(stickyMap, k)) { continue; }
+                var item = stickyMap[k];
+                if (!seenNow[k]) {
+                    if (now - item.seenAt > STICKY_MS) { delete stickyMap[k]; continue; }
+                    item.stale = true;
+                }
+                merged.push(item);
+            }
+            merged.sort(function (x, y) { return (x.stale === y.stale) ? (x.d - y.d) : (x.stale ? 1 : -1); });
+            targets = merged;
             scanning = false;
             if (tab === 'radar') { renderRadar(); }
+            else if (tab === 'hacks') { renderHacks(); }
         }, function () { scanning = false; });
     }
 
@@ -327,7 +562,7 @@
         targets.forEach(function (t) {
             var a = (t.a || 0) * Math.PI / 180;
             var k = Math.min(1, t.d / radius) * 46;
-            blips += '<div class="hm-blip ' + t.kind + '" style="left:' + (50 + Math.sin(a) * k) + '%;top:' + (50 - Math.cos(a) * k) + '%"></div>';
+            blips += '<div class="hm-blip ' + t.kind + (t.stale ? ' stale' : '') + '" style="left:' + (50 + Math.sin(a) * k) + '%;top:' + (50 - Math.cos(a) * k) + '%"></div>';
         });
         var rings = '';
         [33, 66].forEach(function (p) {
@@ -335,21 +570,27 @@
             rings += '<div class="hm-ring" style="left:' + off + '%;top:' + off + '%;width:' + p + '%;height:' + p + '%"></div>';
         });
         var list = '';
-        targets.slice(0, 14).forEach(function (t) {
+        targets.forEach(function (t, idx) {
             var color = t.kind === 'zoi' ? '#ff2bd6' : (t.kind === 'car' ? '#ffb21e' : '#19f3ff');
             var ice = t.weight > 0 ? iceLevel(t.weight) : 0;
-            list += '<div class="hm-target"><div class="dot" style="background:' + color + ';box-shadow:0 0 0.5em ' + color + '"></div>' +
-                '<div class="nm">' + esc(t.name) + '<small>' + esc(t.hack) + '</small></div>' +
+            list += '<div class="hm-target' + (t.stale ? ' stale' : '') + '" data-ti="' + idx + '">' +
+                '<div class="dot" style="background:' + color + ';box-shadow:0 0 0.5em ' + color + '"></div>' +
+                '<div class="nm">' + esc(t.name) + '<small>' + esc(t.hack) + (t.stale ? ' · Signal fading' : '') + '</small></div>' +
                 (ice ? '<span class="hm-ice ' + ICE_COLORS[ice] + '">' + ICE_NAMES[ice] + '</span>' : '') +
                 '<span class="ds">' + Math.round(t.d) + 'm</span></div>';
         });
-        if (!list) { list = '<div class="hm-note">' + (scanning ? 'Scanning...' : 'Nothing hackable in range. Move closer to devices, doors, registers, cameras, cars or Zois.') + '</div>'; }
-        el.innerHTML = '<div id="hm-radar">' + rings +
+        if (!list) { list = '<div class="hm-note">' + (scanning ? 'Scanning area...' : 'No hackable targets in range. Move closer to devices, doors, registers, cameras, cars, or Zois.') + '</div>'; }
+        var radarBox = '<div id="hm-radar">' + rings +
             '<div class="hm-axis" style="left:50%;top:0;bottom:0;width:0.08em"></div>' +
             '<div class="hm-axis" style="top:50%;left:0;right:0;height:0.08em"></div>' +
             '<div id="hm-sweep"></div>' + blips + '</div>' +
-            '<div class="hm-row" style="margin:0 0 0.4em 0"><span class="hm-label">RANGE ' + radius + ' M  (+4 M PER RANK)</span><span class="c-cy">' + targets.length + ' TARGETS</span></div>' +
-            '<div class="hm-card" style="padding:0.4em 1em">' + list + '</div>';
+            '<div class="hm-row" style="margin:0 0 0.5em 0"><span class="hm-label">RANGE ' + radius + 'M (+4M/RANK)</span><span class="c-cy">' + targets.length + ' TARGETS</span></div>';
+        var listBox = '<div class="hm-card" style="padding:0.4em 0.9em">' + list + '</div>';
+        el.innerHTML = '<div class="hm-radar-wrap"><div class="hm-radar-left">' + radarBox + '</div><div class="hm-radar-right">' + listBox + '</div></div>';
+        var rows = el.querySelectorAll('.hm-target');
+        for (var i = 0; i < rows.length; i++) {
+            rows[i].addEventListener('click', function () { setTab('hacks'); });
+        }
     }
 
     // ------------------------------------------------------------------ alerts
@@ -357,7 +598,7 @@
     var bannerTimer = null;
     function alertLevel(text) {
         if (/BUSTED|traced!|police are|FIREWALL|ICE caught|arrest/i.test(text)) { return 'rd'; }
-        if (/locked|needs rank|firewalled|expired|HEAT|dropped|not happy|couldn't|no one|nobody|first,/i.test(text)) { return 'am'; }
+        if (/locked|needs rank|firewalled|expired|HEAT|dropped|not happy|couldn't|no one|nobody|first,|Could not|No valid/i.test(text)) { return 'am'; }
         return 'cy';
     }
     function pushAlert(text) {
@@ -367,19 +608,19 @@
         var now = new Date();
         var hh = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
         alerts.unshift({ text: text, lvl: lvl, t: hh });
-        if (alerts.length > 30) { alerts.pop(); }
+        if (alerts.length > 40) { alerts.pop(); }
         if (visible) {
             var b = $('hm-banner');
             b.className = lvl;
             b.textContent = text;
             if (bannerTimer) { clearTimeout(bannerTimer); }
-            bannerTimer = setTimeout(function () { b.className = 'hm-hidden'; }, 5000);
+            bannerTimer = setTimeout(function () { b.className = 'hm-hidden'; }, 4500);
         }
         if (tab === 'log') { renderLog(); }
     }
     function renderLog() {
         var el = $('scr-log');
-        if (!alerts.length) { el.innerHTML = '<div class="hm-note">No alerts yet. Every hack result, rank change and police warning shows up here.</div>'; return; }
+        if (!alerts.length) { el.innerHTML = '<div class="hm-note">No activity yet. Hack results, contract updates, rank-ups, and police warnings appear here.</div>'; return; }
         var html = '';
         alerts.forEach(function (a) {
             html += '<div class="hm-alert ' + a.lvl + '"><small>' + a.t + '  ' + (a.lvl === 'rd' ? 'ALERT' : (a.lvl === 'am' ? 'WARNING' : 'INFO')) + '</small>' + esc(a.text) + '</div>';
@@ -393,8 +634,6 @@
     function hexPair() { return HEX[Math.floor(Math.random() * 16)] + HEX[Math.floor(Math.random() * 16)]; }
     function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
 
-    // A mobileapp view can't show itself and gets no Lua messages while hidden, so B2 keeps a
-    // pending mini-game and sends it again each time the open app asks for state.
     function startGame(d) {
         if (game || !visible) { return; }
         var len = Math.max(3, Math.min(7, parseInt(d.length, 10) || 4));
@@ -407,7 +646,6 @@
         buildGrid();
         drawGame();
         game.timer = setInterval(tickGame, 100);
-        log('minigame ' + game.bag + ' len=' + len + ' t=' + seconds);
     }
     function buildGrid() {
         var cells = game.code.slice(game.pos);
@@ -421,7 +659,7 @@
             g.innerHTML = '<div class="mg-title">' + (game.win ? 'ACCESS GRANTED' : 'ICE CAUGHT YOU') + '</div>' +
                 '<div class="mg-result ' + (game.win ? 'c-gr' : 'c-rd') + '">' + (game.win ? 'CLEAN BREACH' : (game.skipped ? 'SKIPPED' : 'TRACED')) + '</div>' +
                 '<div class="mg-sub" style="text-align:center;margin-top:1em">' +
-                (game.win ? 'Half the trace of this hack is scrubbed.' : (game.skipped ? 'No bonus, no penalty.' : 'This hack leaves extra trace and heat.')) + '</div>';
+                (game.win ? 'Half of this hack\'s Trace has been scrubbed.' : (game.skipped ? 'No bonus, no penalty.' : 'Extra Trace and Heat added.')) + '</div>';
             return;
         }
         var codeHtml = '';
@@ -431,12 +669,12 @@
         var gridHtml = '';
         game.grid.forEach(function (c, i) { gridHtml += '<div class="mg-cell" data-i="' + i + '">' + c + '</div>'; });
         var pct = 100 * game.left / game.total;
-        g.innerHTML = '<div class="mg-title">BREACH // ' + esc(game.label) + '</div>' +
-            '<div class="mg-sub">Match the code in order before the ICE locks you out. Wrong picks cost time.</div>' +
+        g.innerHTML = '<div class="mg-title">ICE BREACH // ' + esc(game.label) + '</div>' +
+            '<div class="mg-sub">Click the hex pairs in order before the timer runs out. Wrong picks cost 1.5s.</div>' +
             '<div class="mg-code">' + codeHtml + '</div>' +
             '<div class="mg-grid">' + gridHtml + '</div>' +
             '<div class="mg-timer">' + bar(pct, pct < 30 ? 'rd' : (pct < 60 ? 'am' : 'cy')) + '</div>' +
-            '<div class="hm-btn" id="mg-skip" style="font-size:1.1em;padding:0.6em;margin-top:1.2em">SKIP (NO BONUS)</div>';
+            '<div class="hm-btn" id="mg-skip" style="font-size:1.1em;padding:0.6em;margin-top:1.1em">SKIP (NO BONUS)</div>';
         var cells = g.querySelectorAll('.mg-cell');
         for (var i = 0; i < cells.length; i++) { cells[i].addEventListener('click', pick); }
         $('mg-skip').addEventListener('click', function () { endGame(false, true); });
@@ -482,6 +720,26 @@
         }, 1800);
     }
 
+    // ------------------------------------------------------------------ Cohtml-safe wheel scrolling
+    function activeScrollContainer() {
+        var g = $('hm-guide');
+        if (g && g.className.indexOf('hm-hidden') < 0) { return $('hm-guide-scroll'); }
+        var p = $('hm-picker');
+        if (p && p.className.indexOf('hm-hidden') < 0) { return $('hm-pick-scroll'); }
+        return $('scr-' + tab);
+    }
+    root.addEventListener('wheel', function (e) {
+        var sc = activeScrollContainer();
+        if (sc) {
+            var dy = e.deltaY || 0;
+            if (e.deltaMode === 1) { dy *= 32; }
+            else if (e.deltaMode === 2) { dy *= sc.clientHeight; }
+            sc.scrollTop += dy;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+    }, { passive: false });
+
     // ------------------------------------------------------------------ open / close
     var pollTimer = null;
     var stateTimer = 0;
@@ -489,31 +747,38 @@
     function openApp() {
         visible = true;
         showView();
-        place(rect);
-        measurePhone().then(function (r) { if (r) { place(r); } });
-        refreshWho(function () { send('state'); });
+        applyLayout();
+        measurePhone().then(function (r) { if (r) { phoneRect = r; if (!expanded) { applyLayout(); } } });
+        refreshWho(function () { send('state'); scanRadar(); });
+        maybeShowFirstTimeGuide();
         render();
         if (!pollTimer) { pollTimer = setInterval(poll, 600); }
     }
     function closeApp() {
         visible = false;
         $('hm-banner').className = 'hm-hidden';
-        // Closing the phone mid-breach lets the ICE trace you.
+        $('hm-picker').className = 'hm-overlay hm-hidden';
         if (game && !game.over) { endGame(false); }
         hideView();
         if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
     }
-    // While open: follow the phone (close with it), keep data fresh.
     function poll() {
         if (!visible) { return; }
         cli('phone.list_apps').then(function (r) {
             var d = dataOf(r);
-            if (d && d.phone_open === false) { closeApp(); return; }
-            measurePhone().then(function (pr) { if (pr && visible && (!rect || pr.x !== rect.x || pr.y !== rect.y || pr.w !== rect.w)) { place(pr); } });
+            if (d && d.phone_open === false && !expanded) { closeApp(); return; }
+            if (!expanded) {
+                measurePhone().then(function (pr) {
+                    if (pr && visible && (!phoneRect || pr.x !== phoneRect.x || pr.y !== phoneRect.y || pr.w !== phoneRect.w)) {
+                        phoneRect = pr;
+                        applyLayout();
+                    }
+                });
+            }
         });
         stateTimer += 1;
         if (stateTimer % 8 === 0) { send('state'); }
-        if (tab === 'radar' && Date.now() - lastScan > 3000) { scanRadar(); }
+        if ((tab === 'radar' || tab === 'hacks') && Date.now() - lastScan > 3000) { scanRadar(); }
     }
 
     // ------------------------------------------------------------------ events
@@ -531,7 +796,6 @@
     inzoi.event.on('lua_message.zt_alert', function (d) { var t = payload(d).text; if (t) { pushAlert(String(t)); } });
     inzoi.event.on('lua_message.zt_minigame', function (d) { startGame(payload(d)); });
 
-    root.addEventListener('wheel', function (e) { e.stopPropagation(); }, { passive: false });
     render();
     log('app ready (' + MOD + ')');
 })();

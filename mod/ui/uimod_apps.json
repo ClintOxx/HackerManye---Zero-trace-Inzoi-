@@ -4,6 +4,11 @@
 			"name": "HackerManye",
 			"default": true,
 			"enabled": true
+		},
+		{
+			"name": "ZeroTraceTerminal",
+			"default": false,
+			"enabled": true
 		}
 	]
 }

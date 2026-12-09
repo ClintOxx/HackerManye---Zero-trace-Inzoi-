@@ -14,22 +14,35 @@
   <div id="content">
     <div id="hm-phone">
       <div id="hm-header">
-        <div id="hm-logo"><div class="hm-glitch">HACKERMANYE<span class="g1">HACKERMANYE</span><span class="g2">HACKERMANYE</span></div><div class="hm-sub">// ZERO TRACE <span id="hm-who"></span></div></div>
+        <div id="hm-logo">
+          <div class="hm-glitch">HACKERMANYE<span class="g1">HACKERMANYE</span><span class="g2">HACKERMANYE</span></div>
+          <div class="hm-sub">// ZERO TRACE <span id="hm-who"></span></div>
+        </div>
+        <div id="hm-mode-pill" class="hm-pill">PHONE</div>
       </div>
       <div id="hm-banner" class="hm-hidden"></div>
       <div id="hm-body">
         <div class="hm-screen" id="scr-status"></div>
+        <div class="hm-screen hm-hidden" id="scr-hacks"></div>
         <div class="hm-screen hm-hidden" id="scr-jobs"></div>
         <div class="hm-screen hm-hidden" id="scr-radar"></div>
         <div class="hm-screen hm-hidden" id="scr-log"></div>
       </div>
       <div id="hm-tabs">
         <div class="hm-tab hm-on" data-tab="status">STATUS</div>
+        <div class="hm-tab" data-tab="hacks">HACKS</div>
         <div class="hm-tab" data-tab="jobs">JOBS</div>
         <div class="hm-tab" data-tab="radar">RADAR</div>
         <div class="hm-tab" data-tab="log">LOG</div>
-        <div id="hm-close">&#215;</div>
+        <div class="hm-tool" id="hm-guide-btn" title="How to Play">?</div>
+        <div class="hm-tool" id="hm-expand-btn" title="Expand / Compact">&#8599;</div>
+        <div id="hm-close" title="Close App">&#215;</div>
       </div>
+      <!-- Target picker overlay (when multiple targets match a hack) -->
+      <div id="hm-picker" class="hm-overlay hm-hidden"></div>
+      <!-- First-time / How-to-Play onboarding guide -->
+      <div id="hm-guide" class="hm-overlay hm-hidden"></div>
+      <!-- ICE Breach mini-game -->
       <div id="hm-game" class="hm-hidden"></div>
       <div class="hm-scan"></div>
     </div>

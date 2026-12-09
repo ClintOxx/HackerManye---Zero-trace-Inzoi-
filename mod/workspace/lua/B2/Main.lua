@@ -2,6 +2,7 @@
 local ZeroTrace = require("ZeroTraceHacks")
 local Rank = require("ZeroTraceRank")
 local Contracts = require("ZeroTraceContracts")
+local Stealth = require("ZeroTraceStealth")
 
 -- B1 bound scripts only receive messages addressed to Zois of the player's household.
 -- While Remote Drive has the player in another household's Zoi, B1 messages go to
@@ -66,7 +67,9 @@ local HACKS = {
     end,
     -- Object hacks: the effect itself is a data script (FinishScriptIds); Lua logs the trace.
     ZT_Device_Overload = function(hackerId, targetId)
-        return ZeroTrace.objectHack(hackerId, "ZT_Device_Overload", targetId, "[ZERO TRACE] device overloaded.")
+        Stealth.triggerDistraction(hackerId)
+        return ZeroTrace.objectHack(hackerId, "ZT_Device_Overload", targetId,
+            "[ZERO TRACE] device overloaded — nearby Zois distracted! Awareness lowered.")
     end,
     ZT_Door_Bypass = function(hackerId, targetId)
         return ZeroTrace.objectHack(hackerId, "ZT_Door_Bypass", targetId, "[ZERO TRACE] locks bypassed for 3 hours.")
@@ -161,8 +164,19 @@ local function onStarted(payload)
         inzoi.message.send_to_client(ZeroTrace.remoteHackerId, "zt_exit_vehicle", tostring(actorId))
     end
     if ARRESTS[bagId] then
+        local targetId = tonumber(payload.target_entity_id)
+        local playerZoi = getPlayerZoi()
+        local victimId = (actorId == playerZoi and actorId) or (targetId == playerZoi and targetId) or nil
+        if victimId then
+            local rec = Rank.record(victimId)
+            local evaded, chance = Stealth.tryEvadePolice(victimId, rec.rank)
+            if evaded then
+                ZeroTrace.notify("[ZERO TRACE] Police searched the area but lost your trail! (Evade " .. chance .. "%)")
+                return
+            end
+        end
         checkArrest(actorId)
-        checkArrest(tonumber(payload.target_entity_id))
+        checkArrest(targetId)
         return
     end
     if BIG_HACKS[bagId] and actorId and actorId == getPlayerZoi() then

@@ -1,7 +1,7 @@
 {
 	"Struct": "ObjectBP",
 	"BaseVersion": "20261126.17532.W.MODKIT.EGS",
-	"SaveVersion": "20261126.17532.W.MODKIT.EGS",
+	"SaveVersion": "20261204.17819.W.MODKIT.EGS",
 	"PatchList": [
 		{
 			"Method": "Append",
@@ -55,7 +55,8 @@
 									"MovingChair_Sit",
 									"ChessTable"
 								],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -113,7 +114,8 @@
 								"enableOnlyInteractionTags": [
 									"Sit"
 								],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -169,7 +171,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -229,7 +232,8 @@
 									"MovingChair_Sit",
 									"ChessTable"
 								],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -289,7 +293,8 @@
 									"MovingChair_Sit",
 									"ChessTable"
 								],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -349,7 +354,8 @@
 									"MovingChair_Sit",
 									"ChessTable"
 								],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -444,7 +450,7 @@
 							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
 							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)",
 							"staticMesh": "/ZeroTrace_B5204066/Mesh/SM_ZT_Battlestation_Chair_V2.SM_ZT_Battlestation_Chair_V2",
-							"overrideMaterials": "(\"/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Steel.MI_ZT_Battlestation_Steel\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_AcidGreenLED.MI_ZT_Build_AcidGreenLED\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_TechPolymer.MI_ZT_Build_TechPolymer\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_HydraulicChrome.MI_ZT_Build_HydraulicChrome\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_BrushedTitanium.MI_ZT_Build_BrushedTitanium\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_CyberCyanLED.MI_ZT_Build_CyberCyanLED\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Carbon.MI_ZT_Battlestation_Carbon\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Leather.MI_ZT_Battlestation_Leather\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_LeatherPiping.MI_ZT_Build_LeatherPiping\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Screen.MI_ZT_Battlestation_Screen\")"
+							"overrideMaterials": "(\"/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Steel.MI_ZT_Battlestation_Steel\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_AcidGreenLED.MI_ZT_Build_AcidGreenLED\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_TechPolymer.MI_ZT_Build_TechPolymer\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_HydraulicChrome.MI_ZT_Build_HydraulicChrome\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_BrushedTitanium.MI_ZT_Build_BrushedTitanium\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_CyberCyanLED.MI_ZT_Build_CyberCyanLED\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Carbon.MI_ZT_Battlestation_Carbon\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Battlestation_Leather.MI_ZT_Battlestation_Leather\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_LeatherPiping.MI_ZT_Build_LeatherPiping\",\"/ZeroTrace_B5204066/Materials/M_ZT_MatrixScreen_Anim.M_ZT_MatrixScreen_Anim\")"
 						}
 					},
 					{
@@ -1301,7 +1307,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -1357,7 +1364,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -1413,7 +1421,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -1469,7 +1478,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -1525,7 +1535,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -1581,7 +1592,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -1637,7 +1649,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -1693,7 +1706,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -1749,7 +1763,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -1805,7 +1820,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -1861,7 +1877,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -1917,7 +1934,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -1973,7 +1991,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -2029,7 +2048,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -2085,7 +2105,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -2141,7 +2162,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -2197,7 +2219,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -2253,7 +2276,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -2309,7 +2333,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -2365,7 +2390,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -2421,7 +2447,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -2477,7 +2504,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -2533,7 +2561,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -2589,7 +2618,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -2645,7 +2675,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -2701,7 +2732,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -2757,7 +2789,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -2813,7 +2846,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -2869,7 +2903,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -2925,7 +2960,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -2981,7 +3017,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -3037,7 +3074,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -3093,7 +3131,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -3149,7 +3188,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -3205,7 +3245,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -3261,7 +3302,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -3317,7 +3359,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -3373,7 +3416,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -3429,7 +3473,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -3485,7 +3530,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -3541,7 +3587,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -3597,7 +3644,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -3653,7 +3701,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -3709,7 +3758,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -3765,7 +3815,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -3821,7 +3872,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -3877,7 +3929,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -3933,7 +3986,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -3989,7 +4043,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -4047,7 +4102,8 @@
 								"enableOnlyInteractionTags": [
 									"Coop_Main"
 								],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -4105,7 +4161,8 @@
 								"enableOnlyInteractionTags": [
 									"Coop_Sub1"
 								],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -4163,7 +4220,8 @@
 								"enableOnlyInteractionTags": [
 									"Coop_Sub2"
 								],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -4221,7 +4279,8 @@
 								"enableOnlyInteractionTags": [
 									"Reform"
 								],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -4277,7 +4336,8 @@
 								"showRequireSpace": "Default",
 								"showDisabledSlot": false,
 								"enableOnlyInteractionTags": [],
-								"slotOwnershipTag": "None"
+								"slotOwnershipTag": "None",
+								"coopSlotSetId": "None"
 							},
 							"fxSlot":
 							{
@@ -4372,7 +4432,7 @@
 							"relativeRotation": "(Pitch=0.000000,Yaw=0.000000,Roll=0.000000)",
 							"relativeScale3D": "(X=1.000000,Y=1.000000,Z=1.000000)",
 							"staticMesh": "/ZeroTrace_B5204066/Mesh/SM_ZT_ProWorkstation_Desk_1to1.SM_ZT_ProWorkstation_Desk_1to1",
-							"overrideMaterials": "(\"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_SilverAlum.MI_ZT_Desk_SilverAlum\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_SilverAlum.MI_ZT_Desk_SilverAlum\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_HydraulicChrome.MI_ZT_Build_HydraulicChrome\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_MatrixScreen.MI_ZT_Desk_MatrixScreen\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_SilverAlum.MI_ZT_Desk_SilverAlum\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_DarkGlass.MI_ZT_Build_DarkGlass\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_DisplayRear.MI_ZT_Desk_DisplayRear\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_LatticeGrille.MI_ZT_Desk_LatticeGrille\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_TowerSide.MI_ZT_Desk_TowerSide\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_AcidGreenLED.MI_ZT_Build_AcidGreenLED\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_MatteBlack.MI_ZT_Build_MatteBlack\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_BrassAccent.MI_ZT_Build_BrassAccent\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_CyberCyanLED.MI_ZT_Build_CyberCyanLED\")"
+							"overrideMaterials": "(\"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_SilverAlum.MI_ZT_Desk_SilverAlum\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_SilverAlum.MI_ZT_Desk_SilverAlum\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_HydraulicChrome.MI_ZT_Build_HydraulicChrome\",\"/ZeroTrace_B5204066/Materials/M_ZT_MatrixScreen_Anim.M_ZT_MatrixScreen_Anim\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_SilverAlum.MI_ZT_Desk_SilverAlum\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_DarkGlass.MI_ZT_Build_DarkGlass\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_DisplayRear.MI_ZT_Desk_DisplayRear\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_LatticeGrille.MI_ZT_Desk_LatticeGrille\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Desk_TowerSide.MI_ZT_Desk_TowerSide\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_AcidGreenLED.MI_ZT_Build_AcidGreenLED\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_MatteBlack.MI_ZT_Build_MatteBlack\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_BrassAccent.MI_ZT_Build_BrassAccent\",\"/ZeroTrace_B5204066/Materials/MI_ZT_Build_CyberCyanLED.MI_ZT_Build_CyberCyanLED\")"
 						}
 					},
 					{
